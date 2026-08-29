@@ -18,6 +18,7 @@ import { MONITOR_TYPE } from '../../../../../utils/constants';
 import { inputLimitText } from '../../../../../utils/helpers';
 import IconToolTip from '../../../../../components/IconToolTip';
 import { QUERY_TYPE_METRIC_ERROR } from './utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export const MAX_NUM_QUERY_LEVEL_METRICS = 1;
 export const MAX_NUM_BUCKET_LEVEL_METRICS = 5;
@@ -89,7 +90,7 @@ class MetricExpression extends Component {
     }
 
     if (validateAggregationsDuplicates(aggregations)) {
-      errors.aggregations = `You have defined duplicated metrics.`;
+      errors.aggregations = alertingI18n.duplicatedMetrics;
     } else if (
       MONITOR_TYPE.QUERY_LEVEL === monitorType &&
       aggregations.length > MAX_NUM_QUERY_LEVEL_METRICS
@@ -105,8 +106,8 @@ class MetricExpression extends Component {
         {!flyoutMode && (
           <>
             <EuiText size="xs">
-              <strong>Metrics</strong>
-              <i> - optional </i>
+              <strong>{alertingI18n.Metrics_ddf6a1f0ce}</strong>
+              <i> - {alertingI18n.optional} </i>
               <IconToolTip content={METRIC_TOOLTIP_TEXT} iconType="questionInCircle" />
             </EuiText>
             <EuiSpacer size="s" />
@@ -115,7 +116,7 @@ class MetricExpression extends Component {
             {!(MONITOR_TYPE.QUERY_LEVEL === monitorType && aggregations.length > 0) && (
               <span style={{ paddingRight: '5px' }}>
                 <EuiBadge color="hollow" style={{ paddingRight: '5px' }}>
-                  COUNT OF documents
+                  {alertingI18n.countOfDocuments}
                 </EuiBadge>
               </span>
             )}
@@ -136,7 +137,7 @@ class MetricExpression extends Component {
                 data-test-subj="addMetricButton"
                 style={{ paddingTop: '5px' }}
               >
-                + Add metric
+                {alertingI18n.addMetricPlus}
               </EuiButtonEmpty>
             )}
 

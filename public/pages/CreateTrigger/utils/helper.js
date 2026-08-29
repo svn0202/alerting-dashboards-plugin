@@ -18,6 +18,7 @@ import {
 import moment from 'moment-timezone';
 import { formikToTrigger } from '../containers/CreateTrigger/utils/formikToTrigger';
 import { getUISettings } from '../../../services';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 export const getChannelOptions = (channels) =>
   channels.map((channel) => ({
@@ -76,8 +77,8 @@ export const conditionToExpressions = (condition = '', monitors) => {
     '||': 'OR',
     '!': 'NOT',
     '': '',
-    '&& !': 'AND NOT',
-    '|| !': 'OR NOT',
+    '&& !': alertingI18n.AND_NOT_1e1ca4732a,
+    '|| !': alertingI18n.OR_NOT_f52ad3da95,
   };
   const queryToExpressionRegex = new RegExp(
     /(!|| && || \|\| || && \!|| \|\| \!)?(monitor\[id=(.*?)\])/,
@@ -107,7 +108,7 @@ export const conditionToExpressions = (condition = '', monitors) => {
 
 export function getTimeZone() {
   // TODO: Include support to configure timezones rather than using the default UTC as requested here - https://github.com/opensearch-project/alerting/issues/1744
-  // const detectedTimeZone = getUISettings().get('dateFormat:tz', 'Browser');
-  // return detectedTimeZone === 'Browser' ? (moment.tz.guess() || moment.format('Z')) : detectedTimeZone;
+  // const detectedTimeZone = getUISettings().get('dateFormat:tz', alertingI18n.Browser_54a2cf5e63);
+  // return detectedTimeZone === alertingI18n.Browser_54a2cf5e63 ? (moment.tz.guess() || moment.format('Z')) : detectedTimeZone;
   return "UTC";
 }

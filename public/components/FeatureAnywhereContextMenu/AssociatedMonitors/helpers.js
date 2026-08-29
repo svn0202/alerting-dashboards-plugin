@@ -8,13 +8,14 @@ import { EuiHealth, EuiLink } from '@elastic/eui';
 import { stateToLabel } from '../../../utils/contextMenu/monitors';
 import { dateOptionsLong } from '../../../utils/contextMenu/helpers';
 import { constructUrlFromDataSource } from '../../../pages/utils/helpers';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 export const useColumns = ({ onUnlink, onEdit }) => {
   const columns = useMemo(
     () => [
       {
         field: 'name',
-        name: 'Monitor Name',
+        name: alertingI18n.Monitor_Name_325ffd6f92,
         sortable: true,
         truncateText: true,
         width: '50%',
@@ -26,7 +27,7 @@ export const useColumns = ({ onUnlink, onEdit }) => {
       },
       {
         field: 'state',
-        name: 'State',
+        name: alertingI18n.State_a725020675,
         sortable: true,
         width: '105px',
         render: (state) => (
@@ -35,7 +36,7 @@ export const useColumns = ({ onUnlink, onEdit }) => {
       },
       {
         field: 'date',
-        name: 'Latest alert',
+        name: alertingI18n.Latest_alert_f5a3688e86,
         sortable: true,
         truncateText: true,
         width: '50%',
@@ -48,19 +49,19 @@ export const useColumns = ({ onUnlink, onEdit }) => {
         },
       },
       {
-        name: 'Actions',
+        name: alertingI18n.Actions_c3cd636a58,
         actions: [
           {
             type: 'icon',
-            name: 'Edit monitor',
-            description: 'Edit monitor',
+            name: alertingI18n.Edit_monitor_9f0a5b7252,
+            description: alertingI18n.Edit_monitor_9f0a5b7252,
             icon: 'pencil',
             onClick: onEdit,
           },
           {
             type: 'icon',
-            name: 'Unlink monitor',
-            description: 'Unlink monitor',
+            name: alertingI18n.Unlink_monitor_4a79a76131,
+            description: alertingI18n.Unlink_monitor_4a79a76131,
             icon: 'unlink',
             onClick: onUnlink,
           },

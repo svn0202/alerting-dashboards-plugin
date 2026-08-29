@@ -14,6 +14,7 @@ import ManageSenders from '../ManageSenders';
 import getSenders from './utils/helpers';
 import { getAllowList } from '../../../utils/helpers';
 import { DESTINATION_TYPE } from '../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export default class EmailSender extends React.Component {
   constructor(props) {
@@ -91,15 +92,13 @@ export default class EmailSender extends React.Component {
               formRow
               fieldProps={{ validate: validateEmailSender(senderOptions) }}
               rowProps={{
-                label: 'Sender',
-                helpText:
-                  'A destination only allows one sender. ' +
-                  'Use "Manage senders" to create a sender with its email address, host, port, etc.',
+                label: alertingI18n.Sender_17b874d289,
+                helpText: alertingI18n.destinationOneSenderHelp,
                 isInvalid,
                 error: hasError,
               }}
               inputProps={{
-                placeholder: 'Sender name',
+                placeholder: alertingI18n.Sender_name_96d72a95c9,
                 async: true,
                 isLoading: loadingSenders,
                 options: senderOptions,
@@ -117,7 +116,7 @@ export default class EmailSender extends React.Component {
           </EuiFlexItem>
           <EuiFlexItem grow={false}>
             <EuiSmallButton style={{ marginTop: 22 }} onClick={this.onClickManageSenders}>
-              Manage senders
+              {alertingI18n.manageSenders}
             </EuiSmallButton>
           </EuiFlexItem>
         </EuiFlexGroup>

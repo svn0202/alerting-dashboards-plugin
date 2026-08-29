@@ -9,6 +9,7 @@ import { Chart, Axis, LineSeries, RectAnnotation, niceTimeFormatter } from '@ela
 import { EuiPagination, EuiText, EuiFlexGroup, EuiFlexItem, EuiSpacer } from '@elastic/eui';
 import DelayedLoader from '../../../../../components/DelayedLoader';
 import { ChartContainer } from '../../../../../components/ChartContainer/ChartContainer';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 class FeatureChart extends React.Component {
   constructor(props) {
@@ -88,7 +89,7 @@ FeatureChart.propTypes = {
 };
 
 FeatureChart.defaultProps = {
-  title: 'Sample feature data',
+  title: alertingI18n.Sample_feature_data_296e01f6d9,
 };
 
 export { FeatureChart };

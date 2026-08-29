@@ -7,6 +7,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import { EuiConfirmModal, EuiOverlayMask, EUI_MODAL_CANCEL_BUTTON } from '@elastic/eui';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const propTypes = {
   isVisible: PropTypes.bool.isRequired,
@@ -18,11 +19,11 @@ const DeleteConfirmation = ({ isVisible, onConfirm, onCancel }) => {
   return isVisible ? (
     <EuiOverlayMask>
       <EuiConfirmModal
-        title="Delete this destination?"
+        title={alertingI18n.Delete_this_destination_6dc1b0d009}
         onCancel={onCancel}
         onConfirm={onConfirm}
-        cancelButtonText="No"
-        confirmButtonText="Yes"
+        cancelButtonText={alertingI18n.no}
+        confirmButtonText={alertingI18n.yes}
         buttonColor="danger"
         defaultFocusedButton={EUI_MODAL_CANCEL_BUTTON}
       />

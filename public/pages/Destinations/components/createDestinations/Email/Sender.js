@@ -13,11 +13,12 @@ import {
 import { isInvalid, hasError } from '../../../../../utils/validate';
 import { validateEmail, validateHost, validatePort, validateSenderName } from './utils/validate';
 import { METHOD_TYPE, STATE } from './utils/constants';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 const methodOptions = [
-  { value: METHOD_TYPE.NONE, text: 'None' },
-  { value: METHOD_TYPE.SSL, text: 'SSL' },
-  { value: METHOD_TYPE.TLS, text: 'TLS' },
+  { value: METHOD_TYPE.NONE, text: alertingI18n.none },
+  { value: METHOD_TYPE.SSL, text: alertingI18n.ssl },
+  { value: METHOD_TYPE.TLS, text: alertingI18n.tls },
 ];
 
 const onSenderChange = (index, sender, arrayHelpers) => {
@@ -34,16 +35,17 @@ const onSenderChange = (index, sender, arrayHelpers) => {
 const Sender = ({ sender, arrayHelpers, context, index, onDelete }) => {
   const { name } = sender;
   return (
-    <EuiAccordion id={name} buttonContent={!name ? 'New sender' : name} paddingSize="l">
+    <EuiAccordion id={name} buttonContent={!name ? alertingI18n.New_sender_81af0d06c7 : name} paddingSize="l">
       <FormikFieldText
         name={`senders.${index}.name`}
         formRow
         fieldProps={{ validate: validateSenderName(context.ctx.senders) }}
         rowProps={{
-          label: 'Sender name',
+          label: alertingI18n.Sender_name_96d72a95c9,
           helpText:
-            'A unique and descriptive name that is easy to search. ' +
-            'Valid characters are upper and lowercase a-z, 0-9, and _ (underscore).',
+            alertingI18n.uniqueDescriptiveName +
+            ' ' +
+            alertingI18n.Valid_characters_are_upper_and_lowercase_24beeb4f8f,
           style: { padding: '10px 0px' },
           isInvalid,
           error: hasError,
@@ -69,7 +71,7 @@ const Sender = ({ sender, arrayHelpers, context, index, onDelete }) => {
             formRow
             fieldProps={{ validate: validateEmail }}
             rowProps={{
-              label: 'Email address',
+              label: alertingI18n.Email_address_c94d3175a6,
               isInvalid,
               error: hasError,
             }}
@@ -90,7 +92,7 @@ const Sender = ({ sender, arrayHelpers, context, index, onDelete }) => {
             formRow
             fieldProps={{ validate: validateHost }}
             rowProps={{
-              label: 'Host',
+              label: alertingI18n.Host_3960ec4ca5,
               isInvalid,
               error: hasError,
             }}
@@ -111,7 +113,7 @@ const Sender = ({ sender, arrayHelpers, context, index, onDelete }) => {
             formRow
             fieldProps={{ validate: validatePort }}
             rowProps={{
-              label: 'Port',
+              label: alertingI18n.Port_fe035157cd,
               isInvalid,
               error: hasError,
             }}
@@ -131,11 +133,8 @@ const Sender = ({ sender, arrayHelpers, context, index, onDelete }) => {
         name={`senders.${index}.method`}
         formRow
         rowProps={{
-          label: 'Encryption method',
-          helpText: `SSL or TLS is recommended for security.
-          SSL and TLS requires validation by adding the following fields to the Opensearch keystore:
-          plugins.alerting.destination.email.${!name ? '[sender name]' : name}.username
-          plugins.alerting.destination.email.${!name ? '[sender name]' : name}.password`,
+          label: alertingI18n.Encryption_method_1f48da4390,
+          helpText: alertingFmt.sslTlsHelp(!name ? '[sender name]' : name),
           style: { padding: '10px 0px' },
         }}
         inputProps={{

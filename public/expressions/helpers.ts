@@ -12,6 +12,7 @@ import {
 } from '../../../../src/plugins/vis_augmenter/public';
 import { Alert } from '../models/interfaces';
 import { getDataSourceId, getDataSourceQueryObj } from '../pages/utils/helpers';
+import { alertingI18n } from '../utils/alerting_i18n';
 
 export const getAlerts = async (
   monitorId: string,
@@ -38,7 +39,7 @@ export const getAlerts = async (
     );
     return filteredAlerts;
   } else {
-    console.error('Error getting alerts to overlay:', resp);
+    console.error(alertingI18n.Error_getting_alerts_to_overlay_84452321da, resp);
   }
   return [];
 };
@@ -51,7 +52,7 @@ export const getMonitorName = async (monitorId: string, dataSourceEnabled?: bool
   } else if (resp.resp === '[alerting_exception] Monitor not found.') {
     return VisLayerErrorTypes.RESOURCE_DELETED
   } else if (
-    resp.resp.includes('Do not have permissions to resource') ||
+    resp.resp.includes(alertingI18n.Do_not_have_permissions_to_resource_7734ec670a) ||
     resp.resp.includes('security_exception')
   ) {
     return VisLayerErrorTypes.FETCH_FAILURE
@@ -77,12 +78,12 @@ export const convertAlertsToLayer = (
     originPlugin: 'alertingDashboards',
     events,
     pluginResource: {
-      type: 'Alerting Monitors',
+      type: alertingI18n.Alerting_Monitors_954f73ab85,
       id: monitorId,
       name: monitorName,
       urlPath: `alerting#/monitors/${monitorId}`,
     },
-    pluginEventType: 'Alerts',
+    pluginEventType: alertingI18n.Alerts_d0efe0b2c7,
     type: VisLayerTypes.PointInTimeEvents,
     error,
   };

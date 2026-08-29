@@ -9,6 +9,7 @@ import { EuiSmallButton, EuiFlexGroup, EuiFlexItem, EuiCompressedFormRow } from 
 import { FormikComboBox, FormikSelect } from '../../../../components/FormControls';
 import { AND_OR_CONDITION_OPTIONS } from '../../utils/constants';
 import { hasError, isInvalid, required } from '../../../../utils/validate';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 class DocumentLevelTriggerExpression extends Component {
   constructor(props) {
@@ -54,20 +55,20 @@ class DocumentLevelTriggerExpression extends Component {
             formRow={true}
             fieldProps={{ validate: required }}
             rowProps={{
-              label: isFirstCondition ? 'Specify queries or tags' : undefined,
+              label: isFirstCondition ? alertingI18n.Specify_queries_or_tags_0b26a8738f : undefined,
               hasEmptyLabelSpace: !isFirstCondition,
               isInvalid,
               error: hasError,
             }}
             inputProps={{
-              placeholder: 'Select another query or tag',
+              placeholder: alertingI18n.Select_another_query_or_tag_4dcbe09a72,
               onChange: (e, field, form) => form.setFieldValue(field.name, e[0].value),
               onBlur: (e, field, form) => form.setFieldTouched(field.name, true),
               isClearable: false,
               singleSelection: { asPlainText: true },
               options: [
-                { label: 'Queries', options: querySelectOptions },
-                { label: 'Tags', options: tagSelectOptions },
+                { label: alertingI18n.queries, options: querySelectOptions },
+                { label: alertingI18n.Tags_848eed0fbd, options: tagSelectOptions },
               ],
               selectedOptions:
                 !_.isEmpty(values.query) && !_.isEmpty(values.query.queryName)
@@ -93,7 +94,7 @@ class DocumentLevelTriggerExpression extends Component {
                 onClick={() => arrayHelpers.remove(index)}
                 data-test-subj={`documentLevelTriggerExpression_removeConditionButton_${formFieldName}`}
               >
-                Remove condition
+                {alertingI18n.removeCondition}
               </EuiSmallButton>
             </EuiCompressedFormRow>
           </EuiFlexItem>

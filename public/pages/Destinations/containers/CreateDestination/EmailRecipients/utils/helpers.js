@@ -5,6 +5,7 @@
 
 import { MAX_QUERY_RESULT_SIZE } from '../../../../../../utils/constants';
 import { getDataSourceId } from '../../../../../utils/helpers';
+import { alertingI18n } from '../../../../../../utils/alerting_i18n';
 
 export default async function getEmailGroups(httpClient, searchText = '') {
   try {
@@ -18,13 +19,13 @@ export default async function getEmailGroups(httpClient, searchText = '') {
     if (response.ok) {
       return response.emailGroups;
     } else {
-      console.log('Unable to get email groups', response.err);
+      console.log(alertingI18n.Unable_to_get_email_groups_985798def0, response.err);
       // TODO: 'response.ok' is 'false' when there is no alerting config index in the cluster, and notification should not be shown to new Alerting users
       // backendErrorNotification(notifications, 'get', 'email groups', response.err);
       return [];
     }
   } catch (err) {
-    console.log('Unable to get email groups', err);
+    console.log(alertingI18n.Unable_to_get_email_groups_985798def0, err);
     return [];
   }
 }

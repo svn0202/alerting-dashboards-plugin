@@ -14,20 +14,21 @@ import { MAX_FINDINGS_COUNT } from '../../containers/FindingsDashboard';
 import { OPERATORS_MAP } from '../../../CreateMonitor/components/MonitorExpressions/expressions/utils/constants';
 import { validDocLevelGraphQueries } from '../../../CreateMonitor/components/DocumentLevelMonitorQueries/utils/helpers';
 import { getDataSourceQueryObj } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const TABLE_TAB_IDS = {
-  ALERTS: { id: 'alerts', name: 'Alerts' },
-  FINDINGS: { id: 'findings', name: 'Document findings' },
+  ALERTS: { id: 'alerts', name: alertingI18n.Alerts_d0efe0b2c7 },
+  FINDINGS: { id: 'findings', name: alertingI18n.Document_findings_a42173c518 },
 };
 
 export const ALERTS_FINDING_COLUMN = {
   field: 'related_doc_ids',
-  name: 'Document',
+  name: alertingI18n.Document_e214b8a299,
   sortable: true,
   truncateText: true,
   render: (related_doc_ids, alert) => {
     if (_.isEmpty(related_doc_ids))
-      console.log('Alerts index contains an entry with 0 related document IDs:', alert);
+      console.log(alertingI18n.Alerts_index_contains_an_entry_with_0_re_1504476f71, alert);
     return related_doc_ids.length > 1 ? (
       <FindingsPopover docIds={related_doc_ids} />
     ) : (
@@ -47,12 +48,12 @@ export const getAlertsFindingColumn = (
 ) => {
   return {
     field: 'related_doc_ids',
-    name: 'Document',
+    name: alertingI18n.Document_e214b8a299,
     sortable: true,
     truncateText: true,
     render: (related_doc_ids, alert) => {
       if (_.isEmpty(related_doc_ids))
-        console.log('Alerts index contains an entry with 0 related document IDs:', alert);
+        console.log(alertingI18n.Alerts_index_contains_an_entry_with_0_re_1504476f71, alert);
       return (
         <FindingFlyout
           alert={alert}
@@ -72,7 +73,7 @@ export const getAlertsFindingColumn = (
 export const findingsColumnTypes = (isAlertsFlyout = false) => [
   {
     field: 'document_list',
-    name: 'Document',
+    name: alertingI18n.Document_e214b8a299,
     sortable: true,
     truncateText: true,
     render: (document_list, finding) => {
@@ -91,12 +92,12 @@ export const findingsColumnTypes = (isAlertsFlyout = false) => [
   },
   {
     field: 'queries',
-    name: 'Query',
+    name: alertingI18n.Query_a618b4be8d,
     sortable: true,
     truncateText: false,
     render: (queries, finding) => {
       if (_.isEmpty(queries))
-        console.log('Findings index contains an entry with 0 queries:', finding);
+        console.log(alertingI18n.Findings_index_contains_an_entry_with_0__89e0edbb36, finding);
       return queries.length > 1 ? (
         <FindingsPopover queries={queries} />
       ) : (
@@ -106,7 +107,7 @@ export const findingsColumnTypes = (isAlertsFlyout = false) => [
   },
   {
     field: 'timestamp',
-    name: 'Time found',
+    name: alertingI18n.Time_found_9bb57c0b43,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -199,7 +200,7 @@ export async function getFindings({
   if (resp.ok) {
     return getFindingsForMonitor(resp.findings, monitorId);
   } else {
-    console.log('Error getting findings:', resp);
+    console.log(alertingI18n.Error_getting_findings_8f7b1fc8bf, resp);
     backendErrorNotification(notifications, 'get', 'findings', resp.err);
   }
 }

@@ -16,11 +16,12 @@ import {
 import { AGGREGATION_TYPES, EXPRESSION_STYLE, POPOVER_STYLE } from './utils/constants';
 import { FormikComboBox, FormikSelect } from '../../../../../components/FormControls';
 import { hasError, isInvalid, requiredValidation } from '../../../../../utils/validate';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export default function MetricPopover(
   { options, closePopover, expressionWidth, index, flyoutMode } = this.props
 ) {
-  const validationString = 'Please select a field for the metric aggregation.';
+  const validationString = alertingI18n.Please_select_a_field_for_the_metric_agg_686cdbf64b;
 
   const onChangeAggWrapper = (e, field, form) => {
     form.setFieldValue(`aggregations.${index}.aggregationType`, e.target.value);
@@ -51,7 +52,7 @@ export default function MetricPopover(
                 }}
                 formRow
                 rowProps={{
-                  label: 'Aggregation',
+                  label: alertingI18n.aggregation,
                 }}
               />
             </EuiFlexItem>
@@ -66,12 +67,12 @@ export default function MetricPopover(
                 formRow
                 fieldProps={{ validate: requiredValidation(validationString) }}
                 rowProps={{
-                  label: 'Field',
+                  label: alertingI18n.Field_c326a4660b,
                   isInvalid,
                   error: hasError,
                 }}
                 inputProps={{
-                  placeholder: 'Select a field',
+                  placeholder: alertingI18n.Select_a_field_fd6294adde,
                   options,
                   onChange: onChangeFieldWrapper,
                   onBlur: (e, field, form) => {
@@ -97,7 +98,7 @@ export default function MetricPopover(
                   closePopover();
                 }}
               >
-                Cancel
+                {alertingI18n.Cancel_77dfd2135f}
               </EuiSmallButtonEmpty>
             </EuiFlexItem>
             <EuiFlexItem>
@@ -107,7 +108,7 @@ export default function MetricPopover(
                   closePopover();
                 }}
               >
-                Save
+                {alertingI18n.Save_efc007a393}
               </EuiSmallButton>
             </EuiFlexItem>
           </EuiFlexGroup>

@@ -9,6 +9,7 @@ import { bucketColumns } from './tableUtils';
 import { ALERT_STATE, DEFAULT_EMPTY_DATA } from '../../../utils/constants';
 import queryString from 'query-string';
 import { GET_ALERTS_SORT_FILTERS } from '../../../../server/services/AlertService';
+import { alertingFmt } from '../../../utils/alerting_i18n';
 
 export function groupAlertsByTrigger(alerts) {
   if (_.isUndefined(alerts)) return _.cloneDeep(EMPTY_ALERT_LIST.alerts);
@@ -98,10 +99,7 @@ export function getInitialSize(
 }
 
 export function displayAcknowledgedAlertsToast(notifications, successfulCount = 0) {
-  const successfulText = `Successfully acknowledged ${successfulCount} ${
-    successfulCount === 1 ? 'alert' : 'alerts'
-  }.`;
-  if (successfulCount > 0) notifications.toasts.addSuccess(successfulText);
+  if (successfulCount > 0) notifications.toasts.addSuccess(alertingFmt.acknowledgedCount(successfulCount));
 }
 
 export function filterActiveAlerts(alerts = []) {

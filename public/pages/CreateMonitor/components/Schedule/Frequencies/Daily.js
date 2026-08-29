@@ -8,6 +8,7 @@ import { Field } from 'formik';
 import moment from 'moment';
 import { EuiFormRow, EuiDatePicker, EuiFlexGroup, EuiFlexItem } from '@elastic/eui';
 import TimezoneComboBox from './TimezoneComboBox';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const Daily = ({ compressed }) => {
   return (
@@ -18,7 +19,7 @@ const Daily = ({ compressed }) => {
             field: { value, onChange, onBlur, className, ...rest },
             form: { touched, errors, setFieldValue },
           }) => (
-            <EuiFormRow label="Around" style={{ marginTop: '0px' }} compressed={compressed}>
+            <EuiFormRow label={alertingI18n.Around_68908ffb5e} style={{ marginTop: '0px' }} compressed={compressed}>
               <EuiDatePicker
                 showTimeSelect
                 showTimeSelectOnly

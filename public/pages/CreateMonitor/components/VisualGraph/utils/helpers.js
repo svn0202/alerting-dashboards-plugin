@@ -7,6 +7,7 @@ import _ from 'lodash';
 import moment from 'moment';
 
 import { selectOptionValueToText } from '../../MonitorExpressions/expressions/utils/helpers';
+import { alertingFmt } from '../../../../../utils/alerting_i18n';
 import {
   AGGREGATION_TYPES,
   UNITS_OF_TIME,
@@ -181,10 +182,10 @@ export function getAggregationGraphHint(hint) {
 }
 
 export function getGraphDescription(bucketValue, bucketUnitOfTime, groupBy) {
-  const text = `FOR THE LAST ${bucketValue} ${selectOptionValueToText(
-    bucketUnitOfTime,
-    UNITS_OF_TIME
-  )}`;
+  const text = alertingFmt.graphForTheLast(
+    bucketValue,
+    selectOptionValueToText(bucketUnitOfTime, UNITS_OF_TIME)
+  );
   if (_.isEmpty(groupBy)) return text;
-  return text + ` GROUP BY ${groupBy}`;
+  return `${text} ${alertingFmt.graphGroupBy(groupBy)}`;
 }

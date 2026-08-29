@@ -21,8 +21,9 @@ import {
 } from '@elastic/eui';
 import { getFindings } from './findingsUtils';
 import { DEFAULT_GET_FINDINGS_PARAMS } from '../../../../../server/services/FindingService';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
-export const NO_FINDING_DOC_ID_TEXT = 'No document ID';
+export const NO_FINDING_DOC_ID_TEXT = alertingI18n.No_document_ID_6ee342a924;
 
 export default class FindingFlyout extends Component {
   constructor(props) {
@@ -109,7 +110,7 @@ export default class FindingFlyout extends Component {
           <EuiFlexGroup justifyContent="flexStart" alignItems="center">
             <EuiFlexItem className="eui-textTruncate">
               <EuiTitle size={'m'} className="eui-textTruncate">
-                <h3 id={findingId || `temp_finding_${docId}`}>Document finding</h3>
+                <h3 id={findingId || `temp_finding_${docId}`}>{alertingI18n.Document_finding_a16c0984ec}</h3>
               </EuiTitle>
             </EuiFlexItem>
             <EuiFlexItem grow={false}>
@@ -127,7 +128,7 @@ export default class FindingFlyout extends Component {
           <EuiFlexGrid columns={2} direction={'column'} gutterSize={'m'}>
             <EuiFlexItem grow={false}>
               <EuiText size="s">
-                <strong>Document ID</strong>
+                <strong>{alertingI18n.Document_ID_dd437990d5}</strong>
                 <p>{docId}</p>
               </EuiText>
             </EuiFlexItem>
@@ -136,7 +137,7 @@ export default class FindingFlyout extends Component {
             {!_.isEmpty(findingId) && (
               <EuiFlexItem grow={false}>
                 <EuiText size="s">
-                  <strong>Finding ID</strong>
+                  <strong>{alertingI18n.Finding_ID_0d6e6cdbcd}</strong>
                   <p>{findingId}</p>
                 </EuiText>
               </EuiFlexItem>
@@ -144,7 +145,7 @@ export default class FindingFlyout extends Component {
 
             <EuiFlexItem grow={false}>
               <EuiText size="s">
-                <strong>Index</strong>
+                <strong>{alertingI18n.Index_c2df9b9326}</strong>
                 <p>{index}</p>
               </EuiText>
             </EuiFlexItem>
@@ -153,14 +154,14 @@ export default class FindingFlyout extends Component {
           <EuiHorizontalRule margin={'l'} />
 
           <EuiText size="s">
-            <strong>Queries</strong>
+            <strong>{alertingI18n.queries}</strong>
             {queriesDisplay}
           </EuiText>
 
           <EuiHorizontalRule margin={'l'} />
 
           <EuiText size="s">
-            <strong>Document</strong>
+            <strong>{alertingI18n.Document_e214b8a299}</strong>
           </EuiText>
           <EuiCodeBlock
             language={'json'}

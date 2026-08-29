@@ -7,6 +7,7 @@ import React from 'react';
 import { getDataSourceEnabled, getDataSource, getAssistantClient } from '../../services/services';
 import _ from 'lodash';
 import { ShowAlertComments } from '../../components/Comments/ShowAlertComments';
+import { alertingI18n } from '../../utils/alerting_i18n';
 import { 
   COMMENTS_ENABLED_SETTING,
   SUMMARY_AGENT_CONFIG_ID,
@@ -54,7 +55,7 @@ export function constructUrlFromDataSource(url) {
 }
 
 export const appendCommentsAction = (columns, httpClient) => {
-  const actionsColumn = columns.find(({ name }) => name === 'Actions');
+  const actionsColumn = columns.find(({ name }) => name === alertingI18n.Actions_c3cd636a58);
   const showCommentsAction = {
     render: (alert) => <ShowAlertComments alert={alert} httpClient={httpClient} />,
   };
@@ -63,7 +64,7 @@ export const appendCommentsAction = (columns, httpClient) => {
     actionsColumn.actions.push(showCommentsAction);
   } else {
     columns.push({
-      name: 'Actions',
+      name: alertingI18n.Actions_c3cd636a58,
       sortable: false,
       actions: [showCommentsAction],
     });
@@ -85,7 +86,7 @@ export async function getIsAgentConfigured(dataSourceId){
     return res.exists;
   }
   catch(e){
-    console.error('Error while checking if agent is configured:', e);
+    console.error(alertingI18n.Error_while_checking_if_agent_is_configu_65b308944c, e);
     return false;
   }
 }
@@ -122,7 +123,7 @@ export async function getClusterSetting(httpClient, setting, defaultValue) {
       );
     }
   } catch (e) {
-    console.log('Error while retrieving settings:', e);
+    console.log(alertingI18n.Error_while_retrieving_settings_cfcdc9c51b, e);
   }
 
   return cluserSetting;

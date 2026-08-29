@@ -62,6 +62,7 @@ import {
   getIsCommentsEnabled,
 } from '../../../../pages/utils/helpers';
 import { getSeverityText } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const DEFAULT_NUM_FLYOUT_ROWS = 10;
 
@@ -358,14 +359,14 @@ export default class AlertsDashboardFlyoutComponent extends Component {
         case MONITOR_TYPE.COMPOSITE_LEVEL:
           columns = _.cloneDeep(queryColumns);
           columns.push({
-            name: 'Actions',
+            name: alertingI18n.Actions_c3cd636a58,
             sortable: false,
             actions: [
               {
                 render: (alert) => (
-                  <EuiToolTip content={'View details'}>
+                  <EuiToolTip content={alertingI18n.View_details_badd385121}>
                     <EuiSmallButtonIcon
-                      aria-label={'View details'}
+                      aria-label={alertingI18n.View_details_badd385121}
                       data-test-subj={`view-details-icon`}
                       iconType={'inspect'}
                       onClick={() => {
@@ -403,7 +404,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
       onSelectionChange: this.onSelectionChange,
       selectable: (item) => item.state === ALERT_STATE.ACTIVE,
       selectableMessage: (selectable) =>
-        selectable ? undefined : 'Only active alerts can be acknowledged.',
+        selectable ? undefined : alertingI18n.Only_active_alerts_can_be_acknowledged_631e0e8ae2,
     };
 
     const sorting = {
@@ -420,7 +421,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
           disabled={selectedItems.length <= 0}
           data-test-subj={'flyoutAcknowledgeAlertsButton'}
         >
-          Acknowledge
+          {alertingI18n.Acknowledge_9beb96dac8}
         </EuiSmallButton>,
       ];
       if (!_.isEmpty(detectorId)) {
@@ -429,7 +430,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
             href={`${OPENSEARCH_DASHBOARDS_AD_PLUGIN}#/detectors/${detectorId}`}
             target="_blank"
           >
-            View detector <EuiIcon type="popout" />
+            {alertingI18n.viewDetector} <EuiIcon type="popout" />
           </EuiSmallButton>
         );
       }
@@ -439,7 +440,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
     const trimmedAlerts = alerts.slice(page * size, page * size + size);
     return (
       <ContentPanel
-        title={'Alerts'}
+        title={alertingI18n.Alerts_d0efe0b2c7}
         titleSize={'s'}
         bodyStyles={{ padding: 'initial' }}
         actions={actions()}
@@ -473,7 +474,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
           selection={selection}
           hasActions={true}
           onChange={this.onTableChange}
-          noItemsMessage={loading ? 'Loading alerts...' : 'No alerts.'}
+          noItemsMessage={loading ? alertingI18n.Loading_alerts_6323830676 : alertingI18n.No_alerts_b9d5d070e8}
           data-test-subj={`alertsDashboardFlyout_table_${trigger_name}`}
         />
       </ContentPanel>
@@ -591,13 +592,13 @@ export default class AlertsDashboardFlyoutComponent extends Component {
         <EuiFlexGroup>
           <EuiFlexItem>
             <EuiText size="s" data-test-subj={`alertsDashboardFlyout_triggerName_${trigger_name}`}>
-              <strong>Trigger name</strong>
+              <strong>{alertingI18n.Trigger_name_04922bb199}</strong>
               <p>{trigger_name}</p>
             </EuiText>
           </EuiFlexItem>
           <EuiFlexItem>
             <EuiText size="s" data-test-subj={`alertsDashboardFlyout_severity_${trigger_name}`}>
-              <strong>Severity</strong>
+              <strong>{alertingI18n.Severity_de314fa0c9}</strong>
               <p>{getSeverityText(severity) || severity || DEFAULT_EMPTY_DATA}</p>
             </EuiText>
           </EuiFlexItem>
@@ -608,13 +609,13 @@ export default class AlertsDashboardFlyoutComponent extends Component {
         <EuiFlexGroup>
           <EuiFlexItem>
             <EuiText size="s">
-              <strong>Trigger start time</strong>
+              <strong>{alertingI18n.Trigger_start_time_e37f40bcf3}</strong>
               <p>{getTime(start_time)}</p>
             </EuiText>
           </EuiFlexItem>
           <EuiFlexItem>
             <EuiText size="s">
-              <strong>Trigger last updated</strong>
+              <strong>{alertingI18n.Trigger_last_updated_0c577ece34}</strong>
               <p>{getTime(last_notification_time)}</p>
             </EuiText>
           </EuiFlexItem>
@@ -625,7 +626,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
         <EuiFlexGroup>
           <EuiFlexItem>
             <EuiText size="s" data-test-subj={`alertsDashboardFlyout_monitor_${trigger_name}`}>
-              <strong>Monitor</strong>
+              <strong>{alertingI18n.Monitor_ec0f106980}</strong>
               <p>
                 <EuiLink href={monitorUrl}>{monitor_name}</EuiLink>
               </p>
@@ -633,7 +634,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
           </EuiFlexItem>
           <EuiFlexItem>
             <EuiText size="s">
-              <strong>Monitor data sources</strong>
+              <strong>{alertingI18n.Monitor_data_sources_e0580e84f4}</strong>
               <p style={{ whiteSpace: 'pre-wrap' }}>{dataSources}</p>
             </EuiText>
           </EuiFlexItem>
@@ -644,9 +645,9 @@ export default class AlertsDashboardFlyoutComponent extends Component {
         <EuiFlexGroup>
           <EuiFlexItem>
             <EuiText size="s" data-test-subj={`alertsDashboardFlyout_conditions_${trigger_name}`}>
-              <strong>{displayMultipleConditions ? 'Conditions' : 'Condition'}</strong>
+              <strong>{displayMultipleConditions ? alertingI18n.conditions : alertingI18n.Condition_2f4979324e}</strong>
               <p style={{ whiteSpace: 'pre-wrap' }}>
-                {loadingMonitors || loading ? 'Loading conditions...' : condition}
+                {loadingMonitors || loading ? alertingI18n.Loading_conditions_46af73c80f : condition}
               </p>
             </EuiText>
           </EuiFlexItem>
@@ -654,7 +655,7 @@ export default class AlertsDashboardFlyoutComponent extends Component {
           {![MONITOR_TYPE.DOC_LEVEL, MONITOR_TYPE.COMPOSITE_LEVEL].includes(monitorType) && (
             <EuiFlexItem>
               <EuiText size="s" data-test-subj={`alertsDashboardFlyout_timeRange_${trigger_name}`}>
-                <strong>Time range for the last</strong>
+                <strong>{alertingI18n.Time_range_for_the_last_528c0515fa}</strong>
                 <p>{timeRangeForLast}</p>
               </EuiText>
             </EuiFlexItem>
@@ -668,16 +669,16 @@ export default class AlertsDashboardFlyoutComponent extends Component {
             <EuiFlexGroup>
               <EuiFlexItem>
                 <EuiText size="s" data-test-subj={`alertsDashboardFlyout_filters_${trigger_name}`}>
-                  <strong>Filters</strong>
-                  <p>{loadingMonitors || loading ? 'Loading filters...' : filters}</p>
+                  <strong>{alertingI18n.Filters_96e578211a}</strong>
+                  <p>{loadingMonitors || loading ? alertingI18n.Loading_filters_174aef0dd1 : filters}</p>
                 </EuiText>
               </EuiFlexItem>
               <EuiFlexItem>
                 <EuiText size="s" data-test-subj={`alertsDashboardFlyout_groupBy_${trigger_name}`}>
-                  <strong>Group by</strong>
+                  <strong>{alertingI18n.Group_by_8f0d8d8348}</strong>
                   <p>
                     {loadingMonitors || loading
-                      ? 'Loading groups...'
+                      ? alertingI18n.Loading_groups_81e89b1973
                       : !_.isEmpty(groupBy)
                       ? _.join(_.orderBy(groupBy), ', ')
                       : DEFAULT_EMPTY_DATA}

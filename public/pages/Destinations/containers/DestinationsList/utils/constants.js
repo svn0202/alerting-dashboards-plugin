@@ -4,6 +4,7 @@
  */
 
 import { DESTINATION_OPTIONS } from '../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export const DEFAULT_QUERY_PARAMS = {
   from: 0,
@@ -19,7 +20,7 @@ export const MAX_DESTINATIONS = 200;
 export const staticColumns = [
   {
     field: 'name',
-    name: 'Destination name',
+    name: alertingI18n.Destination_name_773fd847fc,
     sortable: true,
     truncateText: true,
     textOnly: true,
@@ -27,7 +28,7 @@ export const staticColumns = [
   },
   {
     field: 'type',
-    name: 'Destination type',
+    name: alertingI18n.Destination_type_44e6ef49af,
     truncateText: true,
     sortable: true,
     textOnly: true,
@@ -38,7 +39,7 @@ export const staticColumns = [
       if (actionType.length > 0) {
         return actionType[0].text;
       } else {
-        return 'Unsupported Type';
+        return alertingI18n.Unsupported_Type_19616f0d4d;
       }
     },
   },

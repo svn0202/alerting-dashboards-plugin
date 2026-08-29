@@ -4,6 +4,7 @@
  */
 
 import { euiPaletteForStatus } from '@elastic/eui';
+import { alertingI18n } from '../utils/alerting_i18n';
 
 export const ALERT_STATE = Object.freeze({
   ACTIVE: 'ACTIVE',
@@ -82,15 +83,15 @@ export const BACKEND_CHANNEL_TYPE = Object.freeze({
 });
 
 export const CHANNEL_TYPE = Object.freeze({
-  [BACKEND_CHANNEL_TYPE.SLACK]: 'Slack',
-  [BACKEND_CHANNEL_TYPE.EMAIL]: 'Email',
+  [BACKEND_CHANNEL_TYPE.SLACK]: alertingI18n.Slack_430b38bf6d,
+  [BACKEND_CHANNEL_TYPE.EMAIL]: alertingI18n.Email_84add5b295,
   [BACKEND_CHANNEL_TYPE.CHIME]: 'Chime',
-  [BACKEND_CHANNEL_TYPE.CUSTOM_WEBHOOK]: 'Custom webhook',
-  [BACKEND_CHANNEL_TYPE.SES]: 'Amazon SES',
-  [BACKEND_CHANNEL_TYPE.SNS]: 'Amazon SNS',
+  [BACKEND_CHANNEL_TYPE.CUSTOM_WEBHOOK]: alertingI18n.Custom_webhook_1c5dca4699,
+  [BACKEND_CHANNEL_TYPE.SES]: alertingI18n.Amazon_SES_4e0edde019,
+  [BACKEND_CHANNEL_TYPE.SNS]: alertingI18n.Amazon_SNS_dbc1bcaf94,
 });
 
-export const DEFAULT_PREVIEW_ERROR_MSG = 'There was a problem previewing the detector.';
+export const DEFAULT_PREVIEW_ERROR_MSG = alertingI18n.There_was_a_problem_previewing_the_detec_df91f4bc54;
 
 export const PREVIEW_ERROR_TYPE = {
   EXCEPTION: 0,
@@ -115,31 +116,31 @@ const paletteColors = euiPaletteForStatus(5);
 export const SEVERITY_OPTIONS = [
   {
     value: '1',
-    text: '1 (Highest)',
+    text: alertingI18n.s_1_Highest_ed85e1d9a1,
     badgeText: 'Highest',
     color: { background: paletteColors[4], text: 'white' },
   },
   {
     value: '2',
-    text: '2 (High)',
+    text: alertingI18n.s_2_High_30e2f16ec8,
     badgeText: 'High',
     color: { background: paletteColors[3], text: 'white' },
   },
   {
     value: '3',
-    text: '3 (Medium)',
+    text: alertingI18n.s_3_Medium_b47e73066d,
     badgeText: 'Medium',
     color: { background: paletteColors[2], text: 'black' },
   },
   {
     value: '4',
-    text: '4 (Low)',
+    text: alertingI18n.s_4_Low_304515c01f,
     badgeText: 'Low',
     color: { background: paletteColors[1], text: 'white' },
   },
   {
     value: '5',
-    text: '5 (Lowest)',
+    text: alertingI18n.s_5_Lowest_2f78c65df8,
     badgeText: 'Lowest',
     color: { background: paletteColors[0], text: 'white' },
   },

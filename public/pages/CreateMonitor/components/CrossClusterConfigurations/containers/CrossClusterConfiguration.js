@@ -11,6 +11,7 @@ import { MONITOR_TYPE } from '../../../../../utils/constants';
 import { connect } from 'formik';
 import { validateIndex } from '../../../../../utils/validate';
 import { getDataSourceId } from '../../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 export const CROSS_CLUSTER_SETUP_LINK =
   'https://opensearch.org/docs/latest/security/access-control/cross-cluster-search/';
 
@@ -63,7 +64,7 @@ export class CrossClusterConfiguration extends Component {
       if (response.ok) {
         this.parseOptions(response.resp);
       } else {
-        console.log('Error getting clusters:', response);
+        console.log(alertingI18n.Error_getting_clusters_4e6eea3aaa, response);
       }
     } catch (e) {
       console.error(e);
@@ -107,7 +108,7 @@ export class CrossClusterConfiguration extends Component {
     }
 
     const getClusterOptionLabel = (clusterInfo) =>
-      `${clusterInfo.cluster} ${clusterInfo.hub_cluster ? '(Local)' : '(Remote)'}`;
+      alertingFmt.clusterLocalRemote(clusterInfo.cluster, clusterInfo.hub_cluster);
 
     Object.entries(clusterInfos).forEach(([clusterName, clusterInfo]) => {
       const clusterLabel = getClusterOptionLabel(clusterInfo);
@@ -219,8 +220,9 @@ export class CrossClusterConfiguration extends Component {
       outputState = {
         clusterCount: clusterOptions.length,
         clusterOptions: Object.entries(categorizedClusterOptions).map(([category, clusters]) => ({
-          label: category,
+          label: category === 'Local' ? alertingI18n.localGroup : alertingI18n.remoteGroup,
           options: clusters,
+          categoryKey: category,
         })),
         loadedInitialValues: true,
         localClusterName: localClusterName,
@@ -248,7 +250,7 @@ export class CrossClusterConfiguration extends Component {
     const { clusterOptions, selectedClusters, selectedIndexes } = this.state;
     // If no clusters are selected, select the local cluster.
     if (!options.length) {
-      const localClusterOption = clusterOptions.find((category) => category.label === 'Local')
+      const localClusterOption = clusterOptions.find((category) => category.categoryKey === 'Local')
         ?.options[0];
       options.push(localClusterOption);
     }
@@ -330,12 +332,12 @@ export class CrossClusterConfiguration extends Component {
             label: (
               <div>
                 <EuiText size={'xs'}>
-                  <strong>Select clusters</strong>
+                  <strong>{alertingI18n.Select_clusters_4d0dcdf9bc}</strong>
                 </EuiText>
                 <EuiText color={'subdued'} size={'xs'}>
-                  Select a local cluster or remote clusters from cross-cluster connections.{' '}
+                  {alertingI18n.selectLocalOrRemoteClusters}{' '}
                   <EuiLink external href={CROSS_CLUSTER_SETUP_LINK} target={'_blank'}>
-                    Learn more
+                    {alertingI18n.learnMore}
                   </EuiLink>
                 </EuiText>
               </div>
@@ -365,15 +367,15 @@ export class CrossClusterConfiguration extends Component {
               label: (
                 <div>
                   <EuiText size={'xs'}>
-                    <strong>Indexes</strong>
+                    <strong>{alertingI18n.Indexes_f642ee1960}</strong>
                   </EuiText>
                   <EuiText color={'subdued'} size={'xs'}>
-                    Select one or more indexes or wildcard patterns
+                    {alertingI18n.selectIndexesOrPatterns}
                   </EuiText>
                 </div>
               ),
               helpText:
-                'You can use * as a wildcard or date math index resolution in your index pattern.',
+                alertingI18n.You_can_use_as_a_wildcard_or_date_math_i_6a6f00ad47,
               style: { paddingLeft: '10px' },
             }}
             inputProps={{

@@ -32,11 +32,12 @@ import monitorToFormik from '../../../CreateMonitor/containers/CreateMonitor/uti
 import { buildRequest } from '../../../CreateMonitor/containers/DefineMonitor/utils/searchRequests';
 import { getTriggerContext } from '../../utils/helper';
 import { getDataSourceQueryObj } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const MAX_TRIGGER_CONDITIONS = 10;
 
 const defaultRowProps = {
-  label: 'Trigger name',
+  label: alertingI18n.Trigger_name_04922bb199,
   style: { paddingLeft: '10px' },
   isInvalid,
   error: hasError,
@@ -49,7 +50,7 @@ const selectFieldProps = {
 };
 
 const selectRowProps = {
-  label: 'Severity level',
+  label: alertingI18n.Severity_level_51858535ec,
   style: { paddingLeft: '10px', marginTop: '0px' },
   isInvalid,
   error: hasError,
@@ -201,10 +202,10 @@ class DefineDocumentLevelTrigger extends Component {
           <div>
             <div style={{ paddingLeft: '10px', paddingTop: '10px' }}>
               <EuiText>
-                <h4>Trigger conditions</h4>
+                <h4>{alertingI18n.Trigger_conditions_82a1327db4}</h4>
               </EuiText>
               <EuiText color={'subdued'} size={'xs'}>
-                Triggers on documents that match the following conditions
+                {alertingI18n.triggersOnMatchingDocuments}
               </EuiText>
             </div>
 
@@ -229,7 +230,7 @@ class DefineDocumentLevelTrigger extends Component {
               size={'xs'}
               data-test-subj={`addTriggerConditionButton`}
             >
-              + Add condition
+              {alertingI18n.addConditionPlus}
             </EuiButtonEmpty>
             {inputLimitText(
               _.get(triggerValues, `${fieldPath}triggerConditions`, []).length,
@@ -273,7 +274,7 @@ class DefineDocumentLevelTrigger extends Component {
             }}
             size={'s'}
           >
-            Remove trigger
+            {alertingI18n.removeTrigger}
           </EuiButton>
         }
         style={{ paddingBottom: '15px', paddingTop: '10px' }}

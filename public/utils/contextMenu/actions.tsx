@@ -14,6 +14,7 @@ import DocumentationTitle from '../../components/FeatureAnywhereContextMenu/Docu
 import Container from '../../components/FeatureAnywhereContextMenu/Container';
 import { getOverlays, setDataSource } from '../../services';
 import { dataSourceEnabled } from '../../pages/utils/helpers';
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 export const ALERTING_ACTION_CONTEXT = 'ALERTING_ACTION_CONTEXT';
 export const ALERTING_ACTION_CONTEXT_GROUP_ID = 'ALERTING_ACTION_CONTEXT_GROUP_ID';
@@ -67,7 +68,7 @@ export const openContainerInFlyout = async ({
 const grouping: Action['grouping'] = [
   {
     id: ALERTING_ACTION_CONTEXT_GROUP_ID,
-    getDisplayName: () => 'Alerting',
+    getDisplayName: () => alertingI18n.Alerting_60c76bdbb8,
     getIconType: () => 'bell',
     category: 'vis_augmenter',
     order: 30,
@@ -132,7 +133,7 @@ function setDataSourceIdFromSavedObject(indexPattern: any) {
     const dataSourceId = foundRef ? foundRef.id : ''; 
     setDataSource({ dataSourceId });
   } catch (error) {
-    console.error("Error fetching index pattern:", error);
+    console.error(alertingI18n.Error_fetching_index_pattern_f3d0d43936, error);
   }
 }
 

@@ -9,6 +9,7 @@ import { EuiPopover, EuiExpression, EuiFlexGroup, EuiFlexItem } from '@elastic/e
 
 import { POPOVER_STYLE, Expressions, OVER_TYPES, EXPRESSION_STYLE } from './utils/constants';
 import { FormikSelect, FormikFieldNumber } from '../../../../../components/FormControls';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 class OverExpression extends Component {
   onChangeWrapper = (e, field) => {
@@ -78,7 +79,7 @@ class OverExpression extends Component {
         id="over-popover"
         button={
           <EuiExpression
-            description={isGroupedOver ? 'grouped over' : 'over'}
+            description={isGroupedOver ? alertingI18n.groupedOverExpr : alertingI18n.overExpr}
             value={buttonValue}
             isActive={openedStates.OVER}
             onClick={() => openExpression(Expressions.OVER)}

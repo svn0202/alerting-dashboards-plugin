@@ -21,6 +21,7 @@ import { stateToLabel } from '../../../../utils/contextMenu/monitors';
 import { dateOptionsLong } from '../../../../utils/contextMenu/helpers';
 import './styles.scss';
 import { constructUrlFromDataSource } from '../../../../pages/utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 function AssociateExisting({ monitors, selectedMonitorId, setSelectedMonitorId }) {
   const selectedOptions = useMemo(() => {
@@ -49,12 +50,12 @@ function AssociateExisting({ monitors, selectedMonitorId, setSelectedMonitorId }
   const monitorDetails = useMemo(() => {
     if (monitor) {
       return [
-        ['Type', (monitor) => monitor.type],
-        ['Indexes', (monitor) => monitor.indexes],
+        [alertingI18n.Type_3deb745651, (monitor) => monitor.type],
+        [alertingI18n.Indexes_f642ee1960, (monitor) => monitor.indexes],
         ['Triggers', (monitor) => monitor.triggers.length],
-        ['Active alerts', (monitor) => monitor.activeAlerts],
+        [alertingI18n.Active_alerts_750135a7da, (monitor) => monitor.activeAlerts],
         [
-          'Last alert',
+          alertingI18n.Last_alert_6badefe08b,
           (monitor) => {
             if (monitor.date) {
               return new Intl.DateTimeFormat('default', dateOptionsLong).format(monitor.date);
@@ -77,19 +78,18 @@ function AssociateExisting({ monitors, selectedMonitorId, setSelectedMonitorId }
     <div className="associate-existing">
       <EuiText size="xs">
         <p>
-          View existing monitors across your system and add the monitor(s) to a dashboard and
-          visualization.{' '}
+          {alertingI18n.associateExistingHelp}{' '}
           <a
             href="https://opensearch.org/docs/latest/observing-your-data/alerting/dashboards-alerting/"
             target="_blank"
           >
-            Learn more <EuiIcon type="popout" />
+            {alertingI18n.learnMore} <EuiIcon type="popout" />
           </a>
         </p>
       </EuiText>
       <EuiSpacer size="l" />
       <EuiTitle size="s">
-        <h3>Select monitor to associate</h3>
+        <h3>{alertingI18n.Select_monitor_to_associate_8947874f4c}</h3>
       </EuiTitle>
       <EuiSpacer size="m" />
       {!monitors && <EuiLoadingSpinner size="l" />}
@@ -108,10 +108,10 @@ function AssociateExisting({ monitors, selectedMonitorId, setSelectedMonitorId }
 
             setSelectedMonitorId(id);
           }}
-          aria-label="Select monitor to associate"
+          aria-label={alertingI18n.Select_monitor_to_associate_8947874f4c}
           isClearable
           singleSelection={{ asPlainText: true }}
-          placeholder="Search a monitor"
+          placeholder={alertingI18n.Search_a_monitor_818e8c0f20}
         />
       )}
       <EuiSpacer size="xl" />
@@ -132,7 +132,7 @@ function AssociateExisting({ monitors, selectedMonitorId, setSelectedMonitorId }
                 href={constructUrlFromDataSource(`alerting#/monitors/${monitor.id}`)}
                 target="_blank"
               >
-                View monitor page
+                {alertingI18n.viewMonitorPage}
               </EuiLink>
             </EuiFlexItem>
           </EuiFlexGroup>

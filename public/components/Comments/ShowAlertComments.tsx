@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Comment } from "../../models/Comments";
 import { EuiSmallButtonIcon, EuiToolTip } from "@elastic/eui";
 import { AlertCommentsFlyout } from "./AlertCommentsFlyout";
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 export interface ShowAlertCommentsProps {
   alert: any;
@@ -26,9 +27,9 @@ export const ShowAlertComments: React.FC<ShowAlertCommentsProps> = ({ alert, htt
 
   return (
     <>
-      <EuiToolTip content={'Show comments'}>
+      <EuiToolTip content={alertingI18n.Show_comments_448115131b}>
         <EuiSmallButtonIcon
-          aria-label={'Show comments'}
+          aria-label={alertingI18n.Show_comments_448115131b}
           data-test-subj={`show-comments-icon`}
           iconType={'editorComment'}
           onClick={showCommentsFlyout}

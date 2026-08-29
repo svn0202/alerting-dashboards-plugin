@@ -4,6 +4,7 @@
  */
 
 import { URL_TYPE } from '../../../containers/CreateDestination/utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const fqdn = '(?:[a-zA-Z0-9][-a-zA-Z0-9]{0,62}(?:\\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})*)';
 const regname = `(?:[a-zA-Z0-9._-]+(?::[^@]*)?@)?${fqdn}`;
@@ -30,7 +31,7 @@ export const validateUrl = (value, allValues) => {
   if (!value) return 'Required';
   const regexUrl = `^https?:\\/\\/(${regname}|${ipv4}|${ipv6})(:[0-9]{1,5})?([/?#][-a-zA-Z0-9@:%_\\+.~#?&//=]*)?$`;
   const isValidUrl = new RegExp(regexUrl).test(value);
-  if (!isValidUrl) return 'Invalid URL';
+  if (!isValidUrl) return alertingI18n.Invalid_URL_bed22f6094;
 };
 
 export const validateHost = (value, allValues) => {
@@ -39,5 +40,5 @@ export const validateHost = (value, allValues) => {
   if (!value) return 'Required';
   const regexHost = `^${fqdn}|${ipv4}|${ipv6}$`;
   const isValidUrl = new RegExp(regexHost).test(value);
-  if (!isValidUrl) return 'Invalid Host';
+  if (!isValidUrl) return alertingI18n.Invalid_Host_23788593f5;
 };

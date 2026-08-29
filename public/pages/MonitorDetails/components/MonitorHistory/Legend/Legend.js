@@ -6,33 +6,34 @@
 import React from 'react';
 import { EuiFlexGroup, EuiFlexItem, EuiText } from '@elastic/eui';
 import { ALERT_TIMELINE_COLORS_MAP } from '../../../containers/MonitorHistory/utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const timeSeriesLegend = [
   {
-    title: 'Triggered',
+    title: alertingI18n.triggered,
     color: ALERT_TIMELINE_COLORS_MAP.TRIGGERED,
   },
   {
-    title: 'Error',
+    title: alertingI18n.error,
     color: ALERT_TIMELINE_COLORS_MAP.ERROR,
   },
   {
-    title: 'Acknowledge',
+    title: alertingI18n.Acknowledge_9beb96dac8,
     color: ALERT_TIMELINE_COLORS_MAP.ACKNOWLEDGED,
   },
   {
-    title: 'No alerts',
+    title: alertingI18n.No_alerts_e5d64448e5,
     color: ALERT_TIMELINE_COLORS_MAP.NO_ALERTS,
   },
 ];
 
 const bucketTimeSeriesLegend = [
   {
-    title: 'Triggered',
+    title: alertingI18n.triggered,
     color: ALERT_TIMELINE_COLORS_MAP.TRIGGERED,
   },
   {
-    title: 'No alerts',
+    title: alertingI18n.No_alerts_e5d64448e5,
     color: ALERT_TIMELINE_COLORS_MAP.NO_ALERTS,
   },
 ];

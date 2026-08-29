@@ -11,13 +11,14 @@ import { APP_PATH } from '../../../../utils/constants';
 import { MONITORS_NAV_ID } from '../../../../../utils/constants';
 import { getUseUpdatedUx } from '../../../../services';
 import { getURL } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const createMonitorText =
-  'There are no existing alerts. Create a monitor to add triggers and actions. Once an alarm is triggered, the state will show in this table.';
+  alertingI18n.There_are_no_existing_alerts_Create_a_mo_9af3712b7f;
 const createTriggerText =
-  'There are no existing alerts. Create a trigger to start alerting. Once an alarm is triggered, the state will show in this table.';
+  alertingI18n.There_are_no_existing_alerts_Create_a_tr_f3f06b33c1;
 const editTriggerConditionsText =
-  'There are no existing alerts. Adjust trigger conditions to start alerting. Once an alarm is triggered, the state will show in this table.';
+  alertingI18n.There_are_no_existing_alerts_Adjust_trig_5de02b439f;
 
 const getCreateMonitorButton = (landingDataSourceId) => (
   <EuiSmallButton
@@ -27,11 +28,11 @@ const getCreateMonitorButton = (landingDataSourceId) => (
       landingDataSourceId
     )}
   >
-    Create monitor
+    {alertingI18n.Create_monitor_7de43e6810}
   </EuiSmallButton>
 );
 const editMonitorButton = (onCreateTrigger) => (
-  <EuiSmallButtonEmpty onClick={onCreateTrigger}>Edit monitor</EuiSmallButtonEmpty>
+  <EuiSmallButtonEmpty onClick={onCreateTrigger}>{alertingI18n.Edit_monitor_9f0a5b7252}</EuiSmallButtonEmpty>
 );
 
 const DashboardEmptyPrompt = ({ onCreateTrigger, landingDataSourceId, isModal = false }) => {

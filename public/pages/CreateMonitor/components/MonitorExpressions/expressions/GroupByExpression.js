@@ -18,6 +18,7 @@ import {
   TIME_RANGE_TOOLTIP_TEXT,
 } from '../../../containers/CreateMonitor/utils/constants';
 import IconToolTip from '../../../../../components/IconToolTip';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 class GroupByExpression extends Component {
   renderFieldItems = (arrayHelpers, fieldOptions, expressionWidth) => {
@@ -92,15 +93,15 @@ class GroupByExpression extends Component {
         {!flyoutMode && (
           <>
             <EuiText size="xs">
-              <strong>Group by </strong>
-              {!isBucketLevelMonitor ? <i>- optional </i> : null}
+              <strong>{alertingI18n.groupByLabel} </strong>
+              {!isBucketLevelMonitor ? <i>- {alertingI18n.optional} </i> : null}
               <IconToolTip content={GROUP_BY_TOOLTIP_TEXT} iconType="questionInCircle" />
             </EuiText>
             <EuiSpacer size={'s'} />
 
             {values.groupBy.length === 0 && (
               <div>
-                <EuiText size={'xs'}>No group bys defined.</EuiText>
+                <EuiText size={'xs'}>{alertingI18n.No_group_bys_defined_93d59264cb}</EuiText>
               </div>
             )}
           </>
@@ -118,7 +119,7 @@ class GroupByExpression extends Component {
             data-test-subj="addGroupByButton"
             style={flyoutMode ? {} : { paddingTop: '5px' }}
           >
-            + Add group by
+            {alertingI18n.addGroupByPlus}
           </EuiButtonEmpty>
         )}
 

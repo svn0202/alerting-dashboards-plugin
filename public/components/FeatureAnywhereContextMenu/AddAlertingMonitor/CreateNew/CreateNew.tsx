@@ -28,6 +28,7 @@ import { dotNotate } from '../../../../utils/SubmitErrorHandler';
 import './styles.scss';
 import { fetchVisEmbeddable } from '../../../../../../../src/plugins/vis_augmenter/public';
 import { VisualizeEmbeddable } from '../../../../../../../src/plugins/visualizations/public';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, detectorId, isAssociateAllowed, showErrors }) {
   const isDarkMode = getUISettings().get('theme:darkMode') || false;
@@ -92,21 +93,21 @@ function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, de
       <EuiText size="xs">
         <p>
           {flyoutMode === 'create' &&
-            'Create query level monitor, associated with the visualization. Learn more in the documentation.'}
+            alertingI18n.Create_query_level_monitor_associated_wi_2671271b73}
           {flyoutMode === 'adMonitor' &&
-            'Set up and configure alerting monitor for the anomaly detector to receive notifications on visualization when anomalies detected.'}{' '}
+            alertingI18n.Set_up_and_configure_alerting_monitor_fo_8b006f731c}{' '}
           <a
             href="https://opensearch.org/docs/latest/monitoring-plugins/alerting/index/"
             target="_blank"
           >
-            Learn more <EuiIcon type="popout" />
+            {alertingI18n.learnMore} <EuiIcon type="popout" />
           </a>
         </p>
       </EuiText>
       {isShowingErrors && showErrors && (
         <>
           <EuiSpacer size="m" />
-          <EuiCallOut title="Address the following errors:" color="danger" iconType="alert">
+          <EuiCallOut title={alertingI18n.Address_the_following_errors_5541b38ab1} color="danger" iconType="alert">
             <ul>
               {errorList.map((text, index) => (
                 <li key={index}>{text}</li>
@@ -124,7 +125,7 @@ function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, de
           </h4>
         </EuiTitle>
         <EuiCompressedSwitch
-          label="Show visualization"
+          label={alertingI18n.Show_visualization_8f99a18092}
           checked={isShowVis}
           onChange={() => setIsShowVis(!isShowVis)}
         />
@@ -137,7 +138,7 @@ function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, de
         <>
         <EuiSpacer size="l" />
         <EuiTitle size="s">
-          <h3>Monitor details</h3>
+          <h3>{alertingI18n.Monitor_details_45410a088f}</h3>
         </EuiTitle>
         <EuiSpacer size="m" />
 
@@ -151,7 +152,8 @@ function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, de
             <>
               <EuiText size="s" className="create-monitor__frequency">
                 <p>
-                  Runs every {values.period.interval} <span>{unitToLabel[values.period.unit]}</span>
+                  {alertingFmt.runsEvery(values.period.interval)}{' '}
+                  <span>{unitToLabel[values.period.unit]}</span>
                 </p>
               </EuiText>
             </>
@@ -176,7 +178,7 @@ function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, de
           id: 'advancedData',
           isOpen: accordionsOpen.advancedData ?? true,
           onToggle: () => onAccordionToggle('advancedData'),
-          title: 'Advanced data source configuration',
+          title: alertingI18n.Advanced_data_source_configuration_a3ff9db091,
         }}
         >
           <DefineMonitor
@@ -194,7 +196,7 @@ function CreateNew({ embeddable, flyoutMode, formikProps, history, setFlyout, de
         )}
         <EuiSpacer size="xl" />
         <EuiTitle size="s">
-          <h3>Triggers</h3>
+          <h3>{alertingI18n.triggers}</h3>
         </EuiTitle>
         <EuiSpacer size="m" />
         <FieldArray name={'triggerDefinitions'} validateOnChange={true}>

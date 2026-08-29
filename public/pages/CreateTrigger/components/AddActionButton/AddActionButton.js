@@ -9,6 +9,7 @@ import { EuiButton, EuiSmallButtonEmpty, EuiPanel } from '@elastic/eui';
 import { getInitialActionValues } from './utils';
 import { MONITOR_TYPE } from '../../../../utils/constants';
 import './styles.scss';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const AddActionButton = ({
   arrayHelpers,
@@ -20,7 +21,7 @@ const AddActionButton = ({
   fieldPath,
 }) => {
   const buttonText =
-    numActions === undefined || numActions === 0 ? 'Add action' : 'Add another action';
+    numActions === undefined || numActions === 0 ? alertingI18n.Add_action_2824f09f2f : alertingI18n.Add_another_action_c3eea60d57;
   const monitorType = _.get(arrayHelpers, 'form.values.monitor_type', MONITOR_TYPE.QUERY_LEVEL);
   const onClick = () => {
     const actions = _.get(values, `${fieldPath}actions`, []);
@@ -39,7 +40,7 @@ const AddActionButton = ({
         iconType="plusInCircle"
         className="add-action-button__flyout-button"
       >
-        Add notification
+        {alertingI18n.Add_notification_cbf17f5571}
       </EuiSmallButtonEmpty>
     </EuiPanel>
   ) : (

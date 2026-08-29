@@ -23,15 +23,16 @@ import { formikToTrigger } from '../../containers/CreateTrigger/utils/formikToTr
 import { validateExtractionQuery } from '../../../../utils/validate';
 import { TRIGGER_TYPE } from '../../containers/CreateTrigger/utils/constants';
 import { MONITOR_TYPE } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const getExecuteMessage = (response) => {
-  if (!response) return 'No response';
+  if (!response) return alertingI18n.No_response_d25165091f;
   const triggerResults = _.get(response, 'trigger_results');
-  if (!triggerResults) return 'No trigger results';
+  if (!triggerResults) return alertingI18n.No_trigger_results_04ab89ef6e;
   const triggerId = Object.keys(triggerResults)[0];
-  if (!triggerId) return 'No trigger results';
+  if (!triggerId) return alertingI18n.No_trigger_results_04ab89ef6e;
   const executeResults = _.get(triggerResults, `${triggerId}`);
-  if (!executeResults) return 'No execute results';
+  if (!executeResults) return alertingI18n.No_execute_results_8e502730e6;
   const { error } = executeResults;
   return error || getResultsBuckets(executeResults);
 };
@@ -39,7 +40,7 @@ export const getExecuteMessage = (response) => {
 export const getResultsBuckets = (executeResults) => {
   const results = _.get(executeResults, 'agg_result_buckets', {});
   const resultsKeys = _.keys(results);
-  if (_.isEmpty(resultsKeys)) return 'No execute results';
+  if (_.isEmpty(resultsKeys)) return alertingI18n.No_execute_results_8e502730e6;
   const displayResults = resultsKeys.map((key) =>
     _.get(results, `${key}.agg_alert_content.bucket`, {})
   );
@@ -77,7 +78,7 @@ const BucketLevelTriggerQuery = ({
                       <EuiFlexGroup alignItems={'flexEnd'} gutterSize={'s'}>
                         <EuiFlexItem grow={false}>
                           <EuiText size={'xs'}>
-                            <strong>Trigger condition</strong>
+                            <strong>{alertingI18n.Trigger_condition_2a9d27bb33}</strong>
                           </EuiText>
                         </EuiFlexItem>
                         <EuiFlexItem>
@@ -87,7 +88,7 @@ const BucketLevelTriggerQuery = ({
                                 setFlyout({ type: 'triggerCondition', payload: context });
                               }}
                             >
-                              Info
+                              {alertingI18n.info}
                             </EuiLink>
                           </EuiText>
                         </EuiFlexItem>
@@ -119,7 +120,7 @@ const BucketLevelTriggerQuery = ({
                 fullWidth={true}
                 label={
                   <EuiText size={'xs'}>
-                    <strong>Trigger condition response</strong>
+                    <strong>{alertingI18n.Trigger_condition_response_e886c375fe}</strong>
                   </EuiText>
                 }
               >
@@ -143,7 +144,7 @@ const BucketLevelTriggerQuery = ({
         size={'s'}
         style={{ marginLeft: '10px' }}
       >
-        Preview condition response
+        {alertingI18n.previewConditionResponse}
       </EuiButton>
     </div>
   );

@@ -12,6 +12,7 @@ import { AnomaliesChart } from '../../../CreateMonitor/components/AnomalyDetecto
 import { EmptyFeaturesMessage } from '../../../CreateMonitor/components/AnomalyDetectors/EmptyFeaturesMessage/EmptyFeaturesMessage';
 import { EmptyDetectorMessage } from '../../../CreateMonitor/components/AnomalyDetectors/EmptyDetectorMessage/EmptyDetectorMessage';
 import { PREVIEW_ERROR_TYPE } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 /**
   *
@@ -61,7 +62,7 @@ class AnomalyDetectorTrigger extends React.Component {
                     thresholdEnum={adValues.anomalyGradeThresholdEnum}
                     keyFieldName={`${fieldPath}anomalyDetector.anomalyGradeThresholdEnum`}
                     valueFieldName={`${fieldPath}anomalyDetector.anomalyGradeThresholdValue`}
-                    label="Anomaly grade threshold"
+                    label={alertingI18n.Anomaly_grade_threshold_87ca022c8a}
                   />
                   {!flyoutMode && (
                     <>
@@ -84,7 +85,7 @@ class AnomalyDetectorTrigger extends React.Component {
                     thresholdEnum={adValues.anomalyConfidenceThresholdEnum}
                     keyFieldName={`${fieldPath}anomalyDetector.anomalyConfidenceThresholdEnum`}
                     valueFieldName={`${fieldPath}anomalyDetector.anomalyConfidenceThresholdValue`}
-                    label="Anomaly confidence threshold"
+                    label={alertingI18n.Anomaly_confidence_threshold_6d9d2b0199}
                   />
                   {!flyoutMode && (
                     <>
@@ -116,7 +117,7 @@ class AnomalyDetectorTrigger extends React.Component {
                     thresholdEnum={adValues.anomalyGradeThresholdEnum}
                     keyFieldName={`${fieldPath}anomalyDetector.anomalyGradeThresholdEnum`}
                     valueFieldName={`${fieldPath}anomalyDetector.anomalyGradeThresholdValue`}
-                    label="Anomaly grade threshold"
+                    label={alertingI18n.Anomaly_grade_threshold_87ca022c8a}
                   />
                   <EuiSpacer size="m" />
                   <TriggerExpressions
@@ -124,7 +125,7 @@ class AnomalyDetectorTrigger extends React.Component {
                     thresholdEnum={adValues.anomalyConfidenceThresholdEnum}
                     keyFieldName={`${fieldPath}anomalyDetector.anomalyConfidenceThresholdEnum`}
                     valueFieldName={`${fieldPath}anomalyDetector.anomalyConfidenceThresholdValue`}
-                    label="Anomaly confidence threshold"
+                    label={alertingI18n.Anomaly_confidence_threshold_6d9d2b0199}
                   />
                 </React.Fragment>
               );

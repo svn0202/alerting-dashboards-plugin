@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 import {
   EuiCompressedFieldSearch,
   EuiFlexGroup,
@@ -19,9 +20,9 @@ const MONITOR_STATES = {
 };
 
 const states = [
-  { value: MONITOR_STATES.ALL, text: 'All states' },
-  { value: MONITOR_STATES.ENABLED, text: 'Enabled' },
-  { value: MONITOR_STATES.DISABLED, text: 'Disabled' },
+  { value: MONITOR_STATES.ALL, text: alertingI18n.All_states_1740d80893 },
+  { value: MONITOR_STATES.ENABLED, text: alertingI18n.Enabled_df174a3f2f },
+  { value: MONITOR_STATES.DISABLED, text: alertingI18n.Disabled_f4f4473df8 },
 ];
 
 const MonitorControls = ({
@@ -39,7 +40,7 @@ const MonitorControls = ({
       <EuiCompressedFieldSearch
         fullWidth={true}
         value={search}
-        placeholder="Search"
+        placeholder={alertingI18n.Search_bce0641417}
         onChange={onSearchChange}
       />
     </EuiFlexItem>

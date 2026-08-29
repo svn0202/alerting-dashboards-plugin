@@ -13,6 +13,7 @@ import ContentPanel from '../../../../components/ContentPanel';
 import { MONITOR_TYPE } from '../../../../utils/constants';
 import { TRIGGER_TYPE } from '../../../CreateTrigger/containers/CreateTrigger/utils/constants';
 import { conditionToExpressions } from '../../../CreateTrigger/utils/helper';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 export const MAX_TRIGGERS = 10;
 
@@ -49,8 +50,8 @@ const expressionsToFormattedCondition = (expressions) => {
     OR: 'OR ',
     NOT: 'NOT',
     '': '',
-    AND_NOT: 'AND NOT',
-    OR_NOT: 'OR NOT',
+    AND_NOT: alertingI18n.AND_NOT_1e1ca4732a,
+    OR_NOT: alertingI18n.OR_NOT_f52ad3da95,
   };
 
   const condition = expressions.reduce((query, expression) => {
@@ -166,14 +167,14 @@ export default class Triggers extends Component {
     const columns = [
       {
         field: 'name',
-        name: 'Name',
+        name: alertingI18n.Name_709a23220f,
         sortable: true,
         truncateText: true,
         width: '15%',
       },
       {
         field: 'actions',
-        name: 'Number of actions',
+        name: alertingI18n.Number_of_actions_41bee5fd10,
         sortable: true,
         truncateText: false,
         render: (actions) => actions.length,
@@ -181,7 +182,7 @@ export default class Triggers extends Component {
       },
       {
         field: 'severity',
-        name: 'Severity',
+        name: alertingI18n.Severity_de314fa0c9,
         sortable: true,
         truncateText: false,
         width: '10%',
@@ -190,7 +191,7 @@ export default class Triggers extends Component {
 
     if (monitor.monitor_type === MONITOR_TYPE.COMPOSITE_LEVEL) {
       columns.splice(1, 0, {
-        name: 'Condition',
+        name: alertingI18n.Condition_2f4979324e,
         render: (item) => {
           return this.state.triggerConditionsById[item.id] ?? '–';
         },
@@ -202,7 +203,7 @@ export default class Triggers extends Component {
 
     return (
       <ContentPanel
-        title={`Triggers (${numOfTriggers})`}
+        title={alertingFmt.triggersCount(numOfTriggers)}
         titleSize="s"
         bodyStyles={{ padding: 'initial' }}
       >
@@ -213,7 +214,7 @@ export default class Triggers extends Component {
           columns={columns}
           sorting={sorting}
           onTableChange={this.onTableChange}
-          noItemsMessage={'There are no triggers.'}
+          noItemsMessage={alertingI18n.There_are_no_triggers_aecb8d1cb7}
         />
       </ContentPanel>
     );

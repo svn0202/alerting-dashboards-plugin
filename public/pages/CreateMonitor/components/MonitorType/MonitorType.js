@@ -8,6 +8,7 @@ import { EuiFlexGrid, EuiFlexItem, EuiFormLabel, EuiSpacer, EuiText } from '@ela
 import FormikCheckableCard from '../../../../components/FormControls/FormikCheckableCard';
 import { MONITOR_TYPE, SEARCH_TYPE } from '../../../../utils/constants';
 import { FORMIK_INITIAL_TRIGGER_VALUES } from '../../../CreateTrigger/containers/CreateTrigger/utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 import {
   DEFAULT_DOCUMENT_LEVEL_QUERY,
   FORMIK_INITIAL_VALUES,
@@ -41,42 +42,37 @@ const onChangeDefinition = (e, form) => {
 
 const queryLevelDescription = (
   <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '10px', paddingTop: '0px' }}>
-    Per query monitors run a query and generate alerts based on trigger criteria that match query
-    results.
+    {alertingI18n.queryMonitorDescription}
   </EuiText>
 );
 
 const bucketLevelDescription = (
   <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '10px', paddingTop: '0px' }}>
-    Per bucket monitors run a query that evaluates trigger criteria based on aggregated values in
-    the dataset.
+    {alertingI18n.bucketMonitorDescription}
   </EuiText>
 );
 
 const clusterMetricsDescription = (
   <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '10px', paddingTop: '0px' }}>
-    Per cluster metrics monitors run API requests to monitor the cluster’s health.
+    {alertingI18n.clusterMonitorDescription}
   </EuiText>
 );
 
-const documentLevelDescription = // TODO DRAFT: confirm wording
-  (
-    <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '10px', paddingTop: '0px' }}>
-      Per document monitors run queries that return individual documents matching the trigger
-      conditions.
-    </EuiText>
-  );
+const documentLevelDescription = (
+  <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '10px', paddingTop: '0px' }}>
+    {alertingI18n.documentMonitorDescription}
+  </EuiText>
+);
 
 const compositeLevelDescription = (
   <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '10px', paddingTop: '0px' }}>
-    Composite monitors chain the outputs of different monitor types and focus trigger conditions to
-    reduce alert noise and generate finer results.
+    {alertingI18n.compositeMonitorDescription}
   </EuiText>
 );
 
 const MonitorType = ({ values }) => (
   <>
-    <EuiFormLabel>Monitor type</EuiFormLabel>
+    <EuiFormLabel>{alertingI18n.Monitor_type_4ef0b19416}</EuiFormLabel>
     <EuiSpacer size="xs" />
     <EuiFlexGrid gutterSize={'m'}>
       <EuiFlexItem grow={false} style={{ width: 350 }}>
@@ -84,7 +80,7 @@ const MonitorType = ({ values }) => (
           name="monitorTypeQueryLevel"
           inputProps={{
             id: 'queryLevelMonitorRadioCard',
-            label: 'Per query monitor',
+            label: alertingI18n.Per_query_monitor_063e5b3870,
             checked: values.monitor_type === MONITOR_TYPE.QUERY_LEVEL,
             value: MONITOR_TYPE.QUERY_LEVEL,
             onChange: (e, field, form) => onChangeDefinition(e, form),
@@ -98,7 +94,7 @@ const MonitorType = ({ values }) => (
           name="monitorTypeBucketLevel"
           inputProps={{
             id: 'bucketLevelMonitorRadioCard',
-            label: 'Per bucket monitor',
+            label: alertingI18n.Per_bucket_monitor_ef078020ec,
             checked: values.monitor_type === MONITOR_TYPE.BUCKET_LEVEL,
             value: MONITOR_TYPE.BUCKET_LEVEL,
             onChange: (e, field, form) => onChangeDefinition(e, form),
@@ -112,7 +108,7 @@ const MonitorType = ({ values }) => (
           name="monitorTypeClusterMetrics"
           inputProps={{
             id: 'clusterMetricsMonitorRadioCard',
-            label: 'Per cluster metrics monitor',
+            label: alertingI18n.Per_cluster_metrics_monitor_8af63fb1ac,
             checked: values.monitor_type === MONITOR_TYPE.CLUSTER_METRICS,
             value: MONITOR_TYPE.CLUSTER_METRICS,
             onChange: (e, field, form) => onChangeDefinition(e, form),
@@ -126,7 +122,7 @@ const MonitorType = ({ values }) => (
           name="monitorTypeDocLevel"
           inputProps={{
             id: 'docLevelMonitorRadioCard',
-            label: 'Per document monitor',
+            label: alertingI18n.Per_document_monitor_18efeda483,
             checked: values.monitor_type === MONITOR_TYPE.DOC_LEVEL,
             value: MONITOR_TYPE.DOC_LEVEL,
             onChange: (e, field, form) => onChangeDefinition(e, form),
@@ -140,7 +136,7 @@ const MonitorType = ({ values }) => (
           name="monitorTypeCompositeLevel"
           inputProps={{
             id: 'compositeLevelMonitorRadioCard',
-            label: 'Composite monitor',
+            label: alertingI18n.Composite_monitor_d8cd8f670e,
             checked: values.monitor_type === MONITOR_TYPE.COMPOSITE_LEVEL,
             value: MONITOR_TYPE.COMPOSITE_LEVEL,
             onChange: (e, field, form) => onChangeDefinition(e, form),

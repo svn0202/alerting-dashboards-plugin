@@ -22,6 +22,7 @@ import { ConfirmUnlinkDetectorModal } from './ConfirmUnlinkModal';
 import { deleteAlertingAugmentVisSavedObj } from '../../../utils/savedObjectHelper';
 import { getNotifications } from '../../../services';
 import { constructUrlFromDataSource } from '../../../pages/utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 
 const AssociatedMonitors = ({ embeddable, closeFlyout, setFlyoutMode, monitors, isAssociateAllowed, limitReachedCallout, setAssociatedMonitors }) => {
   const title = embeddable.vis.title;
@@ -45,15 +46,14 @@ const AssociatedMonitors = ({ embeddable, closeFlyout, setFlyoutMode, monitors, 
     try {
       await deleteAlertingAugmentVisSavedObj(embeddable.vis.id, modalState.monitor.id);
       notifications.toasts.addSuccess({
-        title: `Association removed between the ${modalState.monitor.name} monitor and the ${title} visualization`,
-        text:
-          "The monitor's alerts do not automatically appear on the visualization. Refresh your dashboard to update the visualization.",
+        title: alertingFmt.associationRemoved(modalState.monitor.name, title),
+        text: alertingFmt.visAlertsNeedRefresh(),
       });
       const newMonitors = monitors.filter((monitor) => monitor.id !== modalState.monitor.id);
       setAssociatedMonitors(newMonitors);
     } catch (e) {
       notifications.toasts.addDanger(
-        `Failed to remove the association between the "${modalState.monitor.name}" monitor with the ${title} visualization. Failed due to ${e.message}.`
+        alertingFmt.unlinkFailed(modalState.monitor.name, title, e.message)
       );
     } finally {
       handleHideModal();
@@ -62,16 +62,16 @@ const AssociatedMonitors = ({ embeddable, closeFlyout, setFlyoutMode, monitors, 
   const columns = useColumns({ onUnlink, onEdit });
   const emptyMsg = (
     <EuiEmptyPrompt
-      title={<h3>No monitors to display</h3>}
+      title={<h3>{alertingI18n.No_monitors_to_display_f0d1b9f50d}</h3>}
       titleSize="s"
-      body={`There are no alerting monitors associated with ${title} visualization.`}
+      body={alertingFmt.noMonitorsAssociated(title)}
     />
   );
   const noResultsMsg = (
     <EuiEmptyPrompt
-      title={<h3>No monitors to display</h3>}
+      title={<h3>{alertingI18n.No_monitors_to_display_f0d1b9f50d}</h3>}
       titleSize="s"
-      body="There are no alerting monitors that match the search result."
+      body={alertingI18n.There_are_no_alerting_monitors_that_matc_ab080ef99f}
     />
   );
 
@@ -109,7 +109,7 @@ const AssociatedMonitors = ({ embeddable, closeFlyout, setFlyoutMode, monitors, 
       ) : null}
       <EuiFlyoutHeader hasBorder>
         <EuiText size="s">
-          <h2 id="associated-monitors__title">Associated monitors</h2>
+          <h2 id="associated-monitors__title">{alertingI18n.Associated_monitors_265bd47e33}</h2>
         </EuiText>
       </EuiFlyoutHeader>
       {!isAssociateAllowed && (
@@ -121,12 +121,12 @@ const AssociatedMonitors = ({ embeddable, closeFlyout, setFlyoutMode, monitors, 
         <EuiFlexGroup justifyContent="spaceBetween" alignItems="center">
           <EuiFlexItem>
             <EuiText>
-              <h4>Visualization: {title}</h4>
+              <h4>{alertingI18n.visualizationPrefix} {title}</h4>
             </EuiText>
           </EuiFlexItem>
           <EuiFlexItem grow={false}>
             <EuiSmallButton iconType="link" isDisabled={!isAssociateAllowed} fill onClick={() => setFlyoutMode('existing')}>
-              Associate a monitor
+              {alertingI18n.associateAMonitor}
             </EuiSmallButton>
           </EuiFlexItem>
         </EuiFlexGroup>

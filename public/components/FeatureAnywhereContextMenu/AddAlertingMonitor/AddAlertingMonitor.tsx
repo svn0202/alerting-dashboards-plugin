@@ -33,6 +33,7 @@ import {
 } from '../../../utils/savedObjectHelper';
 import { SEARCH_TYPE } from '../../../utils/constants';
 import { getClient, getNotifications } from '../../../services';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 
 function AddAlertingMonitor({
   embeddable,
@@ -80,13 +81,13 @@ function AddAlertingMonitor({
             .then((resp) => {
               closeFlyout();
               notifications.toasts.addSuccess({
-                title: `The ${monitor.name} is associated with the ${title} visualization`,
-                text: 'The alert appears on the visualization when an alarm is triggered',
+                title: alertingFmt.associatedWithVisualization(monitor.name, title),
+                text: alertingI18n.The_alert_appears_on_the_visualization_w_1b54e2a33a,
               });
             })
             .catch((error) => {
               notifications.toasts.addDanger(
-                `Monitor "${monitor.name}" failed to associate with the ${title} visualization, but was created successfully. Failed due to ${error.message}.`
+                alertingFmt.associateFailedCreated(monitor.name, title, error.message)
               );
             });
         },
@@ -97,7 +98,7 @@ function AddAlertingMonitor({
     const monitorName = _.get(
       monitors.find((monitor) => monitor.id === selectedMonitorId),
       'name',
-      '{Failed to retrieve monitor name}'
+      alertingFmt.failedMonitorName()
     );
 
     // create saved object or dispatch an event that will create the obj
@@ -105,14 +106,14 @@ function AddAlertingMonitor({
       .then((resp) => {
         closeFlyout();
         notifications.toasts.addSuccess({
-          title: `The ${monitorName} is associated with the ${title} visualization`,
-          text: 'The alert appears on the visualization when an alarm is triggered',
+          title: alertingFmt.associatedWithVisualization(monitorName, title),
+          text: alertingI18n.The_alert_appears_on_the_visualization_w_1b54e2a33a,
         });
       })
       .catch((error) => {
         closeFlyout();
         notifications.toasts.addDanger(
-          `Monitor "${monitorName}" failed to associate with the ${title} visualization due to ${error.message}.`
+          alertingFmt.associateFailed(monitorName, title, error.message)
         );
       });
   }, [monitors, selectedMonitorId, embeddable, closeFlyout, notifications, title]);
@@ -149,7 +150,7 @@ function AddAlertingMonitor({
               <EuiFlyoutHeader hasBorder>
                 <EuiText size="s">
                   <h2 id="add-alerting-monitor__title">
-                    {flyoutMode === 'adMonitor' ? 'Set up alerts' : 'Add alerting monitor'}
+                    {flyoutMode === 'adMonitor' ? alertingI18n.Set_up_alerts_5eb98a66d9 : alertingI18n.Add_alerting_monitor_ec2c0c6ef7}
                   </h2>
                 </EuiText>
               </EuiFlyoutHeader>
@@ -169,7 +170,7 @@ function AddAlertingMonitor({
                           children: (
                             <EuiTitle>
                               <span>
-                                Options to create a new monitor or associate an existing monitor
+                                {alertingI18n.createMonitorOrAssociate}
                               </span>
                             </EuiTitle>
                           ),
@@ -179,12 +180,12 @@ function AddAlertingMonitor({
                         {[
                           {
                             id: 'add-alerting-monitor__create',
-                            label: 'Create new monitor',
+                            label: alertingI18n.Create_new_monitor_4b353cad4b,
                             value: 'create',
                           },
                           {
                             id: 'add-alerting-monitor__existing',
-                            label: 'Associate existing monitor',
+                            label: alertingI18n.Associate_existing_monitor_6cbefec717,
                             value: 'existing',
                           },
                         ].map((option) => (
@@ -225,7 +226,7 @@ function AddAlertingMonitor({
               <EuiFlyoutFooter>
                 <EuiFlexGroup justifyContent="spaceBetween">
                   <EuiFlexItem grow={false}>
-                    <EuiSmallButtonEmpty onClick={closeFlyout}>Cancel</EuiSmallButtonEmpty>
+                    <EuiSmallButtonEmpty onClick={closeFlyout}>{alertingI18n.Cancel_77dfd2135f}</EuiSmallButtonEmpty>
                   </EuiFlexItem>
                   <EuiFlexItem grow={false}>
                     <EuiSmallButton
@@ -234,7 +235,7 @@ function AddAlertingMonitor({
                       isLoading={isLoading}
                       disabled={!isAssociateAllowed}
                     >
-                      {flyoutMode === 'existing' ? 'Associate' : 'Create'} monitor
+                      {flyoutMode === 'existing' ? alertingI18n.associateMonitorButton : alertingI18n.createMonitorButton}
                     </EuiSmallButton>
                   </EuiFlexItem>
                 </EuiFlexGroup>

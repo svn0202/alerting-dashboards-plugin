@@ -29,6 +29,7 @@ import { SubmitErrorHandler } from '../../../../utils/SubmitErrorHandler';
 import { getAllowList } from '../../utils/helpers';
 import { backendErrorNotification } from '../../../../utils/helpers';
 import { getDataSourceQueryObj } from '../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 const destinationType = {
   [DESTINATION_TYPE.SLACK]: (props) => <Webhook {...props} />,
@@ -98,7 +99,7 @@ class CreateDestination extends React.Component {
         history.push(`/destinations`);
       }
     } catch (e) {
-      console.log('Unable to get the data');
+      console.log(alertingI18n.Unable_to_get_the_data_539f0586af);
     }
   };
 
@@ -127,7 +128,7 @@ class CreateDestination extends React.Component {
         this.getDestination(destinationId);
       }
     } catch (e) {
-      console.log('Unable to update destination', e);
+      console.log(alertingI18n.Unable_to_update_destination_9d421d1353, e);
       setSubmitting(false);
     }
   };
@@ -148,7 +149,7 @@ class CreateDestination extends React.Component {
       }
     } catch (e) {
       setSubmitting(false);
-      console.error('Unable to create destination', e);
+      console.error(alertingI18n.Unable_to_create_destination_5595a5614c, e);
     }
   };
   // Handle Submit
@@ -184,10 +185,10 @@ class CreateDestination extends React.Component {
           {({ values, handleSubmit, isSubmitting, errors, isValid }) => (
             <Fragment>
               <EuiTitle size="l">
-                <h1>{edit ? 'View' : 'Add'} destination</h1>
+                <h1>{edit ? alertingI18n.View_69bd4ef9fb : 'Add'} destination</h1>
               </EuiTitle>
               <EuiSpacer size="m" />
-              <ContentPanel title="Destination" titleSize="s" bodyStyles={{ padding: 'initial' }}>
+              <ContentPanel title={alertingI18n.destination} titleSize="s" bodyStyles={{ padding: 'initial' }}>
                 <div style={{ padding: '0px 10px' }}>
                   <FormikFieldText
                     name="name"
@@ -199,8 +200,8 @@ class CreateDestination extends React.Component {
                       ),
                     }}
                     rowProps={{
-                      label: 'Name',
-                      helpText: 'Specify a name of the destination.',
+                      label: alertingI18n.Name_709a23220f,
+                      helpText: alertingI18n.Specify_a_name_of_the_destination_5812bb16d2,
                       style: { paddingLeft: '10px' },
                       isInvalid,
                       error: hasError,
@@ -224,7 +225,7 @@ class CreateDestination extends React.Component {
                       validate: validateDestinationType(httpClient, notifications),
                     }}
                     rowProps={{
-                      label: 'Type',
+                      label: alertingI18n.Type_3deb745651,
                       style: { paddingLeft: '10px' },
                       isInvalid,
                       error: hasError,
@@ -236,7 +237,7 @@ class CreateDestination extends React.Component {
                     }}
                   />
                   <EuiSpacer size="m" />
-                  <SubHeader title={<h4>Settings</h4>} description={''} />
+                  <SubHeader title={<h4>{alertingI18n.Settings_c7f73bb54d}</h4>} description={''} />
                   <EuiSpacer size="m" />
                   {destinationType[values.type]({
                     httpClient,
@@ -250,7 +251,7 @@ class CreateDestination extends React.Component {
               <EuiSpacer />
               <EuiFlexGroup alignItems="center" justifyContent="flexEnd">
                 <EuiFlexItem grow={false}>
-                  <EuiSmallButtonEmpty onClick={this.handleCancel}>Close</EuiSmallButtonEmpty>
+                  <EuiSmallButtonEmpty onClick={this.handleCancel}>{alertingI18n.Close_bbfa773e5a}</EuiSmallButtonEmpty>
                 </EuiFlexItem>
               </EuiFlexGroup>
               <SubmitErrorHandler
@@ -259,8 +260,8 @@ class CreateDestination extends React.Component {
                 isValid={isValid}
                 onSubmitError={() =>
                   this.props.notifications.toasts.addDanger({
-                    title: `Failed to ${edit ? 'update' : 'create'} the destination`,
-                    text: 'Fix all highlighted error(s) before continuing.',
+                    title: alertingFmt.failedToActionObject(edit ? 'update' : 'create', 'destination'),
+                    text: alertingI18n.Fix_all_highlighted_error_s_before_conti_74d4d3dbc8,
                   })
                 }
               />

@@ -10,6 +10,7 @@ import MonitorsEditor from './components/MonitorsEditor';
 import { monitorTypesForComposition } from '../../../../utils/constants';
 import { titleTemplate } from '../../../../utils/helpers';
 import { getDataSourceId } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const getMonitors = async (httpClient) => {
   const queryObj = {
@@ -53,18 +54,16 @@ const AssociateMonitors = ({ isDarkMode, values, httpClient, errors }) => {
 
   return (
     <Fragment>
-      {titleTemplate('Delegate monitors')}
+      {titleTemplate(alertingI18n.Delegate_monitors_79a3573702)}
       <EuiText color={'subdued'} size={'xs'}>
-        Delegate two or more monitors to run as part of this workflow. The order in which you select
-        the monitors determines their order in the workflow. The monitor types per query, per
-        bucket, and per document are supported.&nbsp;
+        {alertingI18n.delegateMonitorsHelp}&nbsp;
         <EuiLink
           href={
             'https://opensearch.org/docs/latest/observing-your-data/alerting/monitors/#monitor-types'
           }
           target="_blank"
         >
-          Learn more.
+          {alertingI18n.learnMoreDot}
         </EuiLink>
       </EuiText>
 

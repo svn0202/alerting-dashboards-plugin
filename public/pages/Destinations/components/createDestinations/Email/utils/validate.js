@@ -4,35 +4,36 @@
  */
 
 import _ from 'lodash';
+import { alertingI18n, alertingFmt } from '../../../../../../utils/alerting_i18n';
 
 export const validateSenderName = (senders) => (value) => {
   if (!value) return 'Required';
 
-  if (!/^[A-Z0-9_]+$/i.test(value)) return 'Invalid sender name';
+  if (!/^[A-Z0-9_]+$/i.test(value)) return alertingI18n.Invalid_sender_name_0d67717782;
 
   const matches = senders.filter((sender) => sender.name === value);
-  if (matches.length > 1) return 'Sender name is already being used';
+  if (matches.length > 1) return alertingI18n.Sender_name_is_already_being_used_6baf2af3c8;
 };
 
 export const validateEmailGroupName = (emailGroups) => (value) => {
   if (!value) return 'Required';
 
   if (!/^[A-Z0-9_-]+$/i.test(value)) {
-    return 'Invalid email group name';
+    return alertingI18n.Invalid_email_group_name_dbf705d1cb;
   }
 
   const matches = emailGroups.filter((emailGroup) => emailGroup.name === value);
-  if (matches.length > 1) return 'Email group name is already being used';
+  if (matches.length > 1) return alertingI18n.Email_group_name_is_already_being_used_072130010a;
 };
 
 export const validateEmailGroupEmails = (options) => {
-  if (_.isEmpty(options)) return 'Must specify an email';
+  if (_.isEmpty(options)) return alertingI18n.Must_specify_an_email_e3a94f629f;
 
   const invalidEmails = options
     .map((option) => option.label)
     .filter((email) => !isValidEmail(email));
   if (invalidEmails.length > 0) {
-    return `Invalid emails: ${invalidEmails.join(', ')}`;
+    return alertingFmt.invalidEmails(invalidEmails.join(', '));
   }
 };
 
@@ -40,7 +41,7 @@ export const validateEmail = (value) => {
   if (!value) return 'Required';
 
   if (!isValidEmail(value)) {
-    return 'Invalid email address';
+    return alertingI18n.Invalid_email_address_9e4ee6d718;
   }
 };
 

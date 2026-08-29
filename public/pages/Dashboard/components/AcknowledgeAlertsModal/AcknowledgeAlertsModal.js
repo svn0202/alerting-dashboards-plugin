@@ -46,6 +46,7 @@ import { queryColumns } from '../../utils/tableUtils';
 import DashboardEmptyPrompt from '../DashboardEmptyPrompt';
 import { getAlertsFindingColumn } from '../FindingsDashboard/findingsUtils';
 import { appendCommentsAction, getDataSourceId, getIsCommentsEnabled } from '../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 export const DEFAULT_NUM_MODAL_ROWS = 10;
 
@@ -245,7 +246,7 @@ export default class AcknowledgeAlertsModal extends Component {
           disabled={!selectedItems.length}
           data-test-subj={'alertsDashboardModal_acknowledgeAlertsButton'}
         >
-          Acknowledge
+          {alertingI18n.Acknowledge_9beb96dac8}
         </EuiSmallButton>,
       ];
       if (!_.isEmpty(detectorId)) {
@@ -254,7 +255,7 @@ export default class AcknowledgeAlertsModal extends Component {
             href={`${OPENSEARCH_DASHBOARDS_AD_PLUGIN}#/detectors/${detectorId}`}
             target="_blank"
           >
-            View detector <EuiIcon type="popout" />
+            {alertingI18n.viewDetector} <EuiIcon type="popout" />
           </EuiSmallButton>
         );
       }
@@ -335,7 +336,7 @@ export default class AcknowledgeAlertsModal extends Component {
       onSelectionChange: this.onSelectionChange,
       selectable: (item) => item.state === ALERT_STATE.ACTIVE,
       selectableMessage: (selectable) =>
-        selectable ? undefined : 'Only active alerts can be acknowledged.',
+        selectable ? undefined : alertingI18n.Only_active_alerts_can_be_acknowledged_631e0e8ae2,
     };
 
     const sorting = {
@@ -356,14 +357,14 @@ export default class AcknowledgeAlertsModal extends Component {
         >
           <EuiModalHeader data-test-subj={`alertsDashboardModal_header_${triggerName}`}>
             <EuiModalHeaderTitle>
-              {`Select which alerts to acknowledge for ${triggerName}`}
+              {alertingFmt.acknowledgeAlertsFor(triggerName)}
             </EuiModalHeaderTitle>
           </EuiModalHeader>
           <EuiModalBody>
             <EuiFlexGroup>
               <EuiFlexItem>
                 <ContentPanel
-                  title={`Alerts (${selectedItems.length}/${totalAlerts})`}
+                  title={alertingFmt.alertsSelectedTotal(selectedItems.length, totalAlerts)}
                   titleSize={'s'}
                   bodyStyles={{ padding: 'initial' }}
                   actions={actions()}
@@ -399,7 +400,7 @@ export default class AcknowledgeAlertsModal extends Component {
                     onChange={this.onTableChange}
                     noItemsMessage={
                       loading ? (
-                        'Loading alerts...'
+                        alertingI18n.Loading_alerts_6323830676
                       ) : (
                         <DashboardEmptyPrompt
                           onCreateTrigger={this.onCreateTrigger}
@@ -419,7 +420,7 @@ export default class AcknowledgeAlertsModal extends Component {
               fill
               data-test-subj={`alertsDashboardModal_closeButton_${triggerName}`}
             >
-              Close
+              {alertingI18n.Close_bbfa773e5a}
             </EuiSmallButton>
           </EuiModalFooter>
         </EuiModal>

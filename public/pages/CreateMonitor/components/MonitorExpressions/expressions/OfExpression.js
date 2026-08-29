@@ -12,6 +12,7 @@ import { FormikComboBox } from '../../../../../components/FormControls';
 import { POPOVER_STYLE, EXPRESSION_STYLE, Expressions } from './utils/constants';
 import { getOfExpressionAllowedTypes } from './utils/helpers';
 import { getIndexFields } from './utils/dataTypes';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 // TODO: EuiComboBox has an internal setState issue, waiting for EUI to fix it, remove this TODO when it is fixed
 
@@ -32,7 +33,7 @@ class OfExpression extends Component {
       <FormikComboBox
         name="fieldName"
         inputProps={{
-          placeholder: 'Select a field',
+          placeholder: alertingI18n.Select_a_field_fd6294adde,
           options,
           onChange: this.onChangeWrapper,
           isClearable: false,
@@ -60,13 +61,13 @@ class OfExpression extends Component {
       ) *
         8 +
       60;
-    const fieldName = _.get(values, 'fieldName[0].label', 'Select a field');
+    const fieldName = _.get(values, 'fieldName[0].label', alertingI18n.Select_a_field_fd6294adde);
     return (
       <EuiPopover
         id="of-popover"
         button={
           <EuiExpression
-            description="of"
+            description={alertingI18n.ofExpr}
             value={fieldName}
             isActive={openedStates.OF_FIELD}
             onClick={() => openExpression(Expressions.OF_FIELD)}

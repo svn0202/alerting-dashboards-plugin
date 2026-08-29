@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import _ from 'lodash';
 import { EuiPopover, EuiBadge, EuiPopoverTitle, EuiSpacer } from '@elastic/eui';
 import { GroupByPopover } from './index';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export default function GroupByItem(
   { values, arrayHelpers, fieldOptions, expressionWidth, groupByItem, index, flyoutMode } = this
@@ -25,11 +26,11 @@ export default function GroupByItem(
       iconOnClick={() => {
         arrayHelpers.remove(index);
       }}
-      iconOnClickAriaLabel="Remove group by"
+      iconOnClickAriaLabel={alertingI18n.Remove_group_by_61af6d7eb8}
       onClick={() => {
         setIsPopoverOpen(true);
       }}
-      onClickAriaLabel="Edit group by"
+      onClickAriaLabel={alertingI18n.Edit_group_by_c5fbd8451e}
     >
       {groupByItem}
     </EuiBadge>
@@ -63,7 +64,7 @@ export default function GroupByItem(
       withTitle
       anchorPosition="downLeft"
     >
-      <EuiPopoverTitle> ADD GROUP BY </EuiPopoverTitle>
+      <EuiPopoverTitle> {alertingI18n.addGroupBy} </EuiPopoverTitle>
 
       <GroupByPopover
         values={values}

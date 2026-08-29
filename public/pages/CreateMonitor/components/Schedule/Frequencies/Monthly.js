@@ -9,6 +9,7 @@ import Daily from './Daily';
 import { FormikFieldNumber, FormikSelect } from '../../../../../components/FormControls';
 import { isInvalid, hasError, validateMonthlyDay } from '../../../../../utils/validate';
 import { monthlyTypes } from './utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const Monthly = ({ compressed }) => (
   <Fragment>
@@ -18,7 +19,7 @@ const Monthly = ({ compressed }) => (
           name="monthly.type"
           formRow
           rowProps={{
-            label: 'On the',
+            label: alertingI18n.On_the_c3b6c33d47,
             isInvalid,
             error: hasError,
           }}

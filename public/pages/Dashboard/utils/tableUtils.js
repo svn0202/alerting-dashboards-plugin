@@ -24,6 +24,7 @@ import {
 } from "./constants";
 import { escape } from 'lodash';
 import { getTime } from "../../MonitorDetails/components/MonitorOverview/utils/getOverviewStats";
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 
 export const renderTime = (time, options = { showFromNow: false }) => {
   const momentTime = moment(time);
@@ -35,7 +36,7 @@ export const renderTime = (time, options = { showFromNow: false }) => {
 export const queryColumns = [
   {
     field: 'start_time',
-    name: 'Alert start time',
+    name: alertingI18n.Alert_start_time_c1e708aa56,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -43,7 +44,7 @@ export const queryColumns = [
   },
   {
     field: 'end_time',
-    name: 'Alert end time',
+    name: alertingI18n.Alert_end_time_5d4aeed60d,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -51,20 +52,20 @@ export const queryColumns = [
   },
   {
     field: 'trigger_name',
-    name: 'Trigger name',
+    name: alertingI18n.Trigger_name_04922bb199,
     sortable: true,
     truncateText: true,
     textOnly: true,
   },
   {
     field: 'severity',
-    name: 'Severity',
+    name: alertingI18n.Severity_de314fa0c9,
     sortable: false,
     truncateText: false,
   },
   {
     field: 'state',
-    name: 'State',
+    name: alertingI18n.State_a725020675,
     sortable: false,
     truncateText: false,
     render: (state, alert) => {
@@ -75,7 +76,7 @@ export const queryColumns = [
   },
   {
     field: 'acknowledged_time',
-    name: 'Time acknowledged',
+    name: alertingI18n.Time_acknowledged_85f0aefe4e,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -86,7 +87,7 @@ export const queryColumns = [
 export const bucketColumns = [
   {
     field: 'start_time',
-    name: 'Alert start time',
+    name: alertingI18n.Alert_start_time_c1e708aa56,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -94,7 +95,7 @@ export const bucketColumns = [
   },
   {
     field: 'end_time',
-    name: 'Alert last updated',
+    name: alertingI18n.Alert_last_updated_1769409f15,
     sortable: true,
     truncateText: false,
     render: (endTime, alert) => {
@@ -105,7 +106,7 @@ export const bucketColumns = [
   },
   {
     field: 'state',
-    name: 'State',
+    name: alertingI18n.State_a725020675,
     sortable: false,
     truncateText: false,
     render: (state, alert) => {
@@ -116,14 +117,14 @@ export const bucketColumns = [
   },
   {
     field: 'trigger_name',
-    name: 'Trigger name',
+    name: alertingI18n.Trigger_name_04922bb199,
     sortable: true,
     truncateText: true,
     textOnly: true,
   },
   {
     field: 'severity',
-    name: 'Severity',
+    name: alertingI18n.Severity_de314fa0c9,
     sortable: false,
     truncateText: false,
   },
@@ -144,7 +145,7 @@ export const alertColumns = (
 ) => [
   {
     field: 'total',
-    name: 'Alerts',
+    name: alertingI18n.Alerts_d0efe0b2c7,
     sortable: true,
     truncateText: false,
     render: (total, alert) => {
@@ -168,7 +169,7 @@ export const alertColumns = (
           }}
           data-test-subj={`euiLink_${alert.trigger_name}`}
         >
-          {total > 1 ? `${total} alerts`:`${total} alert`}
+          {alertingFmt.alertsCount(total)}
         </EuiLink>
       );
       const contextProvider = async () => {
@@ -309,32 +310,32 @@ export const alertColumns = (
   },
   {
     field: 'ACTIVE',
-    name: 'Active',
+    name: alertingI18n.Active_a733b809d2,
     sortable: true,
     truncateText: false,
   },
   {
     field: 'ACKNOWLEDGED',
-    name: 'Acknowledged',
+    name: alertingI18n.Acknowledged_9415af18fe,
     sortable: true,
     truncateText: false,
   },
   {
     field: 'ERROR',
-    name: 'Errors',
+    name: alertingI18n.Errors_805e86a8cb,
     sortable: true,
     truncateText: false,
   },
   {
     field: 'trigger_name',
-    name: 'Trigger name',
+    name: alertingI18n.Trigger_name_04922bb199,
     sortable: true,
     truncateText: true,
     textOnly: true,
   },
   {
     field: 'start_time',
-    name: 'Trigger start time',
+    name: alertingI18n.Trigger_start_time_e37f40bcf3,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -342,7 +343,7 @@ export const alertColumns = (
   },
   {
     field: 'last_notification_time',
-    name: 'Trigger last updated',
+    name: alertingI18n.Trigger_last_updated_0c577ece34,
     sortable: true,
     truncateText: true,
     render: renderTime,
@@ -350,13 +351,13 @@ export const alertColumns = (
   },
   {
     field: 'severity',
-    name: 'Severity',
+    name: alertingI18n.Severity_de314fa0c9,
     sortable: false,
     truncateText: false,
   },
   {
     field: 'monitor_name',
-    name: 'Monitor name',
+    name: alertingI18n.Monitor_name_8f3d2b89f0,
     sortable: true,
     truncateText: true,
     textOnly: true,
@@ -369,7 +370,7 @@ export const alertColumns = (
 export const associatedAlertsTableColumns = [
   {
     field: 'start_time',
-    name: 'Alert start time',
+    name: alertingI18n.Alert_start_time_c1e708aa56,
     sortable: true,
     truncateText: false,
     render: renderTime,
@@ -377,13 +378,13 @@ export const associatedAlertsTableColumns = [
   },
   {
     field: 'severity',
-    name: 'Severity',
+    name: alertingI18n.Severity_de314fa0c9,
     sortable: true,
     truncateText: false,
     width: '100px',
   },
   {
-    name: 'Delegate monitor',
+    name: alertingI18n.Delegate_monitor_681153e31f,
     sortable: true,
     truncateText: true,
     render: ({ monitor_id, monitor_name }) => {
@@ -398,14 +399,14 @@ export const associatedAlertsTableColumns = [
   },
   {
     field: 'trigger_name',
-    name: 'Trigger name',
+    name: alertingI18n.Trigger_name_04922bb199,
     sortable: true,
     truncateText: true,
     textOnly: true,
   },
   {
     field: 'state',
-    name: 'State',
+    name: alertingI18n.State_a725020675,
     truncateText: true,
     textOnly: true,
   },

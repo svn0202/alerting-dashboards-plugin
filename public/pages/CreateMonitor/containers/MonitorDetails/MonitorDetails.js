@@ -13,6 +13,7 @@ import MonitorType from '../../components/MonitorType';
 import AnomalyDetectors from '../AnomalyDetectors/AnomalyDetectors';
 import { MONITOR_TYPE } from '../../../../utils/constants';
 import Schedule from '../../components/Schedule';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const renderAnomalyDetector = ({ httpClient, values, detectorId, flyoutMode }) => ({
   actions: [],
@@ -61,7 +62,7 @@ const MonitorDetails = ({
 
   return (
     <Container
-      title="Monitor details"
+      title={alertingI18n.Monitor_details_45410a088f}
       titleSize="s"
       panelStyles={{ padding: '16px' }}
       actions={anomalyDetectorContent.actions}
@@ -72,7 +73,7 @@ const MonitorDetails = ({
         formRow
         fieldProps={{ validate: validateMonitorName(httpClient, monitorToEdit, flyoutMode) }}
         rowProps={{
-          label: 'Monitor name',
+          label: alertingI18n.Monitor_name_8f3d2b89f0,
           isInvalid,
           error: hasError,
         }}
@@ -109,12 +110,12 @@ const MonitorDetails = ({
         <Fragment>
           <EuiSpacer size={'l'} />
           <EuiCallOut
-            title="You have advanced configurations not supported by the visual editor"
+            title={alertingI18n.You_have_advanced_configurations_not_sup_65fab1ca24}
             iconType="iInCircle"
             color={'warning'}
           >
             <p>
-              To view or modify all of your configurations, switch to the Extraction query editor.
+              {alertingI18n.switchToExtractionQuery}
             </p>
           </EuiCallOut>
         </Fragment>

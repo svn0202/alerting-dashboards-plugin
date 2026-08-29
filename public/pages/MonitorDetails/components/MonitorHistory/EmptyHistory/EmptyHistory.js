@@ -6,21 +6,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { EuiSmallButton, EuiEmptyPrompt, EuiText } from '@elastic/eui';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const EmptyHistory = ({ onShowTrigger }) => (
   <EuiEmptyPrompt
     style={{ maxWidth: '45em' }}
     body={
       <EuiText size="s">
-        <p>
-          There are no triggers. Create a trigger to start alerting. Once an alarm is triggered, the
-          state will be displayed in time series.
-        </p>
+        <p>{alertingI18n.emptyHistoryBody}</p>
       </EuiText>
     }
     actions={
       <EuiSmallButton fill onClick={onShowTrigger}>
-        Edit monitor
+        {alertingI18n.Edit_monitor_9f0a5b7252}
       </EuiSmallButton>
     }
   />

@@ -7,6 +7,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { FormikFieldText } from '../../../../../components/FormControls';
 import { hasError, isInvalid, required } from '../../../../../utils/validate';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 //TODO:: verify the Regex for all the cases based on what backend support
 const validateURL = (value) => {
@@ -14,7 +15,7 @@ const validateURL = (value) => {
   const isValidUrl = /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,4}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/.test(
     value
   );
-  if (!isValidUrl) return 'Invalid URL';
+  if (!isValidUrl) return alertingI18n.Invalid_URL_bed22f6094;
 };
 
 const Webhook = ({ type }) => {
@@ -24,7 +25,7 @@ const Webhook = ({ type }) => {
       formRow
       fieldProps={{ validate: validateURL }}
       rowProps={{
-        label: 'Webhook URL:',
+        label: alertingI18n.Webhook_URL_4211c46fbb,
         style: { paddingLeft: '10px' },
         isInvalid,
         error: hasError,

@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 import {
   EuiSmallButton,
   EuiSmallButtonEmpty,
@@ -24,19 +25,18 @@ export const ConfirmUnlinkDetectorModal = (props) => {
     <EuiOverlayMask>
       <EuiModal data-test-subj="startDetectorsModal" onClose={props.onHide} maxWidth={450}>
         <EuiModalHeader>
-          <EuiModalHeaderTitle>{'Remove association?'}&nbsp;</EuiModalHeaderTitle>
+          <EuiModalHeaderTitle>{alertingI18n.Remove_association_17e6003817}&nbsp;</EuiModalHeaderTitle>
         </EuiModalHeader>
         <EuiModalBody>
           <EuiText>
-            Removing association unlinks {props.monitor.name} monitor from the visualization but
-            does not delete it. The monitor association can be restored.
+            {alertingFmt.unlinkAssociation(props.monitor.name)}
           </EuiText>
           <EuiSpacer size="s" />
         </EuiModalBody>
         <EuiModalFooter>
           {isLoading ? null : (
             <EuiSmallButtonEmpty data-test-subj="cancelButton" onClick={props.onHide}>
-              Cancel
+              {alertingI18n.Cancel_77dfd2135f}
             </EuiSmallButtonEmpty>
           )}
           <EuiSmallButton
@@ -49,7 +49,7 @@ export const ConfirmUnlinkDetectorModal = (props) => {
               props.onConfirm();
             }}
           >
-            {'Remove association'}
+            {alertingI18n.Remove_association_81ff3863fb}
           </EuiSmallButton>
         </EuiModalFooter>
       </EuiModal>

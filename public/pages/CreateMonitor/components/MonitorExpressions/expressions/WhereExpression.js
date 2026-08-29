@@ -18,6 +18,7 @@ import { TRIGGER_OPERATORS_MAP } from '../../../../CreateTrigger/containers/Defi
 import { inputLimitText } from '../../../../../utils/helpers';
 import IconToolTip from '../../../../../components/IconToolTip';
 import WherePopover from './WherePopover';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const propTypes = {
   formik: PropTypes.object.isRequired,
@@ -55,7 +56,7 @@ class WhereExpression extends Component {
     return (
       <div>
         {filters.length === 0 ? (
-          <EuiText size={'xs'}>No filters defined.</EuiText>
+          <EuiText size={'xs'}>{alertingI18n.No_filters_defined_a296d296db}</EuiText>
         ) : (
           <div style={{ maxWidth: '75%' }}>
             {filters.map((filter, index) => (
@@ -98,7 +99,7 @@ class WhereExpression extends Component {
             }}
             style={{ paddingTop: '5px' }}
           >
-            + Add filter
+            {alertingI18n.addFilterPlus}
           </EuiButtonEmpty>
         )}
 
@@ -119,13 +120,13 @@ class WhereExpression extends Component {
       useTriggerFieldOperators = false,
       fieldPath = '',
     } = this.props;
-    const whereFilterHeader = useTriggerFieldOperators ? 'Keyword filter' : 'Data filter';
+    const whereFilterHeader = useTriggerFieldOperators ? alertingI18n.Keyword_filter_38ada9f2a7 : alertingI18n.Data_filter_1d247fade5;
     const filters = _.get(values, `${fieldPath}filters`, FORMIK_INITIAL_VALUES.filters);
     return (
       <div>
         <EuiText size="xs">
           <strong>{whereFilterHeader}</strong>
-          <i> - optional </i>
+          <i> - {alertingI18n.optional} </i>
           <IconToolTip content={FILTERS_TOOLTIP_TEXT} iconType="questionInCircle" />
         </EuiText>
         <EuiSpacer size={'s'} />

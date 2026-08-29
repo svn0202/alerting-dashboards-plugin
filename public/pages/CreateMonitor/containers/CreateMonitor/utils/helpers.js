@@ -20,6 +20,7 @@ import { TRIGGER_TYPE } from '../../../../CreateTrigger/containers/CreateTrigger
 import { getInitialTriggerValues } from '../../../../CreateTrigger/components/AddTriggerButton/utils';
 import { AGGREGATION_TYPES } from '../../../components/MonitorExpressions/expressions/utils/constants';
 import { getDataSourceQueryObj } from '../../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export const getInitialValues = ({
   title,
@@ -100,11 +101,11 @@ export const getPlugins = async (httpClient) => {
     if (pluginsResponse.ok) {
       return pluginsResponse.resp.map((plugin) => plugin.component);
     } else {
-      console.error('There was a problem getting plugins list');
+      console.error(alertingI18n.There_was_a_problem_getting_plugins_list_4068ee6009);
       return [];
     }
   } catch (e) {
-    console.error('There was a problem getting plugins list', e);
+    console.error(alertingI18n.There_was_a_problem_getting_plugins_list_4068ee6009, e);
     return [];
   }
 };
@@ -201,7 +202,7 @@ export const create = async ({
         onSuccess({ monitor: { _id, ...monitor } });
       }
     } else {
-      console.log('Failed to create:', resp);
+      console.log(alertingI18n.Failed_to_create_8041dedc27, resp);
       backendErrorNotification(notifications, 'create', 'monitor', resp.resp);
     }
   } catch (err) {
@@ -219,10 +220,10 @@ export const update = async ({ history, updateMonitor, notifications, monitor, f
     setSubmitting(false);
     const { ok, id } = resp;
     if (ok) {
-      notifications.toasts.addSuccess(`Monitor "${monitor.name}" successfully updated.`);
+      notifications.toasts.addSuccess(alertingFmt.monitorUpdated(monitor.name));
       history.push(`/monitors/${id}?type=${isWorkflow ? 'workflow' : 'monitor'}`);
     } else {
-      console.log('Failed to update:', resp);
+      console.log(alertingI18n.Failed_to_update_d6d1359d55, resp);
     }
   } catch (err) {
     console.error(err);

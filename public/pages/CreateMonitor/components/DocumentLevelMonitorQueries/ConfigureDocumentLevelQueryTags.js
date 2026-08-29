@@ -12,6 +12,7 @@ import IconToolTip from '../../../../components/IconToolTip';
 import _ from 'lodash';
 import { FormikFormRow } from '../../../../components/FormControls';
 import { hasError, isInvalid } from '../../../../utils/validate';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const MAX_TAGS = 10; // TODO DRAFT: Placeholder limit
 
@@ -34,15 +35,15 @@ class ConfigureDocumentLevelQueryTags extends Component {
     return (
       <div>
         <EuiText size={'xs'} color={containsErrors ? 'danger' : undefined}>
-          <strong>Tags</strong>
-          <i> - optional </i>
+          <strong>{alertingI18n.Tags_848eed0fbd}</strong>
+          <i> - {alertingI18n.optional} </i>
           <IconToolTip content={DOC_LEVEL_TAG_TOOLTIP} iconType={'questionInCircle'} />
         </EuiText>
         <EuiSpacer size={'s'} />
 
         {_.isEmpty(query.tags) && (
           <div>
-            <EuiText size={'xs'}>No tags defined.</EuiText>
+            <EuiText size={'xs'}>{alertingI18n.No_tags_defined_a5eabe7657}</EuiText>
           </div>
         )}
 
@@ -75,7 +76,7 @@ class ConfigureDocumentLevelQueryTags extends Component {
           style={{ paddingTop: '5px' }}
           data-test-subj={`addDocLevelQueryTagButton_query${queryIndex}`}
         >
-          + Add tag
+          {alertingI18n.addTagPlus}
         </EuiButtonEmpty>
         {inputLimitText(numOfTags, MAX_TAGS, 'tag', 'tags')}
       </div>

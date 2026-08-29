@@ -5,12 +5,13 @@
 
 import _ from 'lodash';
 import { DEFAULT_EMPTY_DATA } from '../../../../../utils/constants';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export const URL_DEFAULT_PREFIX = 'http://localhost:9200';
-export const API_PATH_REQUIRED_PLACEHOLDER_TEXT = 'Select an API.';
-export const EMPTY_PATH_PARAMS_TEXT = 'Enter remaining path components and path parameters';
+export const API_PATH_REQUIRED_PLACEHOLDER_TEXT = alertingI18n.Select_an_API_4710ead8a4;
+export const EMPTY_PATH_PARAMS_TEXT = alertingI18n.Enter_remaining_path_components_and_path_8863016ea1;
 export const GET_API_TYPE_DEBUG_TEXT =
-  'Cannot determine ApiType in clusterMetricsMonitorHelpers::getSelectedApiType.';
+  alertingI18n.Cannot_determine_ApiType_in_clusterMetri_249ad12399;
 export const ILLEGAL_PATH_PARAMETER_CHARACTERS = [
   ':',
   '"',
@@ -23,11 +24,11 @@ export const ILLEGAL_PATH_PARAMETER_CHARACTERS = [
   '<',
   ' ',
 ];
-export const NO_PATH_PARAMS_PLACEHOLDER_TEXT = 'No path parameter options';
-export const PATH_PARAMETER_ILLEGAL_CHARACTER_TEXT = `The provided path parameters contain invalid characters or spaces. Please omit: ${ILLEGAL_PATH_PARAMETER_CHARACTERS.join(
-  ' '
-)}`;
-export const PATH_PARAMETERS_REQUIRED_TEXT = 'Path parameters are required for this API.';
+export const NO_PATH_PARAMS_PLACEHOLDER_TEXT = alertingI18n.No_path_parameter_options_b38edb88a0;
+export const PATH_PARAMETER_ILLEGAL_CHARACTER_TEXT = alertingFmt.pathParamsIllegal(
+  ILLEGAL_PATH_PARAMETER_CHARACTERS.join(' ')
+);
+export const PATH_PARAMETERS_REQUIRED_TEXT = alertingI18n.Path_parameters_are_required_for_this_AP_1d157511b4;
 export const REST_API_REFERENCE = 'https://opensearch.org/docs/latest/opensearch/rest-api/index/';
 export const DEFAULT_CLUSTER_METRICS_SCRIPT = {
   lang: 'painless',
@@ -36,7 +37,7 @@ export const DEFAULT_CLUSTER_METRICS_SCRIPT = {
 
 export const CLUSTER_METRICS_CROSS_CLUSTER_ALERT_TABLE_COLUMN = {
   field: 'clusters',
-  name: 'Triggered clusters',
+  name: alertingI18n.Triggered_clusters_f3234e4835,
   sortable: true,
   truncateText: true,
   render: (clusters = [DEFAULT_EMPTY_DATA]) => _.sortBy(clusters).join(', '),
@@ -47,7 +48,7 @@ export const API_TYPES = {
     type: 'CLUSTER_HEALTH',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cluster-health/',
     exampleText: 'indexAlias1,indexAlias2...',
-    label: 'Cluster health',
+    label: alertingI18n.Cluster_health_1590bfd542,
     paths: {
       withPathParams: '_cluster/health',
       withoutPathParams: '_cluster/health',
@@ -65,7 +66,7 @@ export const API_TYPES = {
     type: 'CLUSTER_STATS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cluster-stats/',
     exampleText: 'nodeFilter1,nodeFilter2...',
-    label: 'Cluster stats',
+    label: alertingI18n.Cluster_stats_29aa59f737,
     paths: {
       withPathParams: '_cluster/stats/nodes',
       withoutPathParams: '_cluster/stats',
@@ -83,7 +84,7 @@ export const API_TYPES = {
     type: 'CLUSTER_SETTINGS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cluster-settings/',
     exampleText: undefined,
-    label: 'Cluster settings',
+    label: alertingI18n.Cluster_settings_eaff04287e,
     paths: {
       withPathParams: undefined,
       withoutPathParams: '_cluster/settings',
@@ -101,7 +102,7 @@ export const API_TYPES = {
     type: 'NODES_STATS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/popular-api/#get-node-statistics',
     exampleText: undefined,
-    label: 'Nodes stats',
+    label: alertingI18n.Nodes_stats_d74a326408,
     paths: {
       withPathParams: undefined,
       withoutPathParams: '_nodes/stats',
@@ -119,7 +120,7 @@ export const API_TYPES = {
     type: 'CAT_INDICES',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cat/cat-indices/',
     exampleText: 'index1,index2...',
-    label: 'List indices',
+    label: alertingI18n.List_indices_e7bcd59e2a,
     paths: {
       withPathParams: '_cat/indices',
       withoutPathParams: '_cat/indices',
@@ -138,7 +139,7 @@ export const API_TYPES = {
     type: 'CAT_PENDING_TASKS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cat/cat-pending-tasks/',
     exampleText: undefined,
-    label: 'List pending tasks',
+    label: alertingI18n.List_pending_tasks_3454417297,
     paths: {
       withPathParams: undefined,
       withoutPathParams: '_cat/pending_tasks',
@@ -156,7 +157,7 @@ export const API_TYPES = {
     type: 'CAT_RECOVERY',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cat/cat-recovery/',
     exampleText: 'index1,index2...',
-    label: 'List index and shard recoveries',
+    label: alertingI18n.List_index_and_shard_recoveries_eb8bc905a2,
     paths: {
       withPathParams: '_cat/recovery',
       withoutPathParams: '_cat/recovery',
@@ -174,7 +175,7 @@ export const API_TYPES = {
     type: 'CAT_SHARDS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cat/cat-shards/',
     exampleText: 'index1,index2...',
-    label: 'List shards',
+    label: alertingI18n.List_shards_48a9fc3de2,
     paths: {
       withPathParams: '_cat/shards',
       withoutPathParams: '_cat/shards',
@@ -193,7 +194,7 @@ export const API_TYPES = {
     type: 'CAT_SNAPSHOTS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cat/cat-snapshots/',
     exampleText: 'repositoryName',
-    label: 'List snapshots',
+    label: alertingI18n.List_snapshots_4b68b8b248,
     paths: {
       withPathParams: '_cat/snapshots',
       withoutPathParams: undefined,
@@ -211,7 +212,7 @@ export const API_TYPES = {
     type: 'CAT_TASKS',
     documentation: 'https://opensearch.org/docs/latest/opensearch/rest-api/cat/cat-tasks/',
     exampleText: undefined,
-    label: 'List tasks',
+    label: alertingI18n.List_tasks_6cc253809c,
     paths: {
       withPathParams: undefined,
       withoutPathParams: '_cat/tasks',

@@ -8,6 +8,7 @@ import BucketLevelTriggerExpression from './BucketLevelTriggerExpression';
 import { DEFAULT_METRIC_AGGREGATION } from '../containers/DefineBucketLevelTrigger/DefineBucketLevelTrigger';
 import _ from 'lodash';
 import { DEFAULT_AND_OR_CONDITION } from '../utils/constants';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 const BucketLevelTriggerGraph = ({
   arrayHelpers,
@@ -49,7 +50,7 @@ const BucketLevelTriggerGraph = ({
         queryMetricFieldName={`${fieldNamePath}queryMetric`}
         enumFieldName={`${fieldNamePath}thresholdEnum`}
         valueFieldName={`${fieldNamePath}thresholdValue`}
-        label="Trigger conditions"
+        label={alertingI18n.Trigger_conditions_82a1327db4}
       />
       {/*TODO: Implement VisualGraph illustrating the trigger expression similar to the implementation in TriggerGraph.js*/}
     </div>

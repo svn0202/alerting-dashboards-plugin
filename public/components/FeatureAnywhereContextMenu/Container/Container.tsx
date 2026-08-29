@@ -12,6 +12,7 @@ import { validateAssociationIsAllow } from '../../../utils/savedObjectHelper';
 import { getUISettings } from '../../../services';
 import { PLUGIN_AUGMENTATION_MAX_OBJECTS_SETTING } from '../../../utils/constants';
 import './styles.scss';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 
 const Container = ({ defaultFlyoutMode, ...props }) => {
   const { embeddable } = props;
@@ -34,11 +35,11 @@ const Container = ({ defaultFlyoutMode, ...props }) => {
   }, []);
   const uiSettings = getUISettings();
   const maxAssociatedCount = uiSettings.get(PLUGIN_AUGMENTATION_MAX_OBJECTS_SETTING);
-  const limitReachedTitle = `Limit reached. No more than ${maxAssociatedCount} objects can be associated with a visualizations.`
+  const limitReachedTitle = alertingFmt.limitReached(maxAssociatedCount)
 
   const limitReachedCallout = (
     <EuiCallOut title={limitReachedTitle} color="warning" iconType="alert">
-      Adding more objects may affect cluster performance and prevent dashboards from rendering properly. Remove associations before adding new ones.
+      {alertingI18n.limitReachedCalloutBody}
     </EuiCallOut>
   );
 

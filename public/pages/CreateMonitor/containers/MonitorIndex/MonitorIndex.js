@@ -13,6 +13,7 @@ import { validateIndex, hasError, isInvalid } from '../../../../utils/validate';
 import { canAppendWildcard, createReasonableWait, getMatchedOptions } from './utils/helpers';
 import { MONITOR_TYPE } from '../../../../utils/constants';
 import CrossClusterConfiguration from '../../components/CrossClusterConfigurations/containers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 import {
   getDataSourceQueryObj,
   isDataSourceChanged,
@@ -258,15 +259,15 @@ class MonitorIndex extends React.Component {
             formRow
             fieldProps={{ validate: validateIndex }}
             rowProps={{
-              label: 'Index',
+              label: alertingI18n.Index_c2df9b9326,
               helpText:
-                'You can use a * as a wildcard or date math index resolution in your index pattern',
+                alertingI18n.You_can_use_a_as_a_wildcard_or_date_math_5afa79500a,
               isInvalid,
               error: hasError,
               style: { paddingLeft: '10px' },
             }}
             inputProps={{
-              placeholder: supportMultipleIndices ? 'Select indices' : 'Select an index',
+              placeholder: supportMultipleIndices ? alertingI18n.Select_indices_17b4c5166e : alertingI18n.Select_an_index_8d4cc9d42e,
               async: true,
               isLoading,
               options: visibleOptions,

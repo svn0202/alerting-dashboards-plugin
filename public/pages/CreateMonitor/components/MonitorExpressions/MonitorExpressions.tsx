@@ -19,6 +19,7 @@ import {
 } from './expressions/utils/constants';
 import { getIsDataFilterActive } from './expressions/utils/whereHelpers';
 import { MONITOR_TYPE } from '../../../../utils/constants';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 export const DEFAULT_CLOSED_STATES = {
   WHERE: false,
@@ -94,8 +95,8 @@ class MonitorExpressions extends Component {
 
     const metricAgg = formik.values.aggregations?.[0]
     const metricSubTitle = metricAgg ?
-      `${metricAgg.aggregationType.toUpperCase()} OF ${metricAgg.fieldName}. You can add up to 1 metric.` :
-      'COUNT OF documents. You can add up to 1 metric.';
+      alertingFmt.metricAggSubtitle(metricAgg.aggregationType.toUpperCase(), metricAgg.fieldName) :
+      alertingI18n.COUNT_OF_documents_You_can_add_up_to_1_m_25d0e0a451;
 
     if (flyoutMode && formik.submitCount > currentSubmitCount) {
       accordionsOpen.metrics = accordionsOpen?.metrics || 'aggregations' in errors;
@@ -108,7 +109,7 @@ class MonitorExpressions extends Component {
       <div>
         <SectionContainer
           {...{
-            title: 'Metrics',
+            title: alertingI18n.Metrics_ddf6a1f0ce,
             subTitle: metricSubTitle,
             id: 'metric-expression__metrics',
             isOpen: accordionsOpen.metrics,
@@ -129,8 +130,8 @@ class MonitorExpressions extends Component {
         <EuiSpacer size={flyoutMode ? 'xs' : 'm'} />
         <SectionContainer
           {...{
-            title: 'Time range',
-            subTitle: `Last ${formik.values.bucketValue} ${unit?.text}`,
+            title: alertingI18n.Time_range_22cd3c65b9,
+            subTitle: alertingFmt.lastBucket(formik.values.bucketValue, unit?.text),
             isUsingDivider: true,
             id: 'metric-expression__time-range',
             isOpen: accordionsOpen.timeRange,
@@ -142,10 +143,10 @@ class MonitorExpressions extends Component {
         <EuiSpacer size={flyoutMode ? 'xs' : 'l'} />
         <SectionContainer
           {...{
-            title: 'Data filter',
+            title: alertingI18n.Data_filter_1d247fade5,
             subTitle: isDataFilterActive
-              ? `1 filter defined. You can add up to ${MAX_NUM_WHERE_EXPRESSION} filter.`
-              : `No filter defined. You can add up to ${MAX_NUM_WHERE_EXPRESSION} filter.`,
+              ? alertingFmt.filtersDefined(1, MAX_NUM_WHERE_EXPRESSION)
+              : alertingFmt.noFilterDefined(MAX_NUM_WHERE_EXPRESSION),
             isUsingDivider: true,
             id: 'metric-expression__data-filter',
             isOpen: accordionsOpen.dataFilter,
@@ -162,10 +163,10 @@ class MonitorExpressions extends Component {
         <EuiSpacer size={flyoutMode ? 'xs' : 'm'} />
         <SectionContainer
           {...{
-            title: 'Group by',
+            title: alertingI18n.Group_by_8f0d8d8348,
             subTitle: formik.values.groupBy.length > 0 && formik.values.groupBy[0] !== ''
-              ? `${formik.values.groupBy.length} group bys defined. You can add up to ${groupBysLimit} group bys.`
-              : `No group bys defined. You can add up to ${groupBysLimit} group bys.`,
+              ? alertingFmt.groupBysDefined(formik.values.groupBy.length, groupBysLimit)
+              : alertingFmt.noGroupBysDefined(groupBysLimit),
             isUsingDivider: true,
             id: 'metric-expression__group-by',
             isOpen: accordionsOpen.groupBy,

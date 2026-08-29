@@ -54,6 +54,7 @@ import { getDataSourceQueryObj, parseQueryStringAndGetDataSource } from '../../u
 import { MultiDataSourceContext } from '../../../../public/utils/MultiDataSourceContext';
 import { getUseUpdatedUx, setDataSource } from '../../../services';
 import { PageHeader } from '../../../components/PageHeader/PageHeader';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 export default class MonitorDetails extends Component {
   static contextType = MultiDataSourceContext;
@@ -266,7 +267,7 @@ export default class MonitorDetails extends Component {
           const { version: monitorVersion } = resp;
           this.setState({ monitorVersion, updating: false });
         } else {
-          console.error('Failed to update the monitor:', resp);
+          console.error(alertingI18n.Failed_to_update_the_monitor_2f6083ecd7, resp);
           backendErrorNotification(notifications, ...actionKeywords, resp.resp);
           this.setState({ updating: false }); // release the button
         }
@@ -285,11 +286,10 @@ export default class MonitorDetails extends Component {
       <EuiCallOut
         title={
           <span>
-            This monitor has no triggers configured. To receive alerts from this monitor you must
-            first create a trigger.{' '}
+            {alertingI18n.monitorNoTriggers}{' '}
             {
               <EuiLink style={{ textDecoration: 'underline' }} onClick={editMonitor}>
-                Edit monitor
+                {alertingI18n.Edit_monitor_9f0a5b7252}
               </EuiLink>
             }
           </span>
@@ -474,9 +474,9 @@ export default class MonitorDetails extends Component {
     );
 
     const badgeControl = monitor.enabled ? (
-      <EuiHealth color="success">Enabled</EuiHealth>
+      <EuiHealth color="success">{alertingI18n.Enabled_df174a3f2f}</EuiHealth>
     ) : (
-      <EuiHealth color="subdued">Disabled</EuiHealth>
+      <EuiHealth color="subdued">{alertingI18n.Disabled_f4f4473df8}</EuiHealth>
     );
     const useUpdatedUx = getUseUpdatedUx();
 
@@ -485,18 +485,18 @@ export default class MonitorDetails extends Component {
         isLoading={updating}
         onClick={() => this.updateMonitor({ enabled: !monitor.enabled })}
       >
-        {monitor.enabled ? 'Disable' : 'Enable'}
+        {monitor.enabled ? alertingI18n.Disable_9a7d4e0687 : alertingI18n.Enable_20063ad905}
       </EuiSmallButton>,
-      <EuiSmallButton onClick={this.showJsonModal}>Export as JSON</EuiSmallButton>,
+      <EuiSmallButton onClick={this.showJsonModal}>{alertingI18n.Export_as_JSON_491c4509c3}</EuiSmallButton>,
     ];
 
     if (useUpdatedUx) {
       monitorActions.unshift(
-        <EuiToolTip content="Delete">
+        <EuiToolTip content={alertingI18n.Delete_f6fdbe48dc}>
           <EuiSmallButton
             onClick={this.onDeleteClick}
             color="danger"
-            aria-label="Delete"
+            aria-label={alertingI18n.Delete_f6fdbe48dc}
           >
             <EuiIcon type="trash" />
           </EuiSmallButton>
@@ -504,18 +504,18 @@ export default class MonitorDetails extends Component {
       );
       monitorActions.push(
         <EuiSmallButton onClick={editMonitor} fill>
-          Edit
+          {alertingI18n.Edit_5301648dcf}
         </EuiSmallButton>
       );
     } else {
       monitorActions.push(
-        <EuiSmallButton onClick={this.onDeleteClick} color="danger" aria-label="Delete">
-          Delete
+        <EuiSmallButton onClick={this.onDeleteClick} color="danger" aria-label={alertingI18n.Delete_f6fdbe48dc}>
+          {alertingI18n.Delete_f6fdbe48dc}
         </EuiSmallButton>
       );
       monitorActions.unshift(
         <EuiSmallButton onClick={editMonitor} fill>
-          Edit
+          {alertingI18n.Edit_5301648dcf}
         </EuiSmallButton>
       );
     }
@@ -611,7 +611,7 @@ export default class MonitorDetails extends Component {
               </EuiModalBody>
 
               <EuiModalFooter>
-                <EuiSmallButtonEmpty onClick={this.closeJsonModal}>Close</EuiSmallButtonEmpty>
+                <EuiSmallButtonEmpty onClick={this.closeJsonModal}>{alertingI18n.Close_bbfa773e5a}</EuiSmallButtonEmpty>
               </EuiModalFooter>
             </EuiModal>
           </EuiOverlayMask>

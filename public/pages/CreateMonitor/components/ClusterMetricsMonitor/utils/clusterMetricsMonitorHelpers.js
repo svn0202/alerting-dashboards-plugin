@@ -14,6 +14,7 @@ import {
   PATH_PARAMETERS_REQUIRED_TEXT,
 } from './clusterMetricsMonitorConstants';
 import { FORMIK_INITIAL_VALUES } from '../../../containers/CreateMonitor/utils/constants';
+import { alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export function buildClusterMetricsRequest(values) {
   return _.get(formikToClusterMetricsInput(values), 'uri');
@@ -68,7 +69,7 @@ export const getExamplePathParams = (apiType) => {
   let exampleText = _.get(API_TYPES, `${apiType}.exampleText`, '');
   _.isEmpty(exampleText)
     ? (exampleText = NO_PATH_PARAMS_PLACEHOLDER_TEXT)
-    : (exampleText = `e.g., ${exampleText}`);
+    : (exampleText = alertingFmt.examplePrefix(exampleText));
   return exampleText;
 };
 

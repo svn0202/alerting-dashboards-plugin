@@ -29,6 +29,7 @@ import getSenders from '../EmailSender/utils/helpers';
 import { STATE } from '../../../components/createDestinations/Email/utils/constants';
 import { ignoreEscape } from '../../../../../utils/helpers';
 import { getDataSourceQueryObj } from '../../../../../../public/pages/utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 const createSenderContext = (senders) => ({
   ctx: {
@@ -105,16 +106,16 @@ export default class ManageSenders extends React.Component {
       if (!response.ok) {
         this.setState({ failedSenders: true });
         notifications.toasts.addDanger({
-          title: `Failed to create sender: ${sender.name}`,
-          text: `Reason: ${response.resp}`,
+          title: alertingFmt.failedToActionNamed('create', 'sender', sender.name),
+          text: alertingFmt.reason(response.resp),
         });
       }
     } catch (err) {
-      console.error('Unable to create sender', err);
+      console.error(alertingI18n.Unable_to_create_sender_2b039bf7bc, err);
       this.setState({ failedSenders: true });
       notifications.toasts.addDanger({
-        title: `Failed to create sender: ${sender.name}`,
-        text: `Reason: ${err}`,
+        title: alertingFmt.failedToActionNamed('create', 'sender', sender.name),
+        text: alertingFmt.reason(err),
       });
     }
   };
@@ -138,16 +139,16 @@ export default class ManageSenders extends React.Component {
       if (!response.ok) {
         this.setState({ failedSenders: true });
         notifications.toasts.addDanger({
-          title: `Failed to update sender: ${updatedSender.name}`,
-          text: `Reason: ${response.resp}`,
+          title: alertingFmt.failedToActionNamed('update', 'sender', updatedSender.name),
+          text: alertingFmt.reason(response.resp),
         });
       }
     } catch (err) {
-      console.error('Unable to update sender', err);
+      console.error(alertingI18n.Unable_to_update_sender_3cea0851cc, err);
       this.setState({ failedSenders: true });
       notifications.toasts.addDanger({
-        title: `Failed to update sender: ${updatedSender.name}`,
-        text: `Reason: ${err}`,
+        title: alertingFmt.failedToActionNamed('update', 'sender', updatedSender.name),
+        text: alertingFmt.reason(err),
       });
     }
   };
@@ -164,16 +165,16 @@ export default class ManageSenders extends React.Component {
       if (!response.ok) {
         this.setState({ failedSenders: true });
         notifications.toasts.addDanger({
-          title: `Failed to delete sender: ${sender.name}`,
-          text: `Reason: ${response.resp}`,
+          title: alertingFmt.failedToActionNamed('delete', 'sender', sender.name),
+          text: alertingFmt.reason(response.resp),
         });
       }
     } catch (err) {
-      console.error('Unable to delete sender', err);
+      console.error(alertingI18n.Unable_to_delete_sender_ae15b1b925, err);
       this.setState({ failedSenders: true });
       notifications.toasts.addDanger({
-        title: `Failed to delete sender: ${sender.name}`,
-        text: `Reason: ${err}`,
+        title: alertingFmt.failedToActionNamed('delete', 'sender', sender.name),
+        text: alertingFmt.reason(err),
       });
     }
   };
@@ -200,7 +201,7 @@ export default class ManageSenders extends React.Component {
     // If there were no failures, show a success toast
     const { failedSenders } = this.state;
     if (!failedSenders) {
-      this.props.notifications.toasts.addSuccess('Successfully saved senders');
+      this.props.notifications.toasts.addSuccess(alertingI18n.Successfully_saved_senders_8f34601a6c);
     }
     this.setState({ failedSenders: false });
   };
@@ -258,7 +259,7 @@ export default class ManageSenders extends React.Component {
               onClose={ignoreEscape(onClickCancel)}
             >
               <EuiModalHeader>
-                <EuiModalHeaderTitle>Manage email senders</EuiModalHeaderTitle>
+                <EuiModalHeaderTitle>{alertingI18n.Manage_email_senders_9dfd5de19d}</EuiModalHeaderTitle>
               </EuiModalHeader>
 
               <EuiHorizontalRule margin="s" />
@@ -268,7 +269,7 @@ export default class ManageSenders extends React.Component {
                   {(arrayHelpers) =>
                     !isEmailAllowed || loadingSenders ? (
                       <div style={{ display: 'flex', justifyContent: 'center' }}>
-                        {isEmailAllowed ? 'Loading Senders...' : 'Email is disallowed'}
+                        {isEmailAllowed ? alertingI18n.Loading_Senders_18f2c66e70 : alertingI18n.Email_is_disallowed_47c6069e22}
                       </div>
                     ) : (
                       this.renderSenders({ values, arrayHelpers })
@@ -283,7 +284,7 @@ export default class ManageSenders extends React.Component {
                   <EuiModalFooter>
                     <EuiFlexGroup alignItems="center" justifyContent="flexEnd">
                       <EuiFlexItem grow={false}>
-                        <EuiSmallButtonEmpty onClick={onClickCancel}>Close</EuiSmallButtonEmpty>
+                        <EuiSmallButtonEmpty onClick={onClickCancel}>{alertingI18n.Close_bbfa773e5a}</EuiSmallButtonEmpty>
                       </EuiFlexItem>
                     </EuiFlexGroup>
                   </EuiModalFooter>

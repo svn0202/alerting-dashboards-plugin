@@ -4,10 +4,11 @@
  */
 
 import _ from 'lodash';
-import { INDEX, MAX_THROTTLE_VALUE, WRONG_THROTTLE_WARNING } from '../../utils/constants';
+import { INDEX, MAX_THROTTLE_VALUE } from '../../utils/constants';
 import { MONITOR_TYPE } from './constants';
 import { TRIGGER_TYPE } from '../pages/CreateTrigger/containers/CreateTrigger/utils/constants';
 import { getDataSourceQueryObj } from '../pages/utils/helpers';
+import { alertingI18n, alertingFmt } from '../utils/alerting_i18n';
 
 // TODO: Use a validation framework to clean all of this up or create own.
 
@@ -19,7 +20,7 @@ export const isInvalidWithoutTouch = (name, form) => !!_.get(form.errors, name, 
 export const hasError = (name, form) => _.get(form.errors, name);
 
 export const validateActionName = (monitor, trigger) => (value) => {
-  if (!value) return 'Required.';
+  if (!value) return alertingI18n.Required_fd6df7d74d;
   // GetMonitor is being used to retrieve the Trigger which means it will always
   // be wrapped in Trigger type (even for old Monitors)
   // TODO: Should clean this up later since a similar check is done in several places.
@@ -39,7 +40,7 @@ export const validateActionName = (monitor, trigger) => (value) => {
       break;
   }
   const matches = actions.filter((action) => action.name === value);
-  if (matches.length > 1) return 'Action name is already used.';
+  if (matches.length > 1) return alertingI18n.Action_name_is_already_used_8468cb470e;
 };
 
 export const isInvalidActionThrottle = (action) => {
@@ -54,12 +55,12 @@ export const isInvalidActionThrottle = (action) => {
 
 export const validateActionThrottle = (action) => (value) => {
   if (isInvalidActionThrottle(action)) {
-    return WRONG_THROTTLE_WARNING;
+    return alertingFmt.throttleWarning(MAX_THROTTLE_VALUE);
   }
 };
 
 export const required = (value) => {
-  if (!value) return 'Required.';
+  if (!value) return alertingI18n.Required_fd6df7d74d;
 };
 
 export const requiredValidation = (text) => (value) => {
@@ -67,7 +68,7 @@ export const requiredValidation = (text) => (value) => {
 };
 
 export const requiredNumber = (value) => {
-  if (isNaN(parseFloat(value))) return 'Requires numerical value.';
+  if (isNaN(parseFloat(value))) return alertingI18n.Requires_numerical_value_e3e6820372;
 };
 
 export const validateIllegalCharacters =
@@ -76,13 +77,13 @@ export const validateIllegalCharacters =
     if (_.isEmpty(value)) return required(value);
 
     const illegalCharactersString = illegalCharacters.join(' ');
-    let errorText = `Contains invalid characters. Cannot contain: ${illegalCharactersString}`;
+    let errorText = alertingFmt.invalidCharacters(illegalCharactersString);
 
     if (_.includes(illegalCharacters, ' ')) {
       errorText =
         illegalCharacters.length === 1
-          ? 'Cannot contain spaces.'
-          : `Contains invalid characters or spaces. Cannot contain: ${illegalCharactersString}`;
+          ? alertingI18n.Cannot_contain_spaces_74a0cdfc51
+          : alertingFmt.invalidCharactersOrSpaces(illegalCharactersString);
     }
 
     let includesIllegalCharacter = false;
@@ -93,7 +94,7 @@ export const validateIllegalCharacters =
   };
 
 export const validateRequiredNumber = (value) => {
-  if (value === undefined || typeof value === 'string') return 'Provide a value.';
+  if (value === undefined || typeof value === 'string') return alertingI18n.Provide_a_value_bfa81313c6;
 };
 
 export const isInvalidApiPath = (name, form) => {
@@ -104,7 +105,7 @@ export const isInvalidApiPath = (name, form) => {
 export const validateMonitorName = (httpClient, monitorToEdit, isFullText) => async (value) => {
   try {
     const dataSourceQuery = getDataSourceQueryObj();
-    if (!value) return isFullText ? 'Monitor name is required.' : 'Required.';
+    if (!value) return isFullText ? alertingI18n.Monitor_name_is_required_2b3267cb66 : alertingI18n.Required_fd6df7d74d;
     const options = {
       index: INDEX.SCHEDULED_JOBS,
       query: { query: { term: { 'monitor.name.keyword': value } } },
@@ -115,52 +116,52 @@ export const validateMonitorName = (httpClient, monitorToEdit, isFullText) => as
     });
 
     if (_.get(response, 'resp.hits.total.value', 0)) {
-      if (!monitorToEdit) return 'Monitor name is already used.';
+      if (!monitorToEdit) return alertingI18n.Monitor_name_is_already_used_13f1410e23;
       if (monitorToEdit && monitorToEdit.name !== value) {
-        return 'Monitor name is already used.';
+        return alertingI18n.Monitor_name_is_already_used_13f1410e23;
       }
     }
     // TODO: Handle the situation that monitors with a same name can be created when user don't have the permission of 'cluster:admin/opendistro/alerting/monitor/search'
   } catch (err) {
     if (typeof err === 'string') throw err;
-    throw 'There was a problem validating monitor name. Please try again.';
+    throw alertingI18n.There_was_a_problem_validating_monitor_n_d1747b8a29;
   }
 };
 
 export const validateTimezone = (value) => {
-  if (!Array.isArray(value)) return 'Select a timezone.';
-  if (!value.length) return 'Select a timezone.';
+  if (!Array.isArray(value)) return alertingI18n.Select_a_timezone_ce6734460f;
+  if (!value.length) return alertingI18n.Select_a_timezone_ce6734460f;
 };
 
 export const validatePositiveInteger = (value) => {
-  if (!Number.isInteger(value) || value < 1) return 'Must be a positive integer.';
+  if (!Number.isInteger(value) || value < 1) return alertingI18n.Must_be_a_positive_integer_0e108e0ad4;
 };
 
 export const validateUnit = (value) => {
-  if (!['MINUTES', 'HOURS', 'DAYS'].includes(value)) return 'Must be one of minutes, hours, days.';
+  if (!['MINUTES', 'HOURS', 'DAYS'].includes(value)) return alertingI18n.Must_be_one_of_minutes_hours_days_a97405436c;
 };
 
 export const validateMonthlyDay = (value) => {
   if (!Number.isInteger(value) || value < 1 || value > 31)
-    return 'Must be a positive integer between 1-31.';
+    return alertingI18n.Must_be_a_positive_integer_between_1_31_d455bd469c;
 };
 
 export const ILLEGAL_CHARACTERS = ['?', '"', ',', ' '];
 
 export const validateDetector = (detectorId, selectedDetector) => {
-  if (!detectorId) return 'Must select detector.';
+  if (!detectorId) return alertingI18n.Must_select_detector_fd06c9baba;
   if (selectedDetector && selectedDetector.features.length === 0)
-    return 'Must choose detector which has features.';
+    return alertingI18n.Must_choose_detector_which_has_features_f602e541ae;
 };
 
 export const validateIndex = (options) => {
-  if (!Array.isArray(options)) return 'Must specify an index.';
-  if (!options.length) return 'Must specify an index.';
+  if (!Array.isArray(options)) return alertingI18n.Must_specify_an_index_6594a115a8;
+  if (!options.length) return alertingI18n.Must_specify_an_index_6594a115a8;
 
   const illegalCharacters = ILLEGAL_CHARACTERS.join(' ');
   const pattern = options.map(({ value, label }) => value || label).join('');
   if (!isIndexPatternQueryValid(pattern, ILLEGAL_CHARACTERS)) {
-    return `One of your inputs contains invalid characters or spaces. Please omit: ${illegalCharacters}`;
+    return alertingFmt.invalidInputCharacters(illegalCharacters);
   }
 };
 
@@ -180,6 +181,6 @@ export function validateExtractionQuery(value) {
   try {
     JSON.parse(value);
   } catch (err) {
-    return 'Invalid JSON.';
+    return alertingI18n.Invalid_JSON_01ccb74fb5;
   }
 }

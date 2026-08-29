@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import * as _ from 'lodash';
 import { FormikCodeEditor } from '../../../../components/FormControls';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const ExpressionEditor = ({
   values,
@@ -26,11 +27,11 @@ const ExpressionEditor = ({
   const isInvalid = (name, form) => !form.values[name]?.length;
 
   const hasError = (name, form) => {
-    return !form.values[name]?.length && 'Invalid condition.';
+    return !form.values[name]?.length && alertingI18n.Invalid_condition_f757aefd21;
   };
 
   const validate = (value) => {
-    if (!value?.length) return 'Invalid condition.';
+    if (!value?.length) return alertingI18n.Invalid_condition_f757aefd21;
   };
 
   return (
@@ -41,7 +42,7 @@ const ExpressionEditor = ({
         validate: validate,
       }}
       rowProps={{
-        label: 'Trigger condition',
+        label: alertingI18n.Trigger_condition_2a9d27bb33,
         fullWidth: true,
         isInvalid: (name, form) => form.touched[name] && isInvalid(name, form),
         error: (name, form) => hasError(name, form),

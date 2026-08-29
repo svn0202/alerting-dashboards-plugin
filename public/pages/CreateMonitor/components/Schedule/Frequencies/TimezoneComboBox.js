@@ -7,6 +7,7 @@ import React from 'react';
 import moment from 'moment-timezone';
 import { FormikComboBox } from '../../../../../components/FormControls';
 import { hasError, isInvalid, validateTimezone } from '../../../../../utils/validate';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const timezones = moment.tz.names().map((tz) => ({ label: tz }));
 
@@ -21,7 +22,7 @@ const TimezoneComboBox = () => (
       style: { marginTop: '0px' },
     }}
     inputProps={{
-      placeholder: 'Select a timezone',
+      placeholder: alertingI18n.Select_a_timezone_745062553b,
       options: timezones,
       renderOption: ({ label: tz }) => `${tz} (${moment.tz(tz).format('Z')})`,
       onChange: (options, field, form) => {

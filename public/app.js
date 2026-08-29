@@ -14,11 +14,12 @@ import Main from './pages/Main';
 import { CoreContext } from './utils/CoreContext';
 import { ServicesContext, NotificationService, getDataSourceEnabled } from './services';
 import { initManageChannelsUrl } from './utils/helpers';
+import { alertingI18n } from './utils/alerting_i18n';
 
 export function renderApp(coreStart, params, defaultRoute) {
   const isDarkMode = coreStart.uiSettings.get('theme:darkMode') || false;
   const http = coreStart.http;
-  coreStart.chrome.setBreadcrumbs([{ text: 'Alerting' }]); // Set Breadcrumbs for the plugin
+  coreStart.chrome.setBreadcrumbs([{ text: alertingI18n.Alerting_60c76bdbb8 }]); // Set Breadcrumbs for the plugin
   const notificationService = new NotificationService(http);
   const services = { notificationService };
   const mdsProps = {
@@ -53,7 +54,7 @@ export function renderApp(coreStart, params, defaultRoute) {
           }}
         >
           <Route
-            render={(props) => <Main title="Alerting" {...mdsProps} {...navProps} {...props} />}
+            render={(props) => <Main title={alertingI18n.Alerting_60c76bdbb8} {...mdsProps} {...navProps} {...props} />}
           />
         </CoreContext.Provider>
       </ServicesContext.Provider>

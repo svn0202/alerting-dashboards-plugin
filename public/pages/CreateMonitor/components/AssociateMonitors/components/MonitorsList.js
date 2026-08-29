@@ -23,6 +23,7 @@ import { DEFAULT_ASSOCIATED_MONITORS_VALUE } from '../../../containers/CreateMon
 import { getMonitors } from '../AssociateMonitors';
 import { required } from '../../../../../utils/validate';
 import { getItemLevelType } from '../../../../Monitors/containers/Monitors/utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 const MonitorsList = ({ values, httpClient }) => {
   const formikFieldName = 'associatedMonitorsList';
@@ -202,7 +203,7 @@ const MonitorsList = ({ values, httpClient }) => {
           name={formikFieldName}
           form={form}
           rowProps={{
-            label: 'Monitor',
+            label: alertingI18n.Monitor_ec0f106980,
             isInvalid: () => form.touched[formikFieldName] && !isValid(),
             error: () => required(),
           }}
@@ -221,7 +222,7 @@ const MonitorsList = ({ values, httpClient }) => {
                         (form.touched[`${formikFieldName}_${monitorIdx}`] ||
                           form.touched[formikFieldName]) &&
                         !selection[monitorIdx],
-                      placeholder: 'Select a monitor',
+                      placeholder: alertingI18n.Select_a_monitor_9caf1ea10a,
                       onChange: (options, field, form) => onChange(options, monitorIdx, form),
                       onBlur: (e, field, form) => onBlur(e, field, form),
                       options: getGroupedOptions(),
@@ -245,9 +246,9 @@ const MonitorsList = ({ values, httpClient }) => {
                       bottom: '24px',
                     }}
                   >
-                    <EuiToolTip content={'View monitor'}>
+                    <EuiToolTip content={alertingI18n.View_monitor_cc1b863b5e}>
                       <EuiSmallButtonIcon
-                        aria-label={'View monitor'}
+                        aria-label={alertingI18n.View_monitor_cc1b863b5e}
                         iconType={'inspect'}
                         color="text"
                         target={'_blank'}
@@ -269,9 +270,9 @@ const MonitorsList = ({ values, httpClient }) => {
                       bottom: '24px',
                     }}
                   >
-                    <EuiToolTip content={'Remove monitor'}>
+                    <EuiToolTip content={alertingI18n.Remove_monitor_5c1ee6de6a}>
                       <EuiSmallButtonIcon
-                        aria-label={'Delete selection'}
+                        aria-label={alertingI18n.Delete_selection_c20e659bf0}
                         iconType={'trash'}
                         color="danger"
                         onClick={() => onRemoveMonitor(monitorIdx, idx, form)}
@@ -286,10 +287,10 @@ const MonitorsList = ({ values, httpClient }) => {
               onClick={() => onAddMonitor()}
               disabled={fields.length >= 10 || fields.length >= options.length}
             >
-              Add another monitor
+              {alertingI18n.Add_another_monitor_e38e50c6c9}
             </EuiSmallButton>
             <EuiText color={'subdued'} size={'xs'}>
-              You can add up to {10 - fields.length} more monitors.
+              {alertingFmt.moreMonitors(10 - fields.length)}
             </EuiText>
           </Fragment>
         </FormikFormRow>

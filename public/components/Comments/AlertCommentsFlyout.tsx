@@ -24,6 +24,7 @@ import { CommentEditor } from "./CommentEditor";
 import moment from "moment";
 import { getTimeZone } from "../../pages/CreateTrigger/utils/helper";
 import { title } from "vega-lite/src/channeldef";
+import { alertingI18n, alertingFmt } from '../../utils/alerting_i18n';
 
 export interface AlertCommentsFlyoutProps {
   alertId: string;
@@ -155,7 +156,7 @@ export const AlertCommentsFlyout: React.FC<AlertCommentsFlyoutProps> = ({ alertI
       <EuiPopover
         button={
           <EuiButtonIcon
-            aria-label="Actions"
+            aria-label={alertingI18n.Actions_c3cd636a58}
             iconType="boxesHorizontal"
             size="s"
             color="text"
@@ -172,7 +173,7 @@ export const AlertCommentsFlyout: React.FC<AlertCommentsFlyoutProps> = ({ alertI
               key="A"
               icon="pencil"
               onClick={() => onEditClick(comment, idx)}>
-              Edit
+              {alertingI18n.Edit_5301648dcf}
             </EuiContextMenuItem>,
             <EuiContextMenuItem
               key="B"
@@ -180,7 +181,7 @@ export const AlertCommentsFlyout: React.FC<AlertCommentsFlyoutProps> = ({ alertI
               onClick={() => {
                 deleteComment(comment.id);
               }}>
-              Delete
+              {alertingI18n.Delete_f6fdbe48dc}
             </EuiContextMenuItem>
           ]}
         />
@@ -188,8 +189,8 @@ export const AlertCommentsFlyout: React.FC<AlertCommentsFlyoutProps> = ({ alertI
     );
 
     return {
-      username: comment.user || 'Unknown',
-      event: `${comment.last_updated_time ? 'edited' : 'added'} comment on`,
+      username: comment.user || alertingI18n.unknown,
+      event: `${comment.last_updated_time ? alertingI18n.editedCommentOn : alertingI18n.addedCommentOn}`,
       timestamp: moment.utc(comment.last_updated_time ?? comment.created_time).tz(getTimeZone()).format(),
       children: content,
       actions: customActions,
@@ -200,22 +201,21 @@ export const AlertCommentsFlyout: React.FC<AlertCommentsFlyoutProps> = ({ alertI
     <EuiFlyout onClose={closeFlyout}>
       <EuiFlyoutHeader hasBorder>
         <EuiTitle size="m">
-          <h2>Comments</h2>
+          <h2>{alertingI18n.Comments_fce06e20e5}</h2>
         </EuiTitle>
       </EuiFlyoutHeader>
       <EuiFlyoutBody>
         <EuiCallOut
           iconType='iInCircle'
-          title='Experimental'>
-          <span>The feature is experimental and should not be used in a production environment.
-            The posted comments will be impacted if the feature is deactivated.
-            For more information see <EuiLink href="https://opensearch.org/docs/latest/observing-your-data/alerting/index/" target="_blank">Documentation.</EuiLink>
-            To leave feedback, visit <EuiLink href="https://github.com/opensearch-project/OpenSearch-Dashboards/issues/6999" target="_blank">github.com</EuiLink>.
+          title={alertingI18n.experimental}>
+          <span>{alertingI18n.experimentalCommentsBody}{' '}
+            {alertingI18n.forMoreInformationSee}{' '}<EuiLink href="https://opensearch.org/docs/latest/observing-your-data/alerting/index/" target="_blank">{alertingI18n.Documentation_febff2d5fd}</EuiLink>
+            {alertingI18n.toLeaveFeedbackVisit}{' '}<EuiLink href="https://github.com/opensearch-project/OpenSearch-Dashboards/issues/6999" target="_blank">github.com</EuiLink>.
           </span>
         </EuiCallOut>
         <EuiSpacer />
         <EuiTitle size="xs">
-          <h4>Add comment</h4>
+          <h4>{alertingI18n.Add_comment_7d3764e42e}</h4>
         </EuiTitle>
         <EuiSpacer size="m" />
         <CommentEditor
@@ -229,7 +229,7 @@ export const AlertCommentsFlyout: React.FC<AlertCommentsFlyoutProps> = ({ alertI
         />
         <EuiSpacer />
         <EuiTitle size="xs">
-          <h4>Comments ({comments.length})</h4>
+          <h4>{alertingFmt.commentsCount(comments.length)}</h4>
         </EuiTitle>
         <EuiSpacer />
         <EuiCommentList comments={commentListItems}/>

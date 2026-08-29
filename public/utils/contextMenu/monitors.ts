@@ -3,10 +3,11 @@ import _ from 'lodash';
 import { getClient } from '../../services';
 import { getAssociatedMonitorIds } from '../savedObjectHelper';
 import { getDataSourceId } from '../../pages/utils/helpers';
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 export const stateToLabel = {
-  enabled: { label: 'Enabled', color: 'success' },
-  disabled: { label: 'Disabled', color: 'danger' },
+  enabled: { label: alertingI18n.Enabled_df174a3f2f, color: 'success' },
+  disabled: { label: alertingI18n.Disabled_f4f4473df8, color: 'danger' },
 };
 
 const getMonitors = async (params) => {
@@ -35,7 +36,7 @@ const parseMonitor = (monitor) => {
     id: monitor.id,
     type: monitor.monitor.monitor_type,
     indexes: monitor.monitor.inputs[0].search?.indices || [],
-    triggers: [{ name: 'example trigger' }],
+    triggers: [{ name: alertingI18n.example_trigger_9e97805d52 }],
     activeAlerts: monitor.active,
   };
 }

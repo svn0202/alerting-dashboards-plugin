@@ -6,6 +6,7 @@
 import _ from 'lodash';
 import { ALLOW_LIST_SETTING_PATH } from './constants';
 import { getDataSourceQueryObj } from '../../utils/helpers';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 export async function getAllowList(httpClient) {
   try {
@@ -20,11 +21,11 @@ export async function getAllowList(httpClient) {
 
       return persistentList || transientList || defaultList;
     } else {
-      console.log('Unable to get destination allow_list', response.resp);
+      console.log(alertingI18n.Unable_to_get_destination_allow_list_8de951ba67, response.resp);
       return [];
     }
   } catch (err) {
-    console.log('Unable to get destination allow_list', err);
+    console.log(alertingI18n.Unable_to_get_destination_allow_list_8de951ba67, err);
     return [];
   }
 }

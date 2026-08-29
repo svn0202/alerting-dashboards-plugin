@@ -12,6 +12,7 @@ import {
   EuiFlexItem,
 } from '@elastic/eui';
 import { MONITOR_TYPE } from '../../../utils/constants';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 
 export const DATA_SOURCES_FLYOUT_TYPE = 'dataSources';
 
@@ -24,7 +25,7 @@ const dataSources = ({
   const columns = [
     {
       field: 'cluster',
-      name: 'Data connection',
+      name: alertingI18n.Data_connection_405c3f231a,
       sortable: true,
       truncateText: true,
     },
@@ -36,7 +37,7 @@ const dataSources = ({
     default:
       columns.push({
         field: 'index',
-        name: 'Index',
+        name: alertingI18n.Index_c2df9b9326,
         sortable: true,
         truncateText: true,
       });
@@ -47,14 +48,18 @@ const dataSources = ({
     switch (monitorType) {
       case MONITOR_TYPE.CLUSTER_METRICS:
         item.cluster =
-          dataSource === localClusterName ? `${dataSource} (Local)` : `${dataSource} (Remote)`;
+          dataSource === localClusterName
+            ? alertingFmt.clusterLocalRemote(dataSource, true)
+            : alertingFmt.clusterLocalRemote(dataSource, false);
         break;
       default:
         const shouldSplit = dataSource.includes(':');
         const splitIndex = dataSource.split(':');
         let clusterName = shouldSplit ? splitIndex[0] : localClusterName;
         clusterName =
-          clusterName === localClusterName ? `${clusterName} (Local)` : `${clusterName} (Remote)`;
+          clusterName === localClusterName
+            ? alertingFmt.clusterLocalRemote(clusterName, true)
+            : alertingFmt.clusterLocalRemote(clusterName, false);
         const indexName = shouldSplit ? splitIndex[1] : dataSource;
         item.cluster = clusterName;
         item.index = indexName;
@@ -101,7 +106,7 @@ const dataSources = ({
         pagination={true}
         isSelectable={false}
         hasActions={false}
-        noItemsMessage={'No data sources configured for this monitor.'}
+        noItemsMessage={alertingI18n.No_data_sources_configured_for_this_moni_de2202a605}
         data-test-subj={'dataSourcesFlyout_table'}
       />
     ),

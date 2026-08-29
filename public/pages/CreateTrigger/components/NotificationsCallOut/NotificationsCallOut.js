@@ -5,16 +5,16 @@
 
 import React from 'react';
 import { EuiCallOut, EuiLink, EuiSpacer } from '@elastic/eui';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const NotificationsCallOut = () => {
   return (
     <div>
-      <EuiCallOut title="Notifications plugin is not installed" color="danger" iconType="alert">
+      <EuiCallOut title={alertingI18n.Notifications_plugin_is_not_installed_76ce415cf7} color="danger" iconType="alert">
         <p>
-          Install the notifications plugin in order to create and select channels to send out
-          notifications.{' '}
+          {alertingI18n.installNotificationsToCreateChannels}{' '}
           <EuiLink href="#" external>
-            Learn more
+            {alertingI18n.learnMore}
           </EuiLink>
           .
         </p>

@@ -15,6 +15,7 @@ import {
 
 import { APP_PATH } from '../../../../utils/constants';
 import { PageHeader } from '../../../../components/PageHeader/PageHeader';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export default class MonitorActions extends Component {
   state = {
@@ -34,7 +35,7 @@ export default class MonitorActions extends Component {
           this.props.onBulkAcknowledge();
         }}
       >
-        Acknowledge
+        {alertingI18n.Acknowledge_9beb96dac8}
       </EuiContextMenuItem>,
       <EuiContextMenuItem
         key="edit"
@@ -45,7 +46,7 @@ export default class MonitorActions extends Component {
         }}
         disabled={isEditDisabled}
       >
-        Edit
+        {alertingI18n.Edit_5301648dcf}
       </EuiContextMenuItem>,
       <EuiContextMenuItem
         key="enable"
@@ -55,7 +56,7 @@ export default class MonitorActions extends Component {
           this.props.onBulkEnable();
         }}
       >
-        Enable
+        {alertingI18n.Enable_20063ad905}
       </EuiContextMenuItem>,
       <EuiContextMenuItem
         key="disable"
@@ -65,7 +66,7 @@ export default class MonitorActions extends Component {
           this.props.onBulkDisable();
         }}
       >
-        Disable
+        {alertingI18n.Disable_9a7d4e0687}
       </EuiContextMenuItem>,
       <EuiContextMenuItem
         key="delete"
@@ -76,7 +77,7 @@ export default class MonitorActions extends Component {
         }}
         disabled={isDeleteDisabled}
       >
-        Delete
+        {alertingI18n.Delete_f6fdbe48dc}
       </EuiContextMenuItem>,
     ];
     if (isEditDisabled) actions.splice(0, 1);
@@ -102,7 +103,7 @@ export default class MonitorActions extends Component {
         iconSide="left"
         iconGap="s"
       >
-        Create monitor
+        {alertingI18n.Create_monitor_7de43e6810}
       </EuiSmallButton>
     );
 
@@ -118,7 +119,7 @@ export default class MonitorActions extends Component {
                 iconSide="right"
                 data-test-subj="actionsButton"
               >
-                Actions
+                {alertingI18n.Actions_c3cd636a58}
               </EuiSmallButton>
             }
             isOpen={isActionsOpen}

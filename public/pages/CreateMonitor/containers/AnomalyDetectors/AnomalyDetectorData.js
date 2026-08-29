@@ -11,6 +11,7 @@ import { AD_PREVIEW_DAYS, DEFAULT_PREVIEW_ERROR_MSG } from '../../../../utils/co
 import { backendErrorNotification } from '../../../../utils/helpers';
 import { getClient, getNotifications } from '../../../../services';
 import { getDataSourceId } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 class AnomalyDetectorData extends React.Component {
   static contextType = CoreContext;
@@ -45,7 +46,7 @@ class AnomalyDetectorData extends React.Component {
   getPreviewErrorMessage(err) {
     if (typeof err === 'string') return err;
     if (err) {
-      if (err.msg === 'Bad Request') {
+      if (err.msg === alertingI18n.Bad_Request_1058830755) {
         return err.response || DEFAULT_PREVIEW_ERROR_MSG;
       }
       if (err.msg) return err.msg;
@@ -93,7 +94,7 @@ class AnomalyDetectorData extends React.Component {
         backendErrorNotification(notifications, 'get', 'detector results', response.error);
       }
     } catch (err) {
-      console.error('Unable to get detectorResults', err);
+      console.error(alertingI18n.Unable_to_get_detectorResults_1bca226f0f, err);
       this.setState({
         isLoading: false,
         error: err,

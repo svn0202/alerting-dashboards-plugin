@@ -8,6 +8,7 @@ import PropTypes from 'prop-types';
 import { hasError, isInvalid } from '../../../../utils/validate';
 import { validateTimeField } from './utils/validation';
 import { FormikComboBox } from '../../../../components/FormControls';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const MonitorTimeField = ({ dataTypes }) => {
   // Default empty option + options from index mappings mapped to ui select form
@@ -21,14 +22,14 @@ const MonitorTimeField = ({ dataTypes }) => {
       formRow
       fieldProps={{ validate: validateTimeField(dateFields) }}
       rowProps={{
-        label: 'Time field',
-        helpText: 'Choose the time field you want to use for your x-axis',
+        label: alertingI18n.Time_field_b693da350b,
+        helpText: alertingI18n.Choose_the_time_field_you_want_to_use_fo_8414fa81c6,
         isInvalid,
         error: hasError,
         style: { paddingLeft: '10px' },
       }}
       inputProps={{
-        placeholder: 'Select a time field',
+        placeholder: alertingI18n.Select_a_time_field_c7cd05ccde,
         options,
         onChange: (options, field, form) => {
           form.setFieldValue('timeField', options[0].label);

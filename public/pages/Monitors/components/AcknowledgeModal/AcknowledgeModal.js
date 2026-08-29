@@ -7,6 +7,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 import { EuiConfirmModal, EuiInMemoryTable, EuiOverlayMask } from '@elastic/eui';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export default class AcknowledgeModal extends Component {
   constructor(props) {
@@ -40,23 +41,23 @@ export default class AcknowledgeModal extends Component {
     const columns = [
       {
         field: 'monitor_name',
-        name: 'Monitor',
+        name: alertingI18n.Monitor_ec0f106980,
         truncateText: true,
       },
       {
         field: 'trigger_name',
-        name: 'Trigger',
+        name: alertingI18n.Trigger_d3f06a581b,
         truncateText: true,
       },
       {
         field: 'start_time',
-        name: 'Start Time',
+        name: alertingI18n.Start_Time_41c1074ddb,
         truncateText: false,
         render: this.renderTime,
       },
       {
         field: 'severity',
-        name: 'Severity',
+        name: alertingI18n.Severity_de314fa0c9,
         align: 'right',
         truncateText: false,
       },
@@ -68,14 +69,14 @@ export default class AcknowledgeModal extends Component {
     return (
       <EuiOverlayMask>
         <EuiConfirmModal
-          title="Acknowledge Alerts"
+          title={alertingI18n.Acknowledge_Alerts_93a6f46b45}
           maxWidth={650}
           onCancel={this.props.onClickCancel}
           onConfirm={this.onConfirm}
           cancelButtonText="cancel"
-          confirmButtonText="Acknowledge"
+          confirmButtonText={alertingI18n.Acknowledge_9beb96dac8}
         >
-          <p>Select which alerts to acknowledge.</p>
+          <p>{alertingI18n.Select_which_alerts_to_acknowledge_7ee2ad12a3}</p>
           <EuiInMemoryTable
             items={alerts}
             itemId="id"

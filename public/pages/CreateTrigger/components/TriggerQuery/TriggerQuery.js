@@ -21,15 +21,16 @@ import 'brace/mode/plain_text';
 import 'brace/snippets/javascript';
 import 'brace/ext/language_tools';
 import { formikToTrigger } from '../../containers/CreateTrigger/utils/formikToTrigger';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const getExecuteMessage = (response) => {
-  if (!response) return 'No response';
+  if (!response) return alertingI18n.No_response_d25165091f;
   const triggerResults = _.get(response, 'trigger_results');
-  if (!triggerResults) return 'No trigger results';
+  if (!triggerResults) return alertingI18n.No_trigger_results_04ab89ef6e;
   const triggerId = Object.keys(triggerResults)[0];
-  if (!triggerId) return 'No trigger results';
+  if (!triggerId) return alertingI18n.No_trigger_results_04ab89ef6e;
   const executeResults = _.get(triggerResults, triggerId);
-  if (!executeResults) return 'No execute results';
+  if (!executeResults) return alertingI18n.No_execute_results_8e502730e6;
   const { error, triggered, triggeredDocs } = executeResults;
   if (!_.isNull(error) && !_.isUndefined(error)) return error;
   if (!_.isNull(triggered) && !_.isUndefined(triggered)) return `${triggered}`;
@@ -67,7 +68,7 @@ const TriggerQuery = ({
                 {isAd ? (
                   <div>
                     <EuiSpacer size={'s'} />
-                    <EuiCompressedFormRow label="Response" fullWidth={true}>
+                    <EuiCompressedFormRow label={alertingI18n.Response_6e617e4fc9} fullWidth={true}>
                       <EuiCodeEditor
                         grow={true}
                         mode="json"
@@ -92,7 +93,7 @@ const TriggerQuery = ({
                         <EuiFlexGroup alignItems={'flexEnd'} gutterSize={'s'}>
                           <EuiFlexItem grow={false}>
                             <EuiText size={'xs'}>
-                              <strong>Trigger condition</strong>
+                              <strong>{alertingI18n.Trigger_condition_2a9d27bb33}</strong>
                             </EuiText>
                           </EuiFlexItem>
                           <EuiFlexItem>
@@ -102,7 +103,7 @@ const TriggerQuery = ({
                                   setFlyout({ type: 'triggerCondition', payload: context });
                                 }}
                               >
-                                Info
+                                {alertingI18n.info}
                               </EuiLink>
                             </EuiText>
                           </EuiFlexItem>
@@ -136,7 +137,7 @@ const TriggerQuery = ({
                 fullWidth={true}
                 label={
                   <EuiText size={'xs'}>
-                    <strong>Trigger condition response</strong>
+                    <strong>{alertingI18n.Trigger_condition_response_e886c375fe}</strong>
                   </EuiText>
                 }
               >
@@ -156,7 +157,7 @@ const TriggerQuery = ({
       </EuiFlexGroup>
 
       <EuiButton onClick={() => onRun([trigger])} size={'s'} style={{ marginLeft: '10px' }}>
-        Preview condition response
+        {alertingI18n.previewConditionResponse}
       </EuiButton>
     </div>
   );

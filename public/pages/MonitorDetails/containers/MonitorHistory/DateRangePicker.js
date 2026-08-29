@@ -9,6 +9,7 @@ import moment from 'moment';
 import { EuiFlexGroup, EuiFlexItem, EuiDatePickerRange, EuiDatePicker } from '@elastic/eui';
 import { MAX_DAYS_ALLOWED_IN_RANGE } from './utils/constants';
 import { isToday, getRangeMaxTime } from './utils/timeUtils';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 class DateRangePicker extends React.PureComponent {
   constructor(props) {
@@ -108,7 +109,7 @@ class DateRangePicker extends React.PureComponent {
                 startDate={rangeStartDateTime.selected}
                 endDate={rangeEndDateTime.selected}
                 isInvalid={rangeStartDateTime.selected > rangeStartDateTime.selected}
-                aria-label="Start date"
+                aria-label={alertingI18n.Start_date_ff99f5b5f7}
                 showTimeSelect
                 popperClassName="euiRangePicker--popper"
                 shouldCloseOnSelect
@@ -123,7 +124,7 @@ class DateRangePicker extends React.PureComponent {
                 startDate={rangeStartDateTime.selected}
                 endDate={rangeEndDateTime.selected}
                 isInvalid={rangeStartDateTime.selected > rangeStartDateTime.selected}
-                aria-label="End date"
+                aria-label={alertingI18n.End_date_89d10cd6c1}
                 showTimeSelect
                 popperClassName="euiRangePicker--popper"
                 shouldCloseOnSelect

@@ -34,6 +34,7 @@ import { getDefaultScript } from '../../utils/helper';
 import DefineCompositeLevelTrigger from '../DefineCompositeLevelTrigger';
 import EnhancedAccordion from '../../../../components/FeatureAnywhereContextMenu/EnhancedAccordion';
 import { getDataSourceQueryObj } from '../../../../../public/pages/utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 class ConfigureTriggers extends React.Component {
   constructor(props) {
@@ -223,7 +224,7 @@ class ConfigureTriggers extends React.Component {
       const dataTypes = getPathsPerDataType(mappings);
       this.setState({ dataTypes });
     } catch (err) {
-      console.error('There was an error getting mappings for query', err);
+      console.error(alertingI18n.There_was_an_error_getting_mappings_for__936ad40273, err);
     }
   }
 
@@ -414,7 +415,7 @@ class ConfigureTriggers extends React.Component {
                   <EuiSmallButtonIcon
                     iconType="trash"
                     color="text"
-                    aria-label={`Delete ${trigger.name}`}
+                    aria-label={alertingFmt.deleteAria(trigger.name)}
                     onClick={() => triggerArrayHelpers.remove(index)}
                   />
                 ),
@@ -446,11 +447,11 @@ class ConfigureTriggers extends React.Component {
 
     return (
       <ContentPanelStructure
-        title={`Triggers (${numOfTriggers})`}
+        title={alertingFmt.triggersCount(numOfTriggers)}
         titleSize={'s'}
         description={
           isComposite
-            ? 'Triggers define the conditions that determine when a composite monitor should generate its own alert.'
+            ? alertingI18n.Triggers_define_the_conditions_that_dete_2d594111d4
             : undefined
         }
         panelStyles={{ padding: '16px' }}

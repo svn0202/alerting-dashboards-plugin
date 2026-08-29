@@ -26,6 +26,7 @@ import * as pluginManifest from '../../../opensearch_dashboards.json';
 import semver from 'semver';
 import { dataSourceObservable } from '../../pages/utils/constants';
 import { dataSourceFilterFn } from '../../utils/helpers';
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 class Main extends Component {
   static contextType = CoreContext;
@@ -93,7 +94,7 @@ class Main extends Component {
     const dataSourceId = dataSource?.id;
     const dataSourceLabel = dataSource?.label;
     if (this.props.dataSourceEnabled && dataSourceId === undefined) {
-      getNotifications().toasts.addDanger('Unable to set data source.');
+      getNotifications().toasts.addDanger(alertingI18n.Unable_to_set_data_source_ff703d5636);
     } else if (this.state.selectedDataSourceId != dataSourceId) {
       this.setState({
         selectedDataSourceId: dataSourceId,

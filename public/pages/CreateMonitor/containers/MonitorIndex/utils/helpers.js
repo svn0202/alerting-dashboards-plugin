@@ -1,3 +1,4 @@
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 /*
  * Copyright OpenSearch Contributors
  * SPDX-License-Identifier: Apache-2.0
@@ -83,20 +84,20 @@ export function getMatchedOptions(
   let visibleOptions = [];
   if (exactMatchedAliases.length || exactMatchedIndices.length) {
     visibleOptions = [
-      { label: 'Aliases', options: exactMatchedAliases },
-      { label: 'Indices', options: exactMatchedIndices },
+      { label: alertingI18n.Aliases_6a8b49f23c, options: exactMatchedAliases },
+      { label: alertingI18n.Indices_65e0495e30, options: exactMatchedIndices },
     ];
     // visibleOptions = exactMatchedAliases.concat(exactMatchedIndices);
   } else if (partialMatchedAliases.length || partialMatchedIndices.length) {
     visibleOptions = [
-      { label: 'Aliases', options: partialMatchedAliases },
-      { label: 'Indices', options: partialMatchedIndices },
+      { label: alertingI18n.Aliases_6a8b49f23c, options: partialMatchedAliases },
+      { label: alertingI18n.Indices_65e0495e30, options: partialMatchedIndices },
     ];
     // visibleOptions = partialMatchedAliases.concat(partialMatchedIndices);
   } else {
     visibleOptions = [
-      { label: 'Aliases', options: allAliases },
-      { label: 'Indices', options: allIndices },
+      { label: alertingI18n.Aliases_6a8b49f23c, options: allAliases },
+      { label: alertingI18n.Indices_65e0495e30, options: allIndices },
     ];
     // visibleOptions = allAliases.concat(allIndices);
   }

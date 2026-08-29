@@ -12,6 +12,7 @@ import {
 import { TimeRange, calculateBounds } from '../../../../src/plugins/data/common';
 import { VisLayers, VisLayerError, VisLayerErrorTypes } from '../../../../src/plugins/vis_augmenter/public';
 import { convertAlertsToLayer, getAlerts, getMonitorName } from './helpers';
+import { alertingI18n } from '../utils/alerting_i18n';
 
 type Input = ExprVisLayers;
 type Output = Promise<ExprVisLayers>;
@@ -58,7 +59,7 @@ export const overlayAlertsFunction = (dataSourceEnabled): OverlayAlertsExpressio
 
     // If time range is invalid return the original vis layers.
     if (startTimeInMillis === undefined || endTimeInMillis === undefined) {
-      console.error('Start or end time invalid, so cannot retrieve alerts based on the undefined range');
+      console.error(alertingI18n.Start_or_end_time_invalid_so_cannot_retr_4360dcc905);
       return {
         type: 'vis_layers',
         layers: origVisLayers,
@@ -71,12 +72,12 @@ export const overlayAlertsFunction = (dataSourceEnabled): OverlayAlertsExpressio
     if (monitorName === VisLayerErrorTypes.RESOURCE_DELETED)
       error = {
         type: 'RESOURCE_DELETED',
-        message: 'The monitor does not exist.'
+        message: alertingI18n.The_monitor_does_not_exist_3a5ec883ad
       }
     else if (monitorName === VisLayerErrorTypes.FETCH_FAILURE)
       error = {
         type: 'FETCH_FAILURE',
-        message: 'The user does not have permissions to the monitor.'
+        message: alertingI18n.The_user_does_not_have_permissions_to_th_53b2b2a977
       }
     const alertLayer = convertAlertsToLayer(alerts, monitorId, monitorName, error);
 

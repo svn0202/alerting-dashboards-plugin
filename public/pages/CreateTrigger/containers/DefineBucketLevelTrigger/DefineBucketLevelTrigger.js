@@ -22,9 +22,10 @@ import ConfigureActions from '../ConfigureActions';
 import { inputLimitText } from '../../../../utils/helpers';
 import { DEFAULT_TRIGGER_NAME } from '../../utils/constants';
 import { getTriggerContext } from '../../utils/helper';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const defaultRowProps = {
-  label: 'Trigger name',
+  label: alertingI18n.Trigger_name_04922bb199,
   // helpText: `Trigger names must be unique. Names can only contain letters, numbers, and special characters.`,
   style: { paddingLeft: '20px', paddingTop: '10px' },
   isInvalid,
@@ -38,7 +39,7 @@ const selectFieldProps = {
 };
 
 const selectRowProps = {
-  label: 'Severity level',
+  label: alertingI18n.Severity_level_51858535ec,
   // helpText: `Severity levels help you organize your triggers and actions. A trigger with a high severity level might page a specific individual, whereas a trigger with a low severity level might email a list.`,
   style: { paddingLeft: '20px' },
   isInvalid,
@@ -61,7 +62,7 @@ const propTypes = {
 
 const MAX_TRIGGER_CONDITIONS = 10;
 
-export const DEFAULT_METRIC_AGGREGATION = { value: '_count', text: 'Count of documents' };
+export const DEFAULT_METRIC_AGGREGATION = { value: '_count', text: alertingI18n.Count_of_documents_b371b544f9 };
 
 export const TRIGGER_OPERATORS_MAP = {
   INCLUDE: 'include',
@@ -70,12 +71,12 @@ export const TRIGGER_OPERATORS_MAP = {
 
 export const TRIGGER_COMPARISON_OPERATORS = [
   {
-    text: 'includes',
+    text: alertingI18n.includes,
     value: TRIGGER_OPERATORS_MAP.INCLUDE,
     dataTypes: ['number', 'text', 'keyword', 'boolean'],
   },
   {
-    text: 'excludes',
+    text: alertingI18n.excludes,
     value: TRIGGER_OPERATORS_MAP.EXCLUDE,
     dataTypes: ['number', 'text', 'keyword', 'boolean'],
   },
@@ -235,10 +236,10 @@ class DefineBucketLevelTrigger extends Component {
             <div>
               <div style={{ paddingLeft: '20px', paddingTop: '10px' }}>
                 <EuiText>
-                  <h4>Trigger conditions</h4>
+                  <h4>{alertingI18n.Trigger_conditions_82a1327db4}</h4>
                 </EuiText>
                 <EuiText color={'subdued'} size={'xs'}>
-                  Specify thresholds for the metrics you have chosen in your query above.
+                  {alertingI18n.specifyMetricThresholds}
                 </EuiText>
               </div>
 
@@ -301,7 +302,7 @@ class DefineBucketLevelTrigger extends Component {
             }}
             size={'s'}
           >
-            Remove trigger
+            {alertingI18n.removeTrigger}
           </EuiButton>
         }
         style={{ paddingBottom: '15px', paddingTop: '10px' }}

@@ -38,6 +38,7 @@ import {
   validateApiPathParameter,
 } from './utils/clusterMetricsMonitorHelpers';
 import { FORMIK_INITIAL_VALUES } from '../../containers/CreateMonitor/utils/constants';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 const setApiType = (form, apiType) => {
   const pathParams = _.get(form, 'uri.path_params', FORMIK_INITIAL_VALUES.uri.path_params);
@@ -63,11 +64,10 @@ const renderModal = (closeModal, prevApiType, selectedApiType, form) => {
     <EuiOverlayMask>
       <EuiModal onClose={onClose} data-test-subj={'clusterMetricsClearTriggersModal'}>
         <EuiModalHeader>
-          <EuiModalHeaderTitle>Clear all trigger conditions?</EuiModalHeaderTitle>
+          <EuiModalHeaderTitle>{alertingI18n.Clear_all_trigger_conditions_6166d09588}</EuiModalHeaderTitle>
         </EuiModalHeader>
         <EuiModalBody>
-          You are about to change the request type. The existing trigger conditions may not be
-          supported. Would you like to clear the existing trigger conditions?
+          {alertingI18n.clearTriggerConditionsConfirm}
         </EuiModalBody>
 
         <EuiModalFooter>
@@ -78,7 +78,7 @@ const renderModal = (closeModal, prevApiType, selectedApiType, form) => {
                 onClick={onKeep}
                 data-test-subj={'clusterMetricsClearTriggersModalKeepButton'}
               >
-                Keep
+                {alertingI18n.keep}
               </EuiSmallButtonEmpty>
             </EuiFlexItem>
 
@@ -90,7 +90,7 @@ const renderModal = (closeModal, prevApiType, selectedApiType, form) => {
                 onClick={onClear}
                 data-test-subj={'clusterMetricsClearTriggersModalClearButton'}
               >
-                Clear
+                {alertingI18n.clear}
               </EuiSmallButton>
             </EuiFlexItem>
           </EuiFlexGroup>
@@ -142,13 +142,12 @@ const ClusterMetricsMonitor = ({
           label: (
             <div>
               <EuiText size={'xs'}>
-                <strong>Request type</strong>
+                <strong>{alertingI18n.Request_type_b6933e0170}</strong>
               </EuiText>
               <EuiText color={'subdued'} size={'xs'}>
-                Specify a request type to monitor cluster metrics such as health, JVM, and CPU
-                usage.{' '}
+                {alertingI18n.specifyRequestTypeHelp}{' '}
                 <EuiLink external href={REST_API_REFERENCE} target={'_blank'}>
-                  Learn more
+                  {alertingI18n.learnMore}
                 </EuiLink>
               </EuiText>
             </div>
@@ -157,7 +156,7 @@ const ClusterMetricsMonitor = ({
           error: API_PATH_REQUIRED_PLACEHOLDER_TEXT,
         }}
         inputProps={{
-          placeholder: loadingSupportedApiList ? 'Loading API options' : 'Select an API',
+          placeholder: loadingSupportedApiList ? alertingI18n.Loading_API_options_8556a283ff : alertingI18n.Select_an_API_26bac575c7,
           options: supportedApiList,
           onBlur: (e, field, form) => {
             form.setFieldTouched('uri.api_type');
@@ -212,19 +211,20 @@ const ClusterMetricsMonitor = ({
               label: (
                 <div>
                   <EuiText size={'xs'}>
-                    <strong>Path parameters</strong>
-                    {!requirePathParams && <i> - optional </i>}
+                    <strong>{alertingI18n.Path_parameters_efe8959f94}</strong>
+                    {!requirePathParams && <i> - {alertingI18n.optional} </i>}
                   </EuiText>
                   <EuiText color={'subdued'} size={'xs'}>
-                    Filter responses by providing path parameters for the{' '}
-                    {_.lowerCase(_.get(API_TYPES, `${apiType}.label`)) || 'selected'} API.{' '}
+                    {alertingFmt.pathParamsHelp(
+                      _.lowerCase(_.get(API_TYPES, `${apiType}.label`)) || alertingI18n.selectedApi
+                    )}{' '}
                     {!pathIsEmpty && !_.isEmpty(_.get(API_TYPES, `${apiType}.documentation`)) && (
                       <EuiLink
                         external
                         href={_.get(API_TYPES, `${apiType}.documentation`)}
                         target={'_blank'}
                       >
-                        Learn more
+                        {alertingI18n.learnMore}
                       </EuiLink>
                     )}
                   </EuiText>
@@ -271,12 +271,12 @@ const ClusterMetricsMonitor = ({
         size={'s'}
         data-test-subj={'clusterMetricsPreviewButton'}
       >
-        Preview query
+        {alertingI18n.previewQuery}
       </EuiButton>
 
       <EuiSpacer size={'l'} />
 
-      <EuiCompressedFormRow label={'Response'} fullWidth={true}>
+      <EuiCompressedFormRow label={alertingI18n.Response_6e617e4fc9} fullWidth={true}>
         <EuiCodeEditor
           mode={'json'}
           theme={isDarkMode ? 'sense-dark' : 'github'}

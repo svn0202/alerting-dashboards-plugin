@@ -5,6 +5,7 @@
 
 import React from 'react';
 import Message from '../components/Action/actions';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 export const DEFAULT_MESSAGE_SOURCE = {
   BUCKET_LEVEL_MONITOR: `
@@ -43,7 +44,7 @@ export const FORMIK_INITIAL_ACTION_VALUES = {
   destination_id: '',
   subject_template: {
     lang: 'mustache',
-    source: 'Alerting Notification action',
+    source: alertingI18n.Alerting_Notification_action_4cb73e4580,
   },
   message_template: {
     lang: 'mustache',
@@ -57,9 +58,9 @@ export const FORMIK_INITIAL_ACTION_VALUES = {
 };
 
 export const THRESHOLD_ENUM_OPTIONS = [
-  { value: 'ABOVE', text: 'IS ABOVE' },
-  { value: 'BELOW', text: 'IS BELOW' },
-  { value: 'EXACTLY', text: 'IS EXACTLY' },
+  { value: 'ABOVE', text: alertingI18n.IS_ABOVE_66109ec4b8 },
+  { value: 'BELOW', text: alertingI18n.IS_BELOW_285d42a485 },
+  { value: 'EXACTLY', text: alertingI18n.IS_EXACTLY_03c1c8781a },
 ];
 
 export const DEFAULT_AND_OR_CONDITION = 'AND';
@@ -68,7 +69,7 @@ export const AND_OR_CONDITION_OPTIONS = [
   { value: 'OR', text: 'OR' },
 ];
 
-export const DEFAULT_TRIGGER_NAME = 'New trigger';
+export const DEFAULT_TRIGGER_NAME = alertingI18n.New_trigger_bbf052ea60;
 export const DEFAULT_ACTION_TYPE = 'slack';
 
 export const webhookNotificationActionMessageComponent = (props) => (

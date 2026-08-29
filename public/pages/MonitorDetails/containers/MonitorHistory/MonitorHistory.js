@@ -30,6 +30,7 @@ import { INDEX } from '../../../../../utils/constants';
 import { backendErrorNotification } from '../../../../utils/helpers';
 import { MONITOR_TYPE } from '../../../../utils/constants';
 import { getDataSourceQueryObj, getDataSourceId } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 class MonitorHistory extends PureComponent {
   constructor(props) {
@@ -315,7 +316,7 @@ class MonitorHistory extends PureComponent {
     const isBucketMonitor = monitorType === MONITOR_TYPE.BUCKET_LEVEL;
     return (
       <ContentPanel
-        title="History"
+        title={alertingI18n.History_90ccd64974}
         titleSize="s"
         bodyStyles={{ minHeight: 200, padding: 0 }}
         actions={[

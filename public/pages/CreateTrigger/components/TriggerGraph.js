@@ -7,6 +7,7 @@ import React from 'react';
 import { EuiSpacer } from '@elastic/eui';
 import VisualGraph from '../../CreateMonitor/components/VisualGraph';
 import TriggerExpressions from './TriggerExpressions';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 const TriggerGraph = ({
   monitorValues,
@@ -22,7 +23,7 @@ const TriggerGraph = ({
       thresholdEnum={thresholdEnum}
       keyFieldName={`${fieldPath}thresholdEnum`}
       valueFieldName={`${fieldPath}thresholdValue`}
-      label="Trigger condition"
+      label={alertingI18n.Trigger_condition_2a9d27bb33}
       flyoutMode={flyoutMode}
     />
     {!flyoutMode && (

@@ -10,6 +10,7 @@ import { EuiButton, EuiSpacer } from '@elastic/eui';
 import { inputLimitText } from '../../../../utils/helpers';
 import DocumentLevelQuery from './DocumentLevelQuery';
 import { FORMIK_INITIAL_DOCUMENT_LEVEL_QUERY_VALUES } from '../../containers/CreateMonitor/utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const MAX_QUERIES = 10; // TODO DRAFT: Placeholder limit
 
@@ -52,7 +53,7 @@ class ConfigureDocumentLevelQueries extends Component {
             disabled={numOfQueries >= MAX_QUERIES}
             data-test-subj={'addDocLevelQueryButton'}
           >
-            {numOfQueries === 0 ? 'Add query' : 'Add another query'}
+            {numOfQueries === 0 ? alertingI18n.Add_query_437a805193 : alertingI18n.Add_another_query_da18f8931c}
           </EuiButton>
           <EuiSpacer size={'s'} />
           {inputLimitText(numOfQueries, MAX_QUERIES, 'query', 'queries')}

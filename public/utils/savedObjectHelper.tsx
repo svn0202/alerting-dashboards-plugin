@@ -13,6 +13,7 @@ import {
   VisLayerTypes,
 } from '../../../../src/plugins/vis_augmenter/public';
 import { getSavedAugmentVisLoader, getUISettings, getNotifications } from '../services';
+import { alertingI18n, alertingFmt } from '../utils/alerting_i18n';
 import {
   PLUGIN_AUGMENTATION_ENABLE_SETTING,
   PLUGIN_AUGMENTATION_MAX_OBJECTS_SETTING,
@@ -26,7 +27,7 @@ export const validateAssociationIsAllow = async (visId, sendDangerToast = false)
   if (!isAugmentationEnabled) {
     if (sendDangerToast) {
       notifications.toasts.addDanger(
-        'Visualization augmentation is disabled, please enable visualization:enablePluginAugmentation.'
+        alertingI18n.Visualization_augmentation_is_disabled_p_207f19f631
       );
     }
     return false;
@@ -37,9 +38,7 @@ export const validateAssociationIsAllow = async (visId, sendDangerToast = false)
   if (maxAssociatedCount <= currentAssociatedCount) {
     if (sendDangerToast) {
       notifications.toasts.addDanger(
-        `Cannot create the monitor and associate it to the visualization due to the limit of the max
-            amount of associated plugin resources (${maxAssociatedCount}) with
-            ${currentAssociatedCount} associated to the visualization`
+        alertingFmt.cannotAssociateLimit(maxAssociatedCount, currentAssociatedCount)
       );
     }
     return false;
@@ -82,7 +81,7 @@ export const createSavedObjectAssociation = async (monitorId, embeddable) => {
   };
   const savedObjectToCreate: ISavedAugmentVis = {
     title: embeddable.vis.title,
-    description: 'Association to Alerting monitor',
+    description: alertingI18n.Association_to_Alerting_monitor_a88fd371df,
     originPlugin: 'alertingDashboards',
     pluginResource,
     visName: embeddable.vis.title,
@@ -134,14 +133,14 @@ export const deleteAlertingAugmentVisSavedObj = async (
       const savedObjectToUnlinkId = get(savedAugmentToUnlink, 'id', '');
       if (savedObjectToUnlinkId === '') {
         throw new Error(
-          'Failed to retrieve the saved object that associates the visualization and the Alerting monitor.'
+          alertingI18n.Failed_to_retrieve_the_saved_object_that_6796ba7f39
         );
       }
       try {
         await savedObjectLoader.delete(savedObjectToUnlinkId);
       } catch (e) {
         throw new Error(
-          'Failed to delete the saved object that associates the visualization and the Alerting monitor. Reason:' +
+          alertingI18n.Failed_to_delete_the_saved_object_that_a_f1f2e39cc2 +
           e.message
         );
       }

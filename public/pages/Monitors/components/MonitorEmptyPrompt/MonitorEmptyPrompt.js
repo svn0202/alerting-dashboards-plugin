@@ -7,20 +7,21 @@ import React from 'react';
 import { EuiSmallButton, EuiEmptyPrompt, EuiText } from '@elastic/eui';
 
 import { APP_PATH } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const filterText =
-  'There are no monitors matching your applied filters. Reset your filters to view your monitors.';
+  alertingI18n.There_are_no_monitors_matching_your_appl_94cd08cfa8;
 const emptyMonitorText =
-  'There are no existing monitors. Create a monitor to add triggers and actions.';
-const loadingText = 'Loading monitors...';
+  alertingI18n.There_are_no_existing_monitors_Create_a__f4d825c29d;
+const loadingText = alertingI18n.Loading_monitors_1e357b2336;
 const createMonitorButton = (
   <EuiSmallButton fill href={`#${APP_PATH.CREATE_MONITOR}`}>
-    Create monitor
+    {alertingI18n.Create_monitor_7de43e6810}
   </EuiSmallButton>
 );
 const resetFiltersButton = (resetFilters) => (
   <EuiSmallButton fill onClick={resetFilters}>
-    Reset Filters
+    {alertingI18n.resetFiltersCaps}
   </EuiSmallButton>
 );
 

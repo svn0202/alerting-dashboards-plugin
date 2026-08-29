@@ -38,9 +38,10 @@ import { DEFAULT_TRIGGER_NAME } from '../../utils/constants';
 import MinimalAccordion from '../../../../components/FeatureAnywhereContextMenu/MinimalAccordion';
 import { getTriggerContext } from '../../utils/helper';
 import { getDataSourceQueryObj } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const defaultRowProps = {
-  label: 'Trigger name',
+  label: alertingI18n.Trigger_name_04922bb199,
   // helpText: `Trigger names must be unique. Names can only contain letters, numbers, and special characters.`,
   style: { paddingLeft: '10px' },
   isInvalid,
@@ -54,7 +55,7 @@ const selectFieldProps = {
 };
 
 const selectRowProps = {
-  label: 'Severity level',
+  label: alertingI18n.Severity_level_51858535ec,
   // helpText: `Severity levels help you organize your triggers and actions. A trigger with a high severity level might page a specific individual, whereas a trigger with a low severity level might email a list.`,
   style: { paddingLeft: '10px', marginTop: '0px' },
   isInvalid,
@@ -62,8 +63,8 @@ const selectRowProps = {
 };
 
 const triggerOptions = [
-  { value: TRIGGER_TYPE.AD, text: 'Anomaly detector grade and confidence' },
-  { value: TRIGGER_TYPE.ALERT_TRIGGER, text: 'Extraction query response' },
+  { value: TRIGGER_TYPE.AD, text: alertingI18n.Anomaly_detector_grade_and_confidence_1b0d31dca1 },
+  { value: TRIGGER_TYPE.ALERT_TRIGGER, text: alertingI18n.Extraction_query_response_f9696761a7 },
 ];
 
 const selectInputProps = {
@@ -279,7 +280,7 @@ class DefineTrigger extends Component {
             }}
             size={'s'}
           >
-            Remove trigger
+            {alertingI18n.removeTrigger}
           </EuiButton>
         }
         style={{ paddingBottom: '15px', paddingTop: '10px' }}
@@ -288,12 +289,12 @@ class DefineTrigger extends Component {
           {flyoutMode && (
             <>
               <EuiTitle size="xs">
-                <h5>Trigger details</h5>
+                <h5>{alertingI18n.Trigger_details_146ab945e5}</h5>
               </EuiTitle>
               <EuiSpacer size="m" />
               <MinimalAccordion
                 {...{
-                  title: 'Trigger condition',
+                  title: alertingI18n.Trigger_condition_2a9d27bb33,
                   id: 'metric-expression__trigger-condition',
                   isOpen: accordionsOpen.triggerCondition ?? true,
                   onToggle: () => this.onAccordionToggle('triggerCondition'),
@@ -325,10 +326,10 @@ class DefineTrigger extends Component {
           {!flyoutMode && isAd ? (
             <div style={{ paddingLeft: '10px', marginTop: '0px' }}>
               <EuiText size={'xs'} style={{ paddingBottom: '0px', marginBottom: '0px' }}>
-                <h4>Trigger type</h4>
+                <h4>{alertingI18n.Trigger_type_a8b3dc9890}</h4>
               </EuiText>
               <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '5px' }}>
-                Define type of anomaly detector trigger
+                {alertingI18n.defineAnomalyTriggerType}
               </EuiText>
               <FormikSelect
                 name={`${fieldPath}anomalyDetector.triggerType`}
@@ -348,7 +349,7 @@ class DefineTrigger extends Component {
             <>
               <EuiSpacer size="l" />
               <EuiTitle size="xs">
-                <h5>Notifications</h5>
+                <h5>{alertingI18n.notifications}</h5>
               </EuiTitle>
               <EuiSpacer size="m" />
             </>
@@ -376,11 +377,10 @@ class DefineTrigger extends Component {
           )}
           {flyoutMode && !hasNotificationPlugin && (
             <div>
-              <EuiCallOut title="The Notifications plugin is not installed" color="warning">
-                <p>
-                  Alerts still appear on the dashboard visualization when the trigger condition is
-                  met.
-                </p>
+              <EuiCallOut title={alertingI18n.The_Notifications_plugin_is_not_installe_e3c360cb4d} color="warning">
+            <p>
+              {alertingI18n.alertsStillAppearOnVis}
+            </p>
               </EuiCallOut>
               <EuiSpacer size="m" />
             </div>

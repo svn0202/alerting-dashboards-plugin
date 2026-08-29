@@ -30,6 +30,7 @@ import {
 } from '../../components/QueryPerformance/QueryPerformance';
 import { isDataSourceChanged } from '../../../utils/helpers';
 import { PageHeader } from '../../../../components/PageHeader/PageHeader';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 export default class CreateMonitor extends Component {
   static defaultProps = {
@@ -140,7 +141,7 @@ export default class CreateMonitor extends Component {
       notifications,
       httpClient,
       onSuccess: async ({ monitor }) => {
-        notifications.toasts.addSuccess(`Monitor "${monitor.name}" successfully created.`);
+        notifications.toasts.addSuccess(alertingFmt.monitorCreated(monitor.name));
       },
     });
   }
@@ -190,7 +191,7 @@ export default class CreateMonitor extends Component {
               <Fragment>
                 <PageHeader>
                   <EuiText size="s">
-                    <h1>{edit ? 'Edit' : 'Create'} monitor</h1>
+                    <h1>{edit ? alertingI18n.Edit_monitor_9f0a5b7252 : alertingI18n.Create_monitor_7de43e6810}</h1>
                   </EuiText>
                   <EuiSpacer />
                 </PageHeader>
@@ -264,11 +265,11 @@ export default class CreateMonitor extends Component {
                     <EuiSpacer />
                     <EuiFlexGroup alignItems="center" justifyContent="flexEnd">
                       <EuiFlexItem grow={false}>
-                        <EuiSmallButtonEmpty onClick={this.onCancel}>Cancel</EuiSmallButtonEmpty>
+                        <EuiSmallButtonEmpty onClick={this.onCancel}>{alertingI18n.Cancel_77dfd2135f}</EuiSmallButtonEmpty>
                       </EuiFlexItem>
                       <EuiFlexItem grow={false}>
                         <EuiSmallButton fill onClick={handleSubmit} isLoading={isSubmitting}>
-                          {edit ? 'Save' : 'Create'}
+                          {edit ? alertingI18n.Save_efc007a393 : alertingI18n.Create_6e157c5da4}
                         </EuiSmallButton>
                       </EuiFlexItem>
                     </EuiFlexGroup>
@@ -281,8 +282,8 @@ export default class CreateMonitor extends Component {
                   isValid={isValid}
                   onSubmitError={() =>
                     notifications.toasts.addDanger({
-                      title: `Failed to ${edit ? 'update' : 'create'} the monitor`,
-                      text: 'Fix all highlighted error(s) before continuing.',
+                      title: alertingFmt.failedToActionObject(edit ? 'update' : 'create', 'monitor'),
+                      text: alertingI18n.Fix_all_highlighted_error_s_before_conti_74d4d3dbc8,
                     })
                   }
                 />

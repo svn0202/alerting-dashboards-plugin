@@ -8,6 +8,7 @@ import PropTypes from 'prop-types';
 import { FieldArray } from 'formik';
 import SubHeader from '../../../../../components/SubHeader';
 import { FormikSelect } from '../../../../../components/FormControls';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const methodOptions = [
   { value: 'POST', text: 'POST' },
@@ -20,12 +21,12 @@ const propTypes = {
 };
 const MethodEditor = ({ type }) => (
   <Fragment>
-    <SubHeader title={<h6>Method Selection</h6>} description={''} />
+    <SubHeader title={<h6>{alertingI18n.Method_Selection_d91fd4c73e}</h6>} description={''} />
     <FormikSelect
       name={`${type}.method`}
       formRow
       rowProps={{
-        label: 'Method',
+        label: alertingI18n.Method_88306943fe,
         style: { paddingLeft: '10px' },
       }}
       inputProps={{

@@ -22,6 +22,7 @@ import semver from 'semver';
 import { SEVERITY_OPTIONS } from './constants';
 import { ANALYTICS_ALL_OVERVIEW_CONTENT_AREAS } from '../../../../src/plugins/content_management/public';
 import { DataSourceAlertsCard } from '../components/DataSourceAlertsCard/DataSourceAlertsCard';
+import { alertingI18n, alertingFmt } from '../utils/alerting_i18n';
 
 export const makeId = htmlIdGenerator();
 
@@ -35,7 +36,7 @@ export const ignoreEscape = (eventHandler) => (event) => {
 // A helper function that shows toast messages for backend errors.
 export const backendErrorNotification = (notifications, actionName, objectName, errorMessage) => {
   notifications.toasts.addDanger({
-    title: `Failed to ${actionName} the ${objectName}`,
+    title: alertingFmt.failedToActionObject(actionName, objectName),
     text: errorMessage,
     toastLifeTimeMs: 20000, // the default lifetime for toasts is 10 sec
   });
@@ -49,13 +50,25 @@ export const inputLimitText = (
   pluralKeyword = '',
   styleProps = {}
 ) => {
+  const keywordMap = {
+    trigger: alertingI18n.triggerLower,
+    triggers: alertingI18n.triggersLower,
+    metric: alertingI18n.metric,
+    metrics: alertingI18n.metrics,
+    'group by': alertingI18n.groupByLower,
+    'group bys': alertingI18n.groupBysLower,
+    query: alertingI18n.queryLower,
+    queries: alertingI18n.queriesLower,
+    tag: alertingI18n.tag,
+    tags: alertingI18n.tagsLower,
+    'trigger condition': alertingI18n.triggerConditionLower,
+    'trigger conditions': alertingI18n.triggerConditionsLower,
+  };
   const difference = limit - currCount;
-  const remainingLimit = `You can add up to ${difference} ${limit === 1 ? '' : 'more'} ${
-    difference === 1 ? singularKeyword : pluralKeyword
-  }.`;
-  const reachedLimit = `You have reached the limit of ${limit} ${
-    limit === 1 ? singularKeyword : pluralKeyword
-  }.`;
+  const keyword = keywordMap[difference === 1 ? singularKeyword : pluralKeyword]
+    || (difference === 1 ? singularKeyword : pluralKeyword);
+  const remainingLimit = alertingFmt.inputLimitRemaining(difference, keyword);
+  const reachedLimit = alertingFmt.inputLimitReached(limit, keywordMap[limit === 1 ? singularKeyword : pluralKeyword] || (limit === 1 ? singularKeyword : pluralKeyword));
   return (
     <EuiText color={'subdued'} size={'xs'} style={styleProps}>
       {difference > 0 ? remainingLimit : reachedLimit}
@@ -73,7 +86,7 @@ export async function deleteMonitor(monitor, httpClient, notifications, dataSour
       if (!resp.ok) {
         backendErrorNotification(notifications, 'delete', 'monitor', resp.resp);
       } else {
-        notifications.toasts.addSuccess(`Monitor deleted successfully.`);
+        notifications.toasts.addSuccess(alertingI18n.monitorDeletedSuccess);
       }
       return resp;
     })

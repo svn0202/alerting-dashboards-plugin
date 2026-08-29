@@ -7,6 +7,7 @@ import React from 'react';
 import _ from 'lodash';
 import PropTypes from 'prop-types';
 import { EuiFlexGroup, EuiFlexItem, EuiButton, EuiText } from '@elastic/eui';
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 const propTypes = {
   titleText: PropTypes.string,
@@ -23,9 +24,9 @@ const propTypes = {
 };
 const defaultProps = {
   titleText: '',
-  emptyText: 'No attributes found.',
-  addButtonText: 'Add',
-  removeButtonText: 'Remove',
+  emptyText: alertingI18n.No_attributes_found_30a92396cd,
+  addButtonText: alertingI18n.add,
+  removeButtonText: alertingI18n.remove,
   isEnabled: true,
 };
 

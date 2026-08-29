@@ -13,23 +13,24 @@ import {
   EuiPagination,
 } from '@elastic/eui';
 import { ALERT_STATE, MONITOR_TYPE } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const severityOptions = [
-  { value: 'ALL', text: 'All severity levels' },
-  { value: '1', text: '1 (Highest)' },
-  { value: '2', text: '2 (High)' },
-  { value: '3', text: '3 (Medium)' },
-  { value: '4', text: '4 (Low)' },
-  { value: '5', text: '5 (Lowest)' },
+  { value: 'ALL', text: alertingI18n.All_severity_levels_e0b1254595 },
+  { value: '1', text: alertingI18n.s_1_Highest_ed85e1d9a1 },
+  { value: '2', text: alertingI18n.s_2_High_30e2f16ec8 },
+  { value: '3', text: alertingI18n.s_3_Medium_b47e73066d },
+  { value: '4', text: alertingI18n.s_4_Low_304515c01f },
+  { value: '5', text: alertingI18n.s_5_Lowest_2f78c65df8 },
 ];
 
 const stateOptions = [
-  { value: 'ALL', text: 'All alerts' },
-  { value: ALERT_STATE.ACTIVE, text: 'Active' },
-  { value: ALERT_STATE.ACKNOWLEDGED, text: 'Acknowledged' },
-  { value: ALERT_STATE.COMPLETED, text: 'Completed' },
-  { value: ALERT_STATE.ERROR, text: 'Error' },
-  { value: ALERT_STATE.DELETED, text: 'Deleted' },
+  { value: 'ALL', text: alertingI18n.All_alerts_aeae2d71be },
+  { value: ALERT_STATE.ACTIVE, text: alertingI18n.Active_a733b809d2 },
+  { value: ALERT_STATE.ACKNOWLEDGED, text: alertingI18n.Acknowledged_9415af18fe },
+  { value: ALERT_STATE.COMPLETED, text: alertingI18n.Completed_1798b3ba42 },
+  { value: ALERT_STATE.ERROR, text: alertingI18n.error },
+  { value: ALERT_STATE.DELETED, text: alertingI18n.Deleted_441bda6cd8 },
 ];
 
 const DashboardControls = ({
@@ -61,7 +62,7 @@ const DashboardControls = ({
       <EuiFlexItem>
         <EuiCompressedFieldSearch
           fullWidth={true}
-          placeholder="Search"
+          placeholder={alertingI18n.Search_bce0641417}
           onChange={onSearchChange}
           value={search}
         />

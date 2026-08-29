@@ -8,11 +8,12 @@ import ContentPanel from '../../../../components/ContentPanel';
 import Schedule from '../../components/Schedule';
 import AssociateMonitors from '../../components/AssociateMonitors/AssociateMonitors';
 import { EuiSpacer } from '@elastic/eui';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const WorkflowDetails = ({ values, isDarkMode, httpClient, errors }) => {
   return (
     <ContentPanel
-      title="Workflow"
+      title={alertingI18n.Workflow_d7a484140f}
       titleSize="s"
       panelStyles={{
         paddingBottom: '20px',

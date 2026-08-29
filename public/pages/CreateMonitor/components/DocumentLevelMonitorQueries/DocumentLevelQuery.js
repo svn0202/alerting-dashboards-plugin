@@ -30,6 +30,7 @@ import { getIndexFields, getTypeForField } from '../MonitorExpressions/expressio
 import { DATA_TYPES } from '../../../../utils/constants';
 import { getOperators } from '../MonitorExpressions/expressions/utils/whereHelpers';
 import { getDocLevelQueryOperators } from './utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const ALLOWED_DATA_TYPES = ['number', 'text', 'keyword', 'boolean'];
 
@@ -75,13 +76,13 @@ class DocumentLevelQuery extends Component {
                 validate: validateIllegalCharacters(ILLEGAL_QUERY_NAME_CHARACTERS),
               }}
               rowProps={{
-                label: 'Query name',
+                label: alertingI18n.Query_name_f8516f39e7,
                 style: { width: '300px' },
                 isInvalid,
                 error: hasError,
               }}
               inputProps={{
-                placeholder: 'Enter a name for the query',
+                placeholder: alertingI18n.Enter_a_name_for_the_query_cff918a7c4,
                 isInvalid,
                 'data-test-subj': `documentLevelQuery_queryName${queryIndex}`,
               }}
@@ -95,7 +96,7 @@ class DocumentLevelQuery extends Component {
                 onClick={() => queriesArrayHelpers.remove(queryIndex)}
                 data-test-subj={`documentLevelQuery_removeQueryButton${queryIndex}`}
               >
-                Remove query
+                {alertingI18n.removeQuery}
               </EuiSmallButton>
             </EuiFlexItem>
           )}
@@ -110,13 +111,13 @@ class DocumentLevelQuery extends Component {
               formRow
               fieldProps={{ validate: required }} // TODO DRAFT: implement validation
               rowProps={{
-                label: 'Field',
+                label: alertingI18n.Field_c326a4660b,
                 style: { width: '300px' },
                 isInvalid,
                 error: hasError,
               }}
               inputProps={{
-                placeholder: 'Enter the field to query',
+                placeholder: alertingI18n.Enter_the_field_to_query_4a170fe95b,
                 options: indexFieldOptions,
                 onChange: (e, field, form) => {
                   this.setState({ fieldDataType: e[0].type });
@@ -159,7 +160,7 @@ class DocumentLevelQuery extends Component {
                   error: hasError,
                 }}
                 inputProps={{
-                  placeholder: 'Enter the search value',
+                  placeholder: alertingI18n.Enter_the_search_value_0d09fd07ed,
                   fullWidth: true,
                   isInvalid,
                   'data-test-subj': `documentLevelQuery_query${queryIndex}`,
@@ -177,7 +178,7 @@ class DocumentLevelQuery extends Component {
                   error: hasError,
                 }}
                 inputProps={{
-                  placeholder: 'Enter the search term',
+                  placeholder: alertingI18n.Enter_the_search_term_04a7e94739,
                   fullWidth: true,
                   isInvalid,
                   'data-test-subj': `documentLevelQuery_query${queryIndex}`,

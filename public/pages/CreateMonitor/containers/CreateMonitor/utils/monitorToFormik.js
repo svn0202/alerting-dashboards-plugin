@@ -12,6 +12,7 @@ import {
   QUERY_STRING_QUERY_OPERATORS,
 } from '../../../components/DocumentLevelMonitorQueries/utils/constants';
 import { conditionToExpressions } from '../../../../CreateTrigger/utils/helper';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 // Convert Monitor JSON to Formik values used in UI forms
 export default function monitorToFormik(monitor) {
@@ -182,7 +183,7 @@ export function parseQueryString(
       parsedQuery = _.trim(parsedQuery[1], '"');
       break;
     default:
-      console.log('Unknown query operator detected:', operator);
+      console.log(alertingI18n.Unknown_query_operator_detected_5f53f59f8f, operator);
   }
   return { field: field, query: parsedQuery };
 }

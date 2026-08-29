@@ -4,6 +4,7 @@
  */
 
 import { OPERATORS_MAP } from '../../MonitorExpressions/expressions/utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export const DOC_LEVEL_INPUT_FIELD = 'doc_level_input';
 export const COMPOSITE_INPUT_FIELD = 'composite_input';
@@ -26,8 +27,8 @@ export const SUPPORTED_DOC_LEVEL_QUERY_OPERATORS = [
  * as new query types become supported.
  */
 export const LEGACY_QUERY_OPERATORS = {
-  IS: { text: 'is', value: '==' },
-  IS_NOT: { text: 'is not', value: '!=' },
+  IS: { text: alertingI18n.isOperator, value: '==' },
+  IS_NOT: { text: alertingI18n.is_not_e82fdbe87d, value: '!=' },
 };
 
 /**

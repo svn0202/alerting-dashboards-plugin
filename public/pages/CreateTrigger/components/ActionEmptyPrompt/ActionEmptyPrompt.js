@@ -7,9 +7,10 @@ import React from 'react';
 import { EuiSmallButton, EuiEmptyPrompt, EuiText } from '@elastic/eui';
 import AddActionButton from '../AddActionButton';
 import { getManageChannelsUrl } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
-const actionEmptyText = 'Add an action to perform when this trigger is triggered.';
-const destinationEmptyText = 'There are no existing channels. Add a channel to create an action.';
+const actionEmptyText = alertingI18n.Add_an_action_to_perform_when_this_trigg_8375ef80f8;
+const destinationEmptyText = alertingI18n.There_are_no_existing_channels_Add_a_cha_a90e6b5739;
 
 const ActionEmptyPrompt = ({
   arrayHelpers,
@@ -40,7 +41,7 @@ const ActionEmptyPrompt = ({
             iconSide="right"
             onClick={() => window.open(getManageChannelsUrl())}
           >
-            Manage channels
+            {alertingI18n.manageChannels}
           </EuiSmallButton>
         )
       }

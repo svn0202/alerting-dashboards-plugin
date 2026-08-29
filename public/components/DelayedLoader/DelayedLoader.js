@@ -5,6 +5,7 @@
 
 import React from 'react';
 import PropTypes from 'prop-types';
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 class DelayedLoader extends React.Component {
   constructor(props) {
@@ -13,7 +14,7 @@ class DelayedLoader extends React.Component {
       displayLoader: false,
     };
     if (typeof props.children !== 'function') {
-      throw new Error('Children should be function');
+      throw new Error(alertingI18n.Children_should_be_function_7ed64717b1);
     }
   }
   componentDidMount() {

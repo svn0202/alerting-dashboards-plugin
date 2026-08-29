@@ -36,6 +36,7 @@ import { MONITOR_TYPE } from '../../../../utils/constants';
 import ContentPanel from '../../../../components/ContentPanel';
 import { selectOptionValueToText } from '../MonitorExpressions/expressions/utils/helpers';
 import { UNITS_OF_TIME } from '../MonitorExpressions/expressions/utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export default class VisualGraph extends Component {
   static defaultProps = { annotation: false };
@@ -71,7 +72,7 @@ export default class VisualGraph extends Component {
     const markData = getMarkData(data);
     const title = aggregationType
       ? `${aggregationType?.toUpperCase()} OF ${fieldName}`
-      : 'COUNT of documents';
+      : alertingI18n.COUNT_of_documents_f87b77dd6f;
     const description = getGraphDescription(bucketValue, bucketUnitOfTime, groupBy);
 
     return (
@@ -117,7 +118,7 @@ export default class VisualGraph extends Component {
 
     const title = aggregationType
       ? `${aggregationType?.toUpperCase()} OF ${fieldName}`
-      : 'COUNT of documents';
+      : alertingI18n.COUNT_of_documents_f87b77dd6f;
     const legends = groupedData.map((dataSeries) => dataSeries.key);
 
     return (
@@ -127,9 +128,9 @@ export default class VisualGraph extends Component {
         panelStyles={{ paddingLeft: '10px' }}
         description={
           <span>
-            FOR THE LAST {values.bucketValue}{' '}
-            {selectOptionValueToText(values.bucketUnitOfTime, UNITS_OF_TIME)}, GROUP BY{' '}
-            {`${values.groupBy}`}, Showing top 3 buckets.
+            {alertingI18n.forTheLast} {values.bucketValue}{' '}
+            {selectOptionValueToText(values.bucketUnitOfTime, UNITS_OF_TIME)}, {alertingI18n.groupByCaps}{' '}
+            {`${values.groupBy}`}, {alertingI18n.showingTop3Buckets}
           </span>
         }
       >
@@ -173,7 +174,7 @@ export default class VisualGraph extends Component {
     <div
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '450px' }}
     >
-      <div>There is no data for the current selections.</div>
+      <div>{alertingI18n.There_is_no_data_for_the_current_selecti_60c7872c4c}</div>
     </div>
   );
 

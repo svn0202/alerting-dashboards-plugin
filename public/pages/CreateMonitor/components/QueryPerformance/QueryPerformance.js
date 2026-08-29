@@ -22,20 +22,21 @@ import {
 } from '@elastic/eui';
 import { DEFAULT_EMPTY_DATA, MONITOR_TYPE } from '../../../../utils/constants';
 import ContentPanel from '../../../../components/ContentPanel';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const RECOMMENDED_DURATION = 100;
 export const SEARCH_DOCUMENTATION = 'https://opensearch.org/docs/latest/search-plugins/';
 
 const getPerformanceCallOut = () => (
   <EuiCallOut
-    title={'Large queries may impact monitor and remote cluster performance'}
+    title={alertingI18n.Large_queries_may_impact_monitor_and_rem_a8835b3e15}
     color={'warning'}
     iconType={'alert'}
   >
     We recommend reducing your query size and time range or changing data sources to optimize for
     monitor performance.{' '}
     <EuiLink external href={SEARCH_DOCUMENTATION} target={'_blank'}>
-      Learn more
+      {alertingI18n.learnMore}
     </EuiLink>
   </EuiCallOut>
 );
@@ -65,28 +66,28 @@ export const getPerformanceModal = ({ edit, onClose, onSubmit, values }) => {
       <EuiModalHeader>
         <EuiModalHeaderTitle>
           <EuiText size="s">
-            <h2>Monitor is not optimized</h2>
+            <h2>{alertingI18n.Monitor_is_not_optimized_de70047eb0}</h2>
           </EuiText>
         </EuiModalHeaderTitle>
       </EuiModalHeader>
 
       <EuiModalBody>
         <EuiText size="s">
-          <p>The following use cases may impact this monitor's performance.</p>
+          <p>{alertingI18n.The_following_use_cases_may_impact_this__1d752c35bb}</p>
           <ul>
-            {hasRemoteClusters && <li>One or more remote indexes may affect monitor accuracy</li>}
-            <li>Large queries may impact monitor and remote cluster performance</li>
+            {hasRemoteClusters && <li>{alertingI18n.One_or_more_remote_indexes_may_affect_mo_0c8f04dfc5}</li>}
+            <li>{alertingI18n.Large_queries_may_impact_monitor_and_rem_a8835b3e15}</li>
           </ul>
         </EuiText>
       </EuiModalBody>
 
       <EuiModalFooter>
         <EuiSmallButton fill={false} onClick={onSubmit}>
-          {edit ? 'Update' : 'Create'} anyway
+          {edit ? alertingI18n.updateAnyway : alertingI18n.createAnyway}
         </EuiSmallButton>
 
         <EuiSmallButton fill={true} onClick={onClose}>
-          Reconfigure
+          {alertingI18n.reconfigure}
         </EuiSmallButton>
       </EuiModalFooter>
     </EuiModal>
@@ -118,7 +119,7 @@ const QueryPerformance = ({ response, actions }) => {
       )}
 
       <ContentPanel
-        title="Monitor performance"
+        title={alertingI18n.Monitor_performance_5046db6674}
         titleSize="s"
         panelStyles={{ paddingLeft: '10px', paddingRight: '10px' }}
         actions={actions}
@@ -127,7 +128,7 @@ const QueryPerformance = ({ response, actions }) => {
         <EuiFlexGroup alignItems="flexStart" gutterSize="xl">
           <EuiFlexItem grow={false}>
             <EuiText size={'xs'} color={monitorDurationCallout ? 'danger' : undefined}>
-              <strong>Monitor duration</strong>
+              <strong>{alertingI18n.Monitor_duration_db44d63b5f}</strong>
               <span style={{ display: 'block' }}>
                 {`${monitorDuration} ms`}
                 {monitorDurationCallout ? alertIcon : undefined}
@@ -136,7 +137,7 @@ const QueryPerformance = ({ response, actions }) => {
           </EuiFlexItem>
           <EuiFlexItem grow={false}>
             <EuiText size={'xs'} color={requestDurationCallout ? 'danger' : undefined}>
-              <strong>Request duration</strong>
+              <strong>{alertingI18n.Request_duration_b694af6810}</strong>
               <span style={{ display: 'block' }}>
                 {requestDuration}
                 {requestDurationCallout ? alertIcon : undefined}
@@ -145,7 +146,7 @@ const QueryPerformance = ({ response, actions }) => {
           </EuiFlexItem>
           <EuiFlexItem grow={false}>
             <EuiText size="xs">
-              <strong>Hits</strong>
+              <strong>{alertingI18n.Hits_a6179b4c31}</strong>
               <span style={{ display: 'block' }}>
                 {_.get(response, 'hits.total.value', DEFAULT_EMPTY_DATA)}
               </span>

@@ -8,8 +8,9 @@ import { OPERATORS_MAP, Expressions } from './constants';
 import { TRIGGER_COMPARISON_OPERATORS } from '../../../../../CreateTrigger/containers/DefineBucketLevelTrigger/DefineBucketLevelTrigger';
 import { DATA_TYPES } from '../../../../../../utils/constants';
 import { FORMIK_INITIAL_WHERE_EXPRESSION_VALUES } from '../../../../containers/CreateMonitor/utils/constants';
+import { alertingI18n } from '../../../../../../utils/alerting_i18n';
 
-export const DEFAULT_WHERE_EXPRESSION_TEXT = 'All fields are included';
+export const DEFAULT_WHERE_EXPRESSION_TEXT = alertingI18n.All_fields_are_included_debfe43b07;
 
 export const getOperators = (
   fieldType = DATA_TYPES.TEXT,
@@ -52,10 +53,10 @@ export const displayText = (whereValues) => {
 };
 
 export const validateRange = (value = '', filter = FORMIK_INITIAL_WHERE_EXPRESSION_VALUES) => {
-  if (_.isEmpty(value?.toString())) return 'Required.';
+  if (_.isEmpty(value?.toString())) return alertingI18n.Required_fd6df7d74d;
   if (filter.fieldRangeEnd < value || filter.fieldRangeStart === filter.fieldRangeEnd)
-    return 'Start should be less than end range.';
-  if (value < filter.fieldRangeStart) return 'End should be greater than start range.';
+    return alertingI18n.Start_should_be_less_than_end_range_7beb11f648;
+  if (value < filter.fieldRangeStart) return alertingI18n.End_should_be_greater_than_start_range_2d9626295e;
   return undefined;
 };
 
@@ -99,7 +100,7 @@ export const validateWhereFilter = (filter = FORMIK_INITIAL_WHERE_EXPRESSION_VAL
       // No further validation needed.
       break;
     default:
-      console.log('Unknown query operator detected:', fieldOperator);
+      console.log(alertingI18n.Unknown_query_operator_detected_5f53f59f8f, fieldOperator);
       filterIsValid = false;
   }
   return filterIsValid;

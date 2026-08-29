@@ -18,6 +18,7 @@ import { API_TYPES } from '../../../../CreateMonitor/components/ClusterMetricsMo
 import { getApiType } from '../../../../CreateMonitor/components/ClusterMetricsMonitor/utils/clusterMetricsMonitorHelpers';
 import { DATA_SOURCES_FLYOUT_TYPE } from '../../../../../components/Flyout/flyouts/dataSources';
 import { getDataSources } from '../../../../CreateMonitor/components/CrossClusterConfigurations/utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 // TODO: used in multiple places, move into helper
 export function getTime(time) {
@@ -30,33 +31,33 @@ export function getTime(time) {
 function getMonitorType(searchType, monitor) {
   switch (searchType) {
     case SEARCH_TYPE.GRAPH:
-      return 'Visual Graph';
+      return alertingI18n.Visual_Graph_77212c3d05;
     case SEARCH_TYPE.AD:
-      return 'Anomaly Detector';
+      return alertingI18n.Anomaly_Detector_9cad0b6b73;
     case SEARCH_TYPE.CLUSTER_METRICS:
       const uri = _.get(monitor, 'inputs.0.uri');
       const apiType = getApiType(uri);
       return _.get(API_TYPES, `${apiType}.label`);
     default:
-      return 'Extraction Query';
+      return alertingI18n.Extraction_Query_f097fab67f;
   }
 }
 
 function getMonitorLevelType(monitorType) {
   switch (monitorType) {
     case MONITOR_TYPE.QUERY_LEVEL:
-      return 'Per query monitor';
+      return alertingI18n.Per_query_monitor_063e5b3870;
     case MONITOR_TYPE.BUCKET_LEVEL:
-      return 'Per bucket monitor';
+      return alertingI18n.Per_bucket_monitor_ef078020ec;
     case MONITOR_TYPE.CLUSTER_METRICS:
-      return 'Per cluster metrics monitor';
+      return alertingI18n.Per_cluster_metrics_monitor_8af63fb1ac;
     case MONITOR_TYPE.DOC_LEVEL:
-      return 'Per document monitor';
+      return alertingI18n.Per_document_monitor_18efeda483;
     case MONITOR_TYPE.COMPOSITE_LEVEL:
-      return 'Composite monitor';
+      return alertingI18n.Composite_monitor_d8cd8f670e;
     default:
       // TODO: May be valuable to implement a toast that displays in this case.
-      console.log('Unexpected monitor type:', monitorType);
+      console.log(alertingI18n.Unexpected_monitor_type_86ed4dbfa3, monitorType);
       return '-';
   }
 }
@@ -93,10 +94,10 @@ const getDataSourcesDisplay = (
       <EuiBadge
         color={'primary'}
         onClick={openFlyout}
-        onClickAriaLabel={'View all data sources'}
+        onClickAriaLabel={alertingI18n.View_all_data_sources_6c77a247a2}
         data-test-subj={'dataSourcesFlyout_badge'}
       >
-        View all {dataSources.length}
+        {alertingFmt.viewAllCount(dataSources.length)}
       </EuiBadge>
     </>
   );
@@ -119,7 +120,7 @@ export default function getOverviewStats(
   const detectorOverview = detector
     ? [
         {
-          header: 'Detector',
+          header: alertingI18n.Detector_8e9b36e234,
           value: (
             <EuiLink
               href={`${OPENSEARCH_DASHBOARDS_AD_PLUGIN}#/detectors/${detectorId}`}
@@ -140,36 +141,36 @@ export default function getOverviewStats(
 
   const overviewStats = [
     {
-      header: 'Monitor type',
+      header: alertingI18n.Monitor_type_4ef0b19416,
       value: getMonitorLevelType(monitorLevelType),
     },
     {
-      header: 'Monitor definition type',
+      header: alertingI18n.Monitor_definition_type_48bb2f7fed,
       value: getMonitorType(searchType, monitor),
     },
     ...detectorOverview,
     {
-      header: 'Index',
+      header: alertingI18n.Index_c2df9b9326,
       value: getDataSourcesDisplay(dataSources, localClusterName, monitorLevelType, setFlyout),
     },
     {
-      header: 'Total active alerts',
+      header: alertingI18n.Total_active_alerts_634d781867,
       value: activeCount,
     },
     {
-      header: 'Schedule',
+      header: alertingI18n.Schedule_0a8adac9d6,
       value: getScheduleFromMonitor(monitor),
     },
     {
-      header: 'Last updated',
+      header: alertingI18n.Last_updated_583c9e2357,
       value: getTime(monitor.last_update_time),
     },
     {
-      header: 'Monitor ID',
+      header: alertingI18n.Monitor_ID_014f763c81,
       value: monitorId,
     },
     {
-      header: 'Monitor version number',
+      header: alertingI18n.Monitor_version_number_cea1726077,
       value: monitorVersion,
     },
   ];

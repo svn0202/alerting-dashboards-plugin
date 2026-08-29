@@ -17,6 +17,7 @@ import { URL_TYPE } from '../../../containers/CreateDestination/utils/constants'
 import { formikInitialValues } from '../../../containers/CreateDestination/utils/constants';
 import { DESTINATION_TYPE } from '../../../utils/constants';
 import QueryParamsEditor from './QueryParamsEditor';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const propTypes = {
   type: PropTypes.string.isRequired,
@@ -38,7 +39,7 @@ const URLInfo = ({ type, values }) => {
           id: 'fullUrl',
           value: URL_TYPE.FULL_URL,
           checked: isUrlEnabled,
-          label: 'Define endpoint by URL',
+          label: alertingI18n.Define_endpoint_by_URL_8635dd3bc2,
           onChange: (e, field, form) => {
             // Clear Custom URL if user switched to custom URL
             if (field.value === URL_TYPE.ATTRIBUTE_URL) {
@@ -75,7 +76,7 @@ const URLInfo = ({ type, values }) => {
           validate: (fieldValue) => validateUrl(fieldValue, values),
         }}
         rowProps={{
-          label: 'Webhook URL',
+          label: alertingI18n.Webhook_URL_fa7517b6b6,
           style: { paddingLeft: '10px' },
           isInvalid,
           error: hasError,
@@ -98,7 +99,7 @@ const URLInfo = ({ type, values }) => {
           id: 'customUrl',
           value: URL_TYPE.ATTRIBUTE_URL,
           checked: !isUrlEnabled,
-          label: 'Define endpoint by custom attributes URL',
+          label: alertingI18n.Define_endpoint_by_custom_attributes_URL_9d8ee03867,
           onChange: (e, field, form) => {
             // Clear Full URL if user switched to custom URL
             if (field.value === URL_TYPE.FULL_URL) {
@@ -114,7 +115,7 @@ const URLInfo = ({ type, values }) => {
         name={`${type}.scheme`}
         formRow
         rowProps={{
-          label: 'Type',
+          label: alertingI18n.Type_3deb745651,
           style: { paddingLeft: '10px' },
         }}
         inputProps={{
@@ -129,7 +130,7 @@ const URLInfo = ({ type, values }) => {
           validate: (fieldValue) => validateHost(fieldValue, values),
         }}
         rowProps={{
-          label: 'Host',
+          label: alertingI18n.Host_3960ec4ca5,
           style: { paddingLeft: '10px' },
           isInvalid,
           error: hasError,
@@ -148,7 +149,7 @@ const URLInfo = ({ type, values }) => {
         name={`${type}.port`}
         formRow
         rowProps={{
-          label: 'Port',
+          label: alertingI18n.Port_fe035157cd,
           style: { paddingLeft: '10px' },
           isInvalid,
           error: hasError,
@@ -162,7 +163,7 @@ const URLInfo = ({ type, values }) => {
         name={`${type}.path`}
         formRow
         rowProps={{
-          label: 'Path',
+          label: alertingI18n.Path_519e39132b,
           style: { paddingLeft: '10px' },
           isInvalid,
           error: hasError,

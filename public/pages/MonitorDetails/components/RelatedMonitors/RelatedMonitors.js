@@ -6,6 +6,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { EuiBadge, EuiFlexGroup, EuiFlexItem, EuiLink } from '@elastic/eui';
 import PropTypes from 'prop-types';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 export const RelatedMonitors = ({ links, onShowAll }) => {
   const [truncateList, setShouldTruncateList] = useState(false);
@@ -67,7 +68,7 @@ export const RelatedMonitors = ({ links, onShowAll }) => {
           >
             ...
           </span>
-          <EuiBadge color="primary" onClick={onShowAll}>{`View all ${links.length}`}</EuiBadge>
+          <EuiBadge color="primary" onClick={onShowAll}>{alertingFmt.viewAllCount(links.length)}</EuiBadge>
         </div>
       )}
     </div>

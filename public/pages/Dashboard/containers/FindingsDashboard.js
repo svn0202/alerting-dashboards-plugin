@@ -19,6 +19,7 @@ import {
 } from '@elastic/eui';
 import ContentPanel from '../../../components/ContentPanel';
 import { DEFAULT_PAGE_SIZE_OPTIONS } from '../../Monitors/containers/Monitors/utils/constants';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 import {
   DEFAULT_GET_FINDINGS_PARAMS,
   GET_FINDINGS_SORT_FIELDS,
@@ -38,8 +39,7 @@ export const GET_FINDINGS_PREVIEW_PARAMS = {
   sortField: GET_FINDINGS_SORT_FIELDS.TIMESTAMP,
 };
 
-export const NO_FINDINGS_TEXT =
-  'There are no existing findings. Adjust document level queries to generate findings. Once a document is indexed that meets the query condition, the finding will show in this table.';
+export const NO_FINDINGS_TEXT = alertingI18n.noFindingsText;
 export const MAX_FINDINGS_COUNT = 10000;
 
 export default class FindingsDashboard extends Component {
@@ -196,10 +196,10 @@ export default class FindingsDashboard extends Component {
     const paginatedFindings = findings.slice(page * size, page * size + size);
     return (
       <ContentPanel
-        title={'Document findings'}
+        title={alertingI18n.Document_findings_a42173c518}
         description={
           isPreview
-            ? `Showing first ${GET_FINDINGS_PREVIEW_PARAMS.size} document findings.`
+            ? alertingFmt.showingFirstFindings(GET_FINDINGS_PREVIEW_PARAMS.size)
             : undefined
         }
         titleSize={'s'}
@@ -210,7 +210,7 @@ export default class FindingsDashboard extends Component {
             <EuiFlexItem>
               <EuiCompressedFieldSearch
                 fullWidth={true}
-                placeholder={'Search for a document ID'}
+                placeholder={alertingI18n.Search_for_a_document_ID_d250792e9a}
                 onChange={(selection) => {
                   this.setState({ page: 0, search: selection.target.value });
                   this.getFindings();

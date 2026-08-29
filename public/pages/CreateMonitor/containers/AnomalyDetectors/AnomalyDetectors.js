@@ -12,6 +12,7 @@ import { CoreContext } from '../../../../utils/CoreContext';
 import FormikFieldText from '../../../../components/FormControls/FormikFieldText';
 import { getClient } from '../../../../services';
 import { getDataSourceQueryObj } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 class AnomalyDetectors extends React.Component {
   static contextType = CoreContext;
@@ -80,7 +81,7 @@ class AnomalyDetectors extends React.Component {
             name={'detectorId'}
             formRow
             rowProps={{
-              label: 'Detector',
+              label: alertingI18n.Detector_8e9b36e234,
               isInvalid,
               error: hasError,
             }}
@@ -88,7 +89,7 @@ class AnomalyDetectors extends React.Component {
               validate: (value) => validateDetector(value, selectedOptions[0]),
             }}
             inputProps={{
-              placeholder: 'Select a detector',
+              placeholder: alertingI18n.Select_a_detector_ba0fc31465,
               options: detectorOptions,
               onBlur: (e, field, form) => {
                 form.setFieldTouched('detectorId', true);
@@ -113,7 +114,7 @@ class AnomalyDetectors extends React.Component {
             name="Detector"
             formRow
             rowProps={{
-              label: 'Detector',
+              label: alertingI18n.Detector_8e9b36e234,
             }}
             inputProps={{
               value: detectorName,

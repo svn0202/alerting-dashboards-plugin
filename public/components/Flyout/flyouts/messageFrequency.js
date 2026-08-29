@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { EuiText, EuiTitle } from '@elastic/eui';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 const messageFrequency = () => ({
   flyoutProps: {
@@ -16,27 +17,20 @@ const messageFrequency = () => ({
   header: (
     <EuiTitle size="m" style={{ fontSize: '25px' }}>
       <h2>
-        <strong>Message frequency</strong>
+        <strong>{alertingI18n.Message_frequency_e56b188ca9}</strong>
       </h2>
     </EuiTitle>
   ),
   body: (
     <EuiText size="s">
-      <p>
-        Specify message frequency to limit the number of notifications you receive within a given
-        span of time. This setting is especially useful for low severity trigger conditions.
-      </p>
-      <p>Consider the following example:</p>
+      <p>{alertingI18n.messageFrequencyHelp}</p>
+      <p>{alertingI18n.Consider_the_following_example_d7f69e049d}</p>
       <ul>
-        <li>A trigger condition is met.</li>
-        <li>The monitor sends a message</li>
-        <li>Message frequency is set to 10 minutes.</li>
+        <li>{alertingI18n.A_trigger_condition_is_met_cb17f0c701}</li>
+        <li>{alertingI18n.The_monitor_sends_a_message_20032d3c5d}</li>
+        <li>{alertingI18n.Message_frequency_is_set_to_10_minutes_5d47a0f819}</li>
       </ul>
-      <p>
-        For the next 10 minutes, even if a trigger condition is met dozens of times, the monitor
-        sends no additional messages. If the trigger condition is met 11 minutes later, the monitor
-        sends another message.
-      </p>
+      <p>{alertingI18n.messageFrequencyNext10}</p>
     </EuiText>
   ),
 });

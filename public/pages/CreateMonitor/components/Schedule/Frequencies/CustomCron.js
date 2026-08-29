@@ -10,14 +10,15 @@ import FormikTextArea from '../../../../../components/FormControls/FormikTextAre
 import TimezoneComboBox from './TimezoneComboBox';
 import { isInvalid, hasError } from '../../../../../utils/validate';
 import { URL } from '../../../../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const cronHelpLink = (
   <EuiLink target="_blank" href={URL.DOCUMENTATION} external>
-    cron expressions
+    {alertingI18n.cronExpressions}
   </EuiLink>
 );
 
-const cronHelpText = <EuiText size="s">Use {cronHelpLink} for complex schedules</EuiText>;
+const cronHelpText = <EuiText size="s">{alertingI18n.cronHelpPrefix} {cronHelpLink} {alertingI18n.cronHelpSuffix}</EuiText>;
 
 const CustomCron = () => (
   <EuiFlexGroup direction="column" style={{ marginTop: '5px' }}>
@@ -26,7 +27,7 @@ const CustomCron = () => (
         name="cronExpression"
         formRow
         rowProps={{
-          label: 'Run every',
+          label: alertingI18n.Run_every_443c2e28f1,
           helpText: cronHelpText,
           isInvalid,
           error: hasError,

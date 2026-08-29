@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { EuiEmptyPrompt, EuiText } from '@elastic/eui';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const senderEmptyText =
   'A sender specifies the sender name, sender email, port, host, ' +
@@ -16,7 +17,7 @@ const SenderEmptyPrompt = () => (
     style={{ maxWidth: '45em' }}
     body={
       <EuiText>
-        <h1>You have no sender set up</h1>
+        <h1>{alertingI18n.You_have_no_sender_set_up_aadd6d5ac8}</h1>
         <p>{senderEmptyText}</p>
       </EuiText>
     }

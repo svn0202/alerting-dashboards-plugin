@@ -10,13 +10,14 @@ import { FormikFieldNumber, FormikSelect } from '../../../../../components/FormC
 import { hasError, isInvalid, validatePositiveInteger } from '../../../../../utils/validate';
 import IconToolTip from '../../../../../components/IconToolTip';
 import { TIME_RANGE_TOOLTIP_TEXT } from '../../../containers/CreateMonitor/utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 class ForExpression extends Component {
   render() {
     return (
       <div>
         <EuiText size="xs">
-          <strong>Time range for the last </strong>
+          <strong>{alertingI18n.timeRangeForTheLast} </strong>
           <IconToolTip content={TIME_RANGE_TOOLTIP_TEXT} iconType="questionInCircle" />
         </EuiText>
         <EuiSpacer size={'s'} />

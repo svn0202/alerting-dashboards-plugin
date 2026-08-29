@@ -45,6 +45,7 @@ import {
   getClusterSetting,
 } from '../../../../../public/pages/utils/helpers';
 import { CROSS_CLUSTER_MONITORING_ENABLED_SETTING } from '../../components/CrossClusterConfigurations/utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 function renderEmptyMessage(message) {
   return (
@@ -208,7 +209,7 @@ class DefineMonitor extends Component {
         const response = await httpClient.get(`../api/alerting/remote/indexes`, { query: query });
         canCallGetRemoteIndexes = response.ok;
       } catch (e) {
-        console.warn('Error while retrieving clusters:', e);
+        console.warn(alertingI18n.Error_while_retrieving_clusters_3ff22195bb, e);
       }
     }
 
@@ -240,10 +241,10 @@ class DefineMonitor extends Component {
       if (pluginsResponse.ok) {
         this.setState({ plugins: pluginsResponse.resp.map((plugin) => plugin.component) });
       } else {
-        console.error('There was a problem getting plugins list');
+        console.error(alertingI18n.There_was_a_problem_getting_plugins_list_4068ee6009);
       }
     } catch (e) {
-      console.error('There was a problem getting plugins list', e);
+      console.error(alertingI18n.There_was_a_problem_getting_plugins_list_4068ee6009, e);
     }
   }
 
@@ -288,17 +289,17 @@ class DefineMonitor extends Component {
       }
     };
 
-    let accordionTitle = 'Preview query and performance';
+    let accordionTitle = alertingI18n.Preview_query_and_performance_a6f9052905;
     const previewContent = () => {
       switch (values.monitor_type) {
         case MONITOR_TYPE.BUCKET_LEVEL:
           return this.getBucketMonitorGraphs(aggregations, formikSnapshot, response);
         case MONITOR_TYPE.DOC_LEVEL:
           const { index, queries } = values;
-          accordionTitle = 'Preview findings and performance';
+          accordionTitle = alertingI18n.Preview_findings_and_performance_e26b687136;
           return _.isEmpty(response) ? (
             renderEmptyMessage(
-              validDocLevelGraphQueries(queries) ? '' : 'You must define at least one query.'
+              validDocLevelGraphQueries(queries) ? '' : alertingI18n.You_must_define_at_least_one_query_519e84d62d
             )
           ) : (
             <FindingsDashboard
@@ -432,12 +433,12 @@ class DefineMonitor extends Component {
           });
         }
       } else {
-        console.error('There was an error running the query', queryResponse.resp);
+        console.error(alertingI18n.There_was_an_error_running_the_query_7d27b6d318, queryResponse.resp);
         backendErrorNotification(notifications, 'run', 'query', queryResponse.resp);
         this.setState({ response: null, formikSnapshot: null, performanceResponse: null });
       }
     } catch (err) {
-      console.error('There was an error running the query', err);
+      console.error(alertingI18n.There_was_an_error_running_the_query_7d27b6d318, err);
     }
     this.setState({ loadingResponse: false });
   }
@@ -454,7 +455,7 @@ class DefineMonitor extends Component {
       const dataTypes = getPathsPerDataType(mappings);
       this.setState({ dataTypes });
     } catch (err) {
-      console.error('There was an error getting mappings for query', err);
+      console.error(alertingI18n.There_was_an_error_getting_mappings_for__936ad40273, err);
     }
   }
 
@@ -504,10 +505,10 @@ class DefineMonitor extends Component {
     if (index.length) {
       content =
         _.isEmpty(timeField) && supportsTimeField
-          ? renderEmptyMessage('You must specify a time field.')
+          ? renderEmptyMessage(alertingI18n.You_must_specify_a_time_field_56fc9f0bc2)
           : this.renderGraph();
     } else {
-      content = renderEmptyMessage('You must specify an index.');
+      content = renderEmptyMessage(alertingI18n.You_must_specify_an_index_3520578fa8);
     }
     return {
       actions: [],
@@ -529,7 +530,7 @@ class DefineMonitor extends Component {
       invalidJSON = true;
     }
     const runIsDisabled = invalidJSON || !values.index.length;
-    let content = renderEmptyMessage('You must specify an index.');
+    let content = renderEmptyMessage(alertingI18n.You_must_specify_an_index_3520578fa8);
 
     if (values.index.length) {
       content = (
@@ -542,7 +543,7 @@ class DefineMonitor extends Component {
     return {
       actions: [
         <EuiSmallButton disabled={runIsDisabled} onClick={this.onRunQuery}>
-          Run
+          {alertingI18n.run}
         </EuiSmallButton>,
       ],
       content: (
@@ -700,7 +701,7 @@ class DefineMonitor extends Component {
           </div>
         )}
         <PanelComponent
-          title="Query"
+          title={alertingI18n.Query_a618b4be8d}
           titleSize="s"
           bodyStyles={{ padding: 'initial' }}
           actions={monitorContent.actions}
@@ -709,7 +710,7 @@ class DefineMonitor extends Component {
             ? [
                 <EuiCallOut
                   color="warning"
-                  title="Anomaly detector plugin is not installed on OpenSearch, This monitor will not functional properly."
+                  title={alertingI18n.Anomaly_detector_plugin_is_not_installed_3b57f7bc04}
                   iconType="help"
                   size="s"
                 />,

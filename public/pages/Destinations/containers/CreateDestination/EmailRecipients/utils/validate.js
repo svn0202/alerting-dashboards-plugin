@@ -6,6 +6,7 @@
 import _ from 'lodash';
 import { RECIPIENT_TYPE } from './constants';
 import { isValidEmail } from '../../../../components/createDestinations/Email/utils/validate';
+import { alertingI18n, alertingFmt } from '../../../../../../utils/alerting_i18n';
 
 export const validateEmailRecipients = (options) => {
   if (_.isEmpty(options)) return 'Required';
@@ -17,5 +18,5 @@ export const validateEmailRecipients = (options) => {
     }
   }
 
-  if (invalidEmails.length > 0) return `Invalid emails: ${invalidEmails.join(', ')}`;
+  if (invalidEmails.length > 0) return alertingFmt.invalidEmails(invalidEmails.join(', '));
 };

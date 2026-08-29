@@ -15,6 +15,7 @@ import { RECIPIENT_TYPE } from './utils/constants';
 import getEmailGroups from './utils/helpers';
 import { getAllowList } from '../../../utils/helpers';
 import { DESTINATION_TYPE } from '../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export default class EmailRecipients extends React.Component {
   constructor(props) {
@@ -107,15 +108,13 @@ export default class EmailRecipients extends React.Component {
               formRow
               fieldProps={{ validate: validateEmailRecipients }}
               rowProps={{
-                label: 'Recipients',
-                helpText:
-                  'Add recipient(s) using an email address or a pre-created email group. ' +
-                  'Use "Manage email groups" to create or remove email groups.',
+                label: alertingI18n.recipients,
+                helpText: alertingI18n.recipientsHelp,
                 isInvalid,
                 error: hasError,
               }}
               inputProps={{
-                placeholder: 'Email address, email group name',
+                placeholder: alertingI18n.Email_address_email_group_name_f1af6bc5ab,
                 async: true,
                 isLoading: isLoading,
                 options: recipientOptions,
@@ -139,7 +138,7 @@ export default class EmailRecipients extends React.Component {
           </EuiFlexItem>
           <EuiFlexItem grow={false}>
             <EuiSmallButton style={{ marginTop: 22 }} onClick={this.onClickManageEmailGroups}>
-              Manage email groups
+              {alertingI18n.Manage_email_groups_2e5c3233d2}
             </EuiSmallButton>
           </EuiFlexItem>
         </EuiFlexGroup>

@@ -13,8 +13,9 @@ import {
   EuiCompressedSelect,
 } from '@elastic/eui';
 import { DESTINATION_OPTIONS } from '../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
-const filterTypes = [{ value: 'ALL', text: 'All type' }, ...DESTINATION_OPTIONS];
+const filterTypes = [{ value: 'ALL', text: alertingI18n.All_type_32509b8def }, ...DESTINATION_OPTIONS];
 
 const propTypes = {
   activePage: PropTypes.number.isRequired,
@@ -43,14 +44,14 @@ const DestinationsControls = ({
   allowList,
 }) => {
   const allowedOptions = DESTINATION_OPTIONS.filter((option) => allowList.includes(option.value));
-  const filterTypes = [{ value: 'ALL', text: 'All type' }, ...allowedOptions];
+  const filterTypes = [{ value: 'ALL', text: alertingI18n.All_type_32509b8def }, ...allowedOptions];
   return (
     <EuiFlexGroup style={{ padding: '0px 5px' }}>
       <EuiFlexItem>
         <EuiCompressedFieldSearch
           fullWidth={true}
           value={search}
-          placeholder="Search"
+          placeholder={alertingI18n.Search_bce0641417}
           onChange={onSearchChange}
         />
       </EuiFlexItem>

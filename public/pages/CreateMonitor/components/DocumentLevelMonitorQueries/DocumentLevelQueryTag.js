@@ -19,9 +19,10 @@ import {
 import { FormikFieldText } from '../../../../components/FormControls';
 import { hasError, isInvalid, validateIllegalCharacters } from '../../../../utils/validate';
 import { EXPRESSION_STYLE, POPOVER_STYLE } from '../MonitorExpressions/expressions/utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
-export const DOC_LEVEL_TAG_TOOLTIP = 'Tags to associate with your queries.'; // TODO DRAFT: Placeholder wording
-export const TAG_PLACEHOLDER_TEXT = 'Enter the search term'; // TODO DRAFT: Placeholder wording
+export const DOC_LEVEL_TAG_TOOLTIP = alertingI18n.Tags_to_associate_with_your_queries_bda496ac04; // TODO DRAFT: Placeholder wording
+export const TAG_PLACEHOLDER_TEXT = alertingI18n.Enter_the_search_term_04a7e94739; // TODO DRAFT: Placeholder wording
 
 // TODO DRAFT: What constraints should we implement?
 export const ILLEGAL_TAG_CHARACTERS = [' '];
@@ -79,11 +80,11 @@ class DocumentLevelQueryTag extends Component {
         <EuiSpacer size={'l'} />
         <EuiFlexGroup alignItems={'center'} justifyContent={'flexEnd'}>
           <EuiFlexItem>
-            <EuiSmallButtonEmpty onClick={this.closePopover}>Cancel</EuiSmallButtonEmpty>
+            <EuiSmallButtonEmpty onClick={this.closePopover}>{alertingI18n.Cancel_77dfd2135f}</EuiSmallButtonEmpty>
           </EuiFlexItem>
           <EuiFlexItem>
             <EuiSmallButton fill onClick={this.closePopover}>
-              Save
+              {alertingI18n.Save_efc007a393}
             </EuiSmallButton>
           </EuiFlexItem>
         </EuiFlexGroup>
@@ -118,9 +119,9 @@ class DocumentLevelQueryTag extends Component {
               iconSide={'right'}
               iconType={'cross'}
               iconOnClick={() => arrayHelpers.remove(tagIndex)}
-              iconOnClickAriaLabel={'Remove tag'}
+              iconOnClickAriaLabel={alertingI18n.Remove_tag_bc7b89e404}
               onClick={this.openPopover}
-              onClickAriaLabel={'Edit tag'}
+              onClickAriaLabel={alertingI18n.Edit_tag_b50cf28f68}
               data-test-subj={`documentLevelQueryTag_badge_query${queryIndex}_tag${tagIndex}`}
             >
               {_.isEmpty(tag) ? TAG_PLACEHOLDER_TEXT : tag}
@@ -134,7 +135,7 @@ class DocumentLevelQueryTag extends Component {
         withTitle
         anchorPosition={'downLeft'}
       >
-        <EuiPopoverTitle> ADD TAG </EuiPopoverTitle>
+        <EuiPopoverTitle> {alertingI18n.addTag} </EuiPopoverTitle>
         {this.renderPopover()}
       </EuiPopover>
     );

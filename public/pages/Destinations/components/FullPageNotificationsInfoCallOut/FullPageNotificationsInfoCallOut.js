@@ -7,12 +7,12 @@ import React from 'react';
 import { EuiSmallButton, EuiEmptyPrompt, EuiLink, EuiPanel, EuiText } from '@elastic/eui';
 import { NOTIFICATIONS_LEARN_MORE_HREF } from '../../utils/constants';
 import { getManageChannelsUrl } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
-const noNotificationsTitle = 'Destinations will become channels in Notifications';
+const noNotificationsTitle = alertingI18n.Destinations_will_become_channels_in_Not_6f3dc56038;
 const noNotificationsText = (
   <EuiText>
-    Destinations will be deprecated going forward. Install the Notifications plugin for a new
-    centralized place to manage your notification channels.
+    {alertingI18n.destinationsDeprecated}
   </EuiText>
 );
 const noNotificationsButton = (
@@ -24,18 +24,17 @@ const noNotificationsButton = (
     iconSide={'right'}
     iconType={'popout'}
   >
-    View install instructions
+    {alertingI18n.viewInstallInstructions}
   </EuiSmallButton>
 );
 
-const hasNotificationsTitle = 'Destinations have become channels in Notifications';
+const hasNotificationsTitle = alertingI18n.Destinations_have_become_channels_in_Not_106c6e2c7f;
 const hasNotificationsText = (
   <EuiText size="s">
     <p>
-      Your destinations have been migrated as channels in Notifications, a new centralized place to
-      manage your notification channels. Destinations will be deprecated going forward.&nbsp;
+      {alertingI18n.destinationsMigratedAs}&nbsp;
       <EuiLink external href={NOTIFICATIONS_LEARN_MORE_HREF} target={'_blank'}>
-        Learn more
+        {alertingI18n.learnMore}
       </EuiLink>
     </p>
   </EuiText>
@@ -44,7 +43,7 @@ const hasNotificationsText = (
 const FullPageNotificationsInfoCallOut = ({ hasNotificationPlugin }) => {
   const hasNotificationsButton = (
     <EuiSmallButton fill href={getManageChannelsUrl()}>
-      View in Notifications
+      {alertingI18n.View_in_Notifications_a53e402ebd}
     </EuiSmallButton>
   );
 

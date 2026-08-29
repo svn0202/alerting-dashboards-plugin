@@ -35,6 +35,7 @@ import { backendErrorNotification } from '../../../../utils/helpers';
 import NotificationsInfoCallOut from '../../components/NotificationsInfoCallOut';
 import FullPageNotificationsInfoCallOut from '../../components/FullPageNotificationsInfoCallOut';
 import { getDataSourceQueryObj } from '../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 class DestinationsList extends React.Component {
   constructor(props) {
@@ -70,14 +71,14 @@ class DestinationsList extends React.Component {
     this.columns = [
       ...staticColumns,
       {
-        name: 'Actions',
+        name: alertingI18n.Actions_c3cd636a58,
         width: '35px',
         actions: [
           {
             // Editing Destinations is now disabled since Destinations are deprecated
             // and will automatically be migrated to Notifications Channels
-            name: 'View',
-            description: 'View this destination.',
+            name: alertingI18n.View_69bd4ef9fb,
+            description: alertingI18n.View_this_destination_95820a849d,
             onClick: this.handleEditDestination,
           },
         ],
@@ -121,10 +122,10 @@ class DestinationsList extends React.Component {
         const hasNotificationPlugin = plugins.indexOf(OS_NOTIFICATION_PLUGIN) !== -1;
         this.setState({ hasNotificationPlugin });
       } else {
-        console.error('There was a problem getting plugins list');
+        console.error(alertingI18n.There_was_a_problem_getting_plugins_list_4068ee6009);
       }
     } catch (e) {
-      console.error('There was a problem getting plugins list', e);
+      console.error(alertingI18n.There_was_a_problem_getting_plugins_list_4068ee6009, e);
     }
   }
 
@@ -182,7 +183,7 @@ class DestinationsList extends React.Component {
       } else {
         // TODO::handle error
         //Something went wrong unable to delete if trying to delete already deleted destination
-        console.log('Unable to delete destination');
+        console.log(alertingI18n.Unable_to_delete_destination_69a3aecf00);
         backendErrorNotification(notifications, 'delete', 'destination', resp.resp);
       }
       this.setState({
@@ -249,7 +250,7 @@ class DestinationsList extends React.Component {
           });
         }
       } catch (err) {
-        console.error('Unable to get destinations', err);
+        console.error(alertingI18n.Unable_to_get_destinations_55629317c8, err);
       }
     },
     500,
@@ -324,7 +325,7 @@ class DestinationsList extends React.Component {
       <React.Fragment>
         {destinationConsumedByOthers ? (
           <EuiCallOut
-            title={`Couldn't delete destination ${destinationToDelete.name}. One or more monitors uses this destination.`}
+            title={alertingFmt.cannotDeleteDestinationInUse(destinationToDelete.name)}
             iconType="cross"
             color="danger"
           />
@@ -333,7 +334,7 @@ class DestinationsList extends React.Component {
         {isDestinationLoading || totalDestinations > 0 || isFilterApplied ? (
           <div>
             <EuiTitle size={'l'}>
-              <h3>Destinations (deprecated)</h3>
+              <h3>{alertingI18n.Destinations_deprecated_cbd93f9907}</h3>
             </EuiTitle>
             <EuiSpacer size={'l'} />
             <NotificationsInfoCallOut hasNotificationPlugin={hasNotificationPlugin} />
@@ -342,7 +343,7 @@ class DestinationsList extends React.Component {
               title={
                 <div>
                   <EuiTitle size={'s'} style={{ paddingBottom: '0px', marginBottom: '0px' }}>
-                    <h3>Destinations pending for migration</h3>
+                    <h3>{alertingI18n.Destinations_pending_for_migration_fa554b7477}</h3>
                   </EuiTitle>
                   {hasNotificationPlugin ? (
                     <EuiText
@@ -350,7 +351,7 @@ class DestinationsList extends React.Component {
                       size={'s'}
                       style={{ paddingTop: '0px', marginTop: '0px' }}
                     >
-                      Destinations that are pending migration will continue to work.
+                      {alertingI18n.destinationsPendingMigration}
                     </EuiText>
                   ) : null}
                 </div>
@@ -412,7 +413,7 @@ class DestinationsList extends React.Component {
                 pagination={pagination}
                 noItemsMessage={
                   isDestinationLoading ? (
-                    'Loading destinations...'
+                    alertingI18n.Loading_destinations_9fadc57493
                   ) : (
                     <EmptyDestinations
                       hasNotificationPlugin={hasNotificationPlugin}

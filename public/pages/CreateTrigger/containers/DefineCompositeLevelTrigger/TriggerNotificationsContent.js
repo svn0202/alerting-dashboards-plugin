@@ -12,6 +12,7 @@ import { FORMIK_INITIAL_ACTION_VALUES } from '../../utils/constants';
 import { NOTIFY_OPTIONS_VALUES } from '../../components/Action/actions/Message';
 import { required } from '../../../../utils/validate';
 import { getManageChannelsUrl } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const TriggerNotificationsContent = ({
   action,
@@ -79,12 +80,12 @@ const TriggerNotificationsContent = ({
               formRow
               fieldProps={{}}
               rowProps={{
-                label: 'Notification channel',
+                label: alertingI18n.Notification_channel_b055107b94,
                 isInvalid: (name, form) => form.touched[name] && !selected?.length,
-                error: (name, form) => form.touched[name] && !selected?.length && 'Required.',
+                error: (name, form) => form.touched[name] && !selected?.length && alertingI18n.Required_fd6df7d74d,
               }}
               inputProps={{
-                placeholder: 'Select a channel to get notified',
+                placeholder: alertingI18n.Select_a_channel_to_get_notified_2805f6983f,
                 options: options,
                 selectedOptions: selected,
                 onChange: (selectedOptions) => onChange(selectedOptions),
@@ -100,7 +101,7 @@ const TriggerNotificationsContent = ({
               disabled={!hasNotifications}
               onClick={() => window.open(getManageChannelsUrl())}
             >
-              Manage channels
+              {alertingI18n.manageChannels}
             </EuiSmallButtonEmpty>
           </EuiFlexItem>
         </EuiFlexGroup>
@@ -108,7 +109,7 @@ const TriggerNotificationsContent = ({
           <Fragment>
             <EuiSpacer size={'xs'} />
             <EuiSmallButtonEmpty iconType={'pencil'} onClick={() => showConfig()}>
-              Configure notification
+              {alertingI18n.Configure_notification_a873766f78}
             </EuiSmallButtonEmpty>
           </Fragment>
         ) : null}

@@ -7,16 +7,16 @@ import React from 'react';
 import { EuiCallOut, EuiSmallButton, EuiLink, EuiSpacer } from '@elastic/eui';
 import { NOTIFICATIONS_LEARN_MORE_HREF } from '../../utils/constants';
 import { getManageChannelsUrl } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
-const noNotificationsTitle = 'Unable to send notifications. Notifications plugin is required.';
+const noNotificationsTitle = alertingI18n.Unable_to_send_notifications_Notificatio_9dd964d473;
 const noNotificationsBodyText = (
   <>
     <p>
-      Destinations will be deprecated going forward. Install the Notifications plugin for a new
-      centralized place to manage your notification channels.
+      {alertingI18n.destinationsDeprecated}
     </p>
     <p>
-      Existing destinations will be automatically migrated once Notifications plugin is installed.
+      {alertingI18n.destinationsAutoMigrated}
     </p>
   </>
 );
@@ -28,24 +28,23 @@ const noNotificationsButton = (
     iconType={'popout'}
     target={'_blank'}
   >
-    View install instructions
+    {alertingI18n.viewInstallInstructions}
   </EuiSmallButton>
 );
 
-const hasNotificationsTitle = 'Destinations have become channels in Notifications.';
+const hasNotificationsTitle = alertingI18n.Destinations_have_become_channels_in_Not_485c512bab;
 const hasNotificationsBodyText = (
   <p>
-    Your destinations have been migrated to Notifications, a new centralized place to manage your
-    notification channels. Destinations will be deprecated going forward.&nbsp;
+    {alertingI18n.destinationsMigratedTo}&nbsp;
     <EuiLink external href={NOTIFICATIONS_LEARN_MORE_HREF} target={'_blank'}>
-      Learn more
+      {alertingI18n.learnMore}
     </EuiLink>
   </p>
 );
 
 const NotificationsInfoCallOut = ({ hasNotificationPlugin }) => {
   const hasNotificationsButton = (
-    <EuiSmallButton href={getManageChannelsUrl()}>View in Notifications</EuiSmallButton>
+    <EuiSmallButton href={getManageChannelsUrl()}>{alertingI18n.View_in_Notifications_a53e402ebd}</EuiSmallButton>
   );
 
   return (

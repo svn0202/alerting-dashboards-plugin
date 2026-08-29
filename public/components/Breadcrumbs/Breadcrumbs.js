@@ -12,6 +12,7 @@ import {
   TRIGGER_ACTIONS,
 } from '../../utils/constants';
 import { getDataSourceQueryObj } from '../../pages/utils/helpers';
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 export async function getBreadcrumbs(httpClient, history, location) {
   const { state: routeState } = location;
@@ -57,7 +58,7 @@ export async function getBreadcrumb(route, routeState, httpClient) {
         const destinationName = _.get(routeState, 'destinationToEdit.name', base);
         const destinationBreadcrumbs = [{ text: destinationName, href: `/destinations/${base}` }];
         if (action === DESTINATION_ACTIONS.UPDATE_DESTINATION) {
-          destinationBreadcrumbs.push({ text: 'Update destination', href: '/' });
+          destinationBreadcrumbs.push({ text: alertingI18n.Update_destination_b0fcb4a8ae, href: '/' });
         }
         return destinationBreadcrumbs;
       default:
@@ -83,27 +84,27 @@ export async function getBreadcrumb(route, routeState, httpClient) {
         }
         const breadcrumbs = [{ text: monitorName, href: `/monitors/${base}` }];
         if (action === MONITOR_ACTIONS.EDIT_MONITOR)
-          breadcrumbs.push({ text: 'Edit monitor', href: '/' });
+          breadcrumbs.push({ text: alertingI18n.Edit_monitor_9f0a5b7252, href: '/' });
         if (action === TRIGGER_ACTIONS.CREATE_TRIGGER)
-          breadcrumbs.push({ text: 'Create trigger', href: '/' });
+          breadcrumbs.push({ text: alertingI18n.Create_trigger_e8ac3a805f, href: '/' });
         if (action === TRIGGER_ACTIONS.UPDATE_TRIGGER)
-          breadcrumbs.push({ text: 'Update trigger', href: '/' });
+          breadcrumbs.push({ text: alertingI18n.Update_trigger_4986e13a24, href: '/' });
         return breadcrumbs;
     }
   }
 
   return {
-    '#': { text: 'Alerting', href: '/' },
-    monitors: { text: 'Monitors', href: '/monitors' },
-    dashboard: { text: 'Alerts', href: '/dashboard' },
-    destinations: { text: 'Destinations', href: '/destinations' },
+    '#': { text: alertingI18n.Alerting_60c76bdbb8, href: '/' },
+    monitors: { text: alertingI18n.Monitors_08cc506800, href: '/monitors' },
+    dashboard: { text: alertingI18n.Alerts_d0efe0b2c7, href: '/dashboard' },
+    destinations: { text: alertingI18n.Destinations_0fc66bc436, href: '/destinations' },
     'create-monitor': [
-      { text: 'Monitors', href: '/monitors' },
-      { text: 'Create monitor', href: APP_PATH.CREATE_MONITOR },
+      { text: alertingI18n.Monitors_08cc506800, href: '/monitors' },
+      { text: alertingI18n.Create_monitor_7de43e6810, href: APP_PATH.CREATE_MONITOR },
     ],
     'create-destination': [
-      { text: 'Destinations', href: '/destinations' },
-      { text: 'Create destination', href: APP_PATH.CREATE_DESTINATION },
+      { text: alertingI18n.Destinations_0fc66bc436, href: '/destinations' },
+      { text: alertingI18n.Create_destination_044642289a, href: APP_PATH.CREATE_DESTINATION },
     ],
   }[base];
 }

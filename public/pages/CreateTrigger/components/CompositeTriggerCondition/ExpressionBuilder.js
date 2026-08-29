@@ -13,6 +13,7 @@ import * as _ from 'lodash';
 import { FormikFormRow, FormikInputWrapper } from '../../../../components/FormControls';
 import { getMonitors } from '../../../CreateMonitor/components/AssociateMonitors/AssociateMonitors';
 import { conditionToExpressions } from '../../utils/helper';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const ExpressionBuilder = ({
   formikFieldPath = '',
@@ -28,7 +29,7 @@ const ExpressionBuilder = ({
   const expressionNamePrefix = `expressionQueries_${triggerIndex}`;
 
   const DEFAULT_CONDITION = 'AND';
-  const DEFAULT_NAME = 'Select delegate monitor';
+  const DEFAULT_NAME = alertingI18n.Select_delegate_monitor_bf3efe8ccc;
   const DEFAULT_EXPRESSION = {
     description: '',
     isOpen: false,
@@ -46,8 +47,8 @@ const ExpressionBuilder = ({
   const EXPRESSION_CONDITIONS_MAP = [
     { description: 'AND', label: 'AND' },
     { description: 'OR', label: 'OR' },
-    { description: 'AND NOT', label: 'AND NOT' },
-    { description: 'OR NOT', label: 'OR NOT' },
+    { description: alertingI18n.AND_NOT_1e1ca4732a, label: alertingI18n.AND_NOT_1e1ca4732a },
+    { description: alertingI18n.OR_NOT_f52ad3da95, label: alertingI18n.OR_NOT_f52ad3da95 },
   ];
 
   const [usedExpressions, setUsedExpressions] = useState([DEFAULT_EXPRESSION]);
@@ -124,8 +125,8 @@ const ExpressionBuilder = ({
       OR: '|| ',
       NOT: '!',
       '': '',
-      'AND NOT': '&& !',
-      'OR NOT': '|| !',
+      alertingI18n.AND_NOT_1e1ca4732a: '&& !',
+      alertingI18n.OR_NOT_f52ad3da95: '|| !',
     };
 
     const condition = expressions.reduce((query, expression) => {
@@ -210,13 +211,13 @@ const ExpressionBuilder = ({
   const isValid = () => options.length > 1 && usedExpressions.length > 1 && !hasInvalidExpression();
 
   const validate = () => {
-    if (options.length < 2) return 'Trigger condition requires at least two associated monitors.';
+    if (options.length < 2) return alertingI18n.Trigger_condition_requires_at_least_two__a4504a3bee;
     if (usedExpressions.length < 2)
-      return 'Trigger condition requires at least two monitors selected.';
+      return alertingI18n.Trigger_condition_requires_at_least_two__a9c25a6b34;
     if (options.length < usedExpressions.length) {
-      return 'Trigger condition is using unselected Delegate monitor.';
+      return alertingI18n.Trigger_condition_is_using_unselected_De_99866058ab;
     }
-    if (hasInvalidExpression()) return 'Invalid expressions.';
+    if (hasInvalidExpression()) return alertingI18n.Invalid_expressions_dd0de2fbe2;
   };
 
   const renderOptions = (expression, hideDeleteButton, idx = 0, form) => (
@@ -240,13 +241,13 @@ const ExpressionBuilder = ({
       <EuiFlexItem grow={false}>{renderMonitorOptions(expression, idx, form)}</EuiFlexItem>
       {!hideDeleteButton && (
         <EuiFlexItem grow={false}>
-          <EuiToolTip content={'Remove monitor'}>
+          <EuiToolTip content={alertingI18n.Remove_monitor_5c1ee6de6a}>
             <EuiSmallButtonIcon
               data-test-subj={`selection-exp-field-item-remove-${triggerIndex}-${idx}`}
               onClick={() => onRemoveExpression(form, idx)}
               iconType={'trash'}
               color="danger"
-              aria-label={'Remove condition'}
+              aria-label={alertingI18n.Remove_condition_858fb149fb}
               style={{ marginTop: '4px' }}
             />
           </EuiToolTip>
@@ -317,7 +318,7 @@ const ExpressionBuilder = ({
                       isInvalid={
                         form.touched[`${expressionNamePrefix}_${idx}`] && !expression.monitor_id
                       }
-                      aria-label={'Add condition expression'}
+                      aria-label={alertingI18n.Add_condition_expression_2946a73db7}
                       description={expression.description}
                       value={expression.monitor_name}
                       isActive={expression.isOpen}
@@ -339,7 +340,7 @@ const ExpressionBuilder = ({
             ))}
             {options.length > usedExpressions.length && (
               <EuiFlexItem grow={false} key={`selection_add`}>
-                <EuiToolTip content={'Add another monitor'}>
+                <EuiToolTip content={alertingI18n.Add_another_monitor_e38e50c6c9}>
                   <EuiSmallButtonIcon
                     onClick={() => {
                       const expressions = _.cloneDeep(usedExpressions);
@@ -350,7 +351,7 @@ const ExpressionBuilder = ({
                     }}
                     color={'primary'}
                     iconType="plusInCircleFilled"
-                    aria-label={'Add one more condition'}
+                    aria-label={alertingI18n.Add_one_more_condition_46a71f55a3}
                     data-test-subj={`condition-add-options-btn_${triggerIndex}`}
                     style={{ marginTop: '1px' }}
                   />

@@ -5,6 +5,7 @@
 
 import moment from 'moment';
 import { TIME_SERIES_ALERT_STATE } from '../../../../containers/MonitorHistory/utils/constants';
+import { alertingI18n, alertingFmt } from '../../../../../../utils/alerting_i18n';
 
 //TODO:: Confirm text with PM / UX
 export const formatTooltip = ({ meta = {}, state: dataPointState }) => {
@@ -13,42 +14,43 @@ export const formatTooltip = ({ meta = {}, state: dataPointState }) => {
     return meta.startTime && meta.endTime
       ? [
           {
-            title: 'No Alerts',
-            value: `Between ${formatHintDisplayDate(meta.startTime)} and ${formatHintDisplayDate(
-              meta.endTime
-            )}`,
+            title: alertingI18n.No_Alerts_0cc6c10669,
+            value: alertingFmt.betweenTimes(
+              formatHintDisplayDate(meta.startTime),
+              formatHintDisplayDate(meta.endTime)
+            ),
           },
         ]
       : [];
   } else {
     const alertsToolTip = [];
     alertsToolTip.push({
-      title: 'Alert Started at',
+      title: alertingI18n.Alert_Started_at_fcc5626a46,
       value: formatHintDisplayDate(meta.startTime),
     });
 
     if (meta.acknowledgedTime) {
       alertsToolTip.push({
-        title: 'Alert Acknowledged at',
+        title: alertingI18n.Alert_Acknowledged_at_d2d9c5bdae,
         value: formatHintDisplayDate(meta.acknowledgedTime),
       });
     }
 
     if (meta.endTime) {
       alertsToolTip.push({
-        title: 'Alert Ended at',
+        title: alertingI18n.Alert_Ended_at_ff5158f29d,
         value: formatHintDisplayDate(meta.endTime),
       });
     }
 
     alertsToolTip.push({
-      title: 'State',
+      title: alertingI18n.State_a725020675,
       value: meta.state,
     });
 
     if (meta.errorsCount) {
       alertsToolTip.push({
-        title: 'Errors',
+        title: alertingI18n.Errors_805e86a8cb,
         value: meta.errorsCount,
       });
     }
@@ -68,10 +70,11 @@ export const formatTooltipAlertCount = ({
     return meta.startTime && meta.endTime
       ? [
           {
-            title: 'No Alerts',
-            value: `Between ${formatHintDisplayDate(meta.startTime)} and ${formatHintDisplayDate(
-              meta.endTime
-            )}`,
+            title: alertingI18n.No_Alerts_0cc6c10669,
+            value: alertingFmt.betweenTimes(
+              formatHintDisplayDate(meta.startTime),
+              formatHintDisplayDate(meta.endTime)
+            ),
           },
         ]
       : [];
@@ -83,15 +86,15 @@ export const formatTooltipAlertCount = ({
         )}`,
       },
       {
-        title: 'Active',
+        title: alertingI18n.Active_a733b809d2,
         value: meta[TIME_SERIES_ALERT_STATE.TRIGGERED],
       },
       {
-        title: 'Acknowledged',
+        title: alertingI18n.Acknowledged_9415af18fe,
         value: meta[TIME_SERIES_ALERT_STATE.ACKNOWLEDGED],
       },
       {
-        title: 'Error',
+        title: alertingI18n.error,
         value: meta[TIME_SERIES_ALERT_STATE.ERROR],
       },
     ];

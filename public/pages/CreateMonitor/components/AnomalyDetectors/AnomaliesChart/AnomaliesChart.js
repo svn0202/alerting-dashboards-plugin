@@ -17,14 +17,15 @@ import {
 } from '@elastic/charts';
 import { ChartContainer } from '../../../../../components/ChartContainer/ChartContainer';
 import DelayedLoader from '../../../../../components/DelayedLoader';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export const MAX_DATA_POINTS = 1000;
 
 const getAxisTitle = (displayGrade, displayConfidence) => {
   if (displayGrade && displayConfidence) {
-    return 'Anomaly grade / confidence';
+    return alertingI18n.Anomaly_grade_confidence_d4c592b075;
   }
-  return displayGrade ? 'Anomaly grade' : 'Anomaly confidence';
+  return displayGrade ? alertingI18n.Anomaly_grade_998f41c093 : alertingI18n.Anomaly_confidence_566303c2d0;
 };
 
 /**
@@ -131,7 +132,7 @@ const AnomaliesChart = (props) => {
                 ) : null}
                 {props.displayGrade ? (
                   <LineSeries
-                    id="Anomaly grade"
+                    id={alertingI18n.Anomaly_grade_998f41c093}
                     xScaleType="time"
                     yScaleType="linear"
                     xAccessor={'plotTime'}
@@ -141,7 +142,7 @@ const AnomaliesChart = (props) => {
                 ) : null}
                 {props.displayConfidence ? (
                   <LineSeries
-                    id="Confidence"
+                    id={alertingI18n.confidence}
                     xScaleType="time"
                     yScaleType="linear"
                     xAccessor={'plotTime'}
@@ -175,7 +176,7 @@ AnomaliesChart.defaultProps = {
   showTitle: true,
   showSettings: true,
   anomalies: undefined,
-  title: 'Sample preview for anomaly score',
+  title: alertingI18n.Sample_preview_for_anomaly_score_eec8b504ff,
 };
 
 export { AnomaliesChart };

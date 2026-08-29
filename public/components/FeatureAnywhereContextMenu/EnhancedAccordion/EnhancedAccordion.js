@@ -13,6 +13,7 @@ import {
   EuiPanel,
 } from '@elastic/eui';
 import './styles.scss';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 const EnhancedAccordion = ({
   id,
@@ -31,7 +32,7 @@ const EnhancedAccordion = ({
         color="text"
         onClick={onToggle}
         iconType="arrowRight"
-        aria-label="Expand"
+        aria-label={alertingI18n.Expand_9869e506c3}
         className={`enhanced-accordion__arrow ${isOpen ? 'enhanced-accordion__arrow--open' : ''} ${
           isButton ? 'enhanced-accordion__arrow--hidden' : ''
         }`}
@@ -77,7 +78,7 @@ const EnhancedAccordion = ({
           iconType={iconType}
           className="enhanced-accordion__button"
         >
-          Add trigger
+          {alertingI18n.Add_trigger_4e63e68a14}
         </EuiSmallButtonEmpty>
       )}
     </div>

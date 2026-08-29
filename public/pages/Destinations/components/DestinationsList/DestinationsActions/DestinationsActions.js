@@ -12,6 +12,7 @@ import {
   EuiFlexItem,
   EuiPopover,
 } from '@elastic/eui';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export default class DestinationsActions extends Component {
   state = {
@@ -27,7 +28,7 @@ export default class DestinationsActions extends Component {
           this.props.onClickManageSenders();
         }}
       >
-        View email senders
+        {alertingI18n.viewEmailSenders}
       </EuiContextMenuItem>,
       <EuiContextMenuItem
         key="manageEmailGroups"
@@ -36,7 +37,7 @@ export default class DestinationsActions extends Component {
           this.props.onClickManageEmailGroups();
         }}
       >
-        View email groups
+        {alertingI18n.viewEmailGroups}
       </EuiContextMenuItem>,
     ];
   };
@@ -60,7 +61,7 @@ export default class DestinationsActions extends Component {
               id="destinationActionsPopover"
               button={
                 <EuiSmallButton onClick={this.onClickActions} iconType="arrowDown" iconSide="right">
-                  Actions
+                  {alertingI18n.Actions_c3cd636a58}
                 </EuiSmallButton>
               }
               isOpen={isActionsOpen}

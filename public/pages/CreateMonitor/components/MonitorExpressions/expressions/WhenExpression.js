@@ -10,6 +10,7 @@ import { EuiPopover, EuiExpression } from '@elastic/eui';
 import { Expressions, POPOVER_STYLE, AGGREGATION_TYPES, EXPRESSION_STYLE } from './utils/constants';
 import { selectOptionValueToText } from './utils/helpers';
 import { FormikSelect } from '../../../../../components/FormControls';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 class WhenExpression extends Component {
   onChangeWrapper = (e, field) => {
@@ -41,7 +42,7 @@ class WhenExpression extends Component {
         id="when-popover"
         button={
           <EuiExpression
-            description="when"
+            description={alertingI18n.whenExpr}
             value={selectOptionValueToText(values.aggregationType, AGGREGATION_TYPES)}
             isActive={openedStates.WHEN}
             onClick={() => openExpression(Expressions.WHEN)}

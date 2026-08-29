@@ -10,6 +10,7 @@ import {
 import { MONITOR_TYPE } from '../../../../../utils/constants';
 import { SUPPORTED_DOC_LEVEL_QUERY_OPERATORS } from '../../../components/DocumentLevelMonitorQueries/utils/constants';
 import { dataSourceEnabled } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export const BUCKET_COUNT = 5;
 
@@ -117,8 +118,8 @@ export const DEFAULT_DOCUMENT_LEVEL_QUERY = JSON.stringify(
 
 export const DEFAULT_COMPOSITE_AGG_SIZE = 50;
 
-export const METRIC_TOOLTIP_TEXT = 'Extracted statistics such as simple calculations of data.';
-export const TIME_RANGE_TOOLTIP_TEXT = 'The time frame of data the plugin should monitor.';
+export const METRIC_TOOLTIP_TEXT = alertingI18n.Extracted_statistics_such_as_simple_calc_21d0168e65;
+export const TIME_RANGE_TOOLTIP_TEXT = alertingI18n.The_time_frame_of_data_the_plugin_should_9b899e6da0;
 export const FILTERS_TOOLTIP_TEXT =
-  'Use a filter to retrieve a subset of the original data source.';
-export const GROUP_BY_TOOLTIP_TEXT = 'Specify a field whose every unique value can trigger alerts.';
+  alertingI18n.Use_a_filter_to_retrieve_a_subset_of_the_ee794c7066;
+export const GROUP_BY_TOOLTIP_TEXT = alertingI18n.Specify_a_field_whose_every_unique_value_b1f290b99c;

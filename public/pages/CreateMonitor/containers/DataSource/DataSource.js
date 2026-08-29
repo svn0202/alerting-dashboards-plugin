@@ -10,6 +10,7 @@ import MonitorIndex from '../MonitorIndex';
 import MonitorTimeField from '../../components/MonitorTimeField';
 import ContentPanel from '../../../../components/ContentPanel';
 import { MONITOR_TYPE, SEARCH_TYPE } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const propTypes = {
   values: PropTypes.object.isRequired,
@@ -63,7 +64,7 @@ class DataSource extends Component {
     }
     return (
       <ContentPanel
-        title="Select data"
+        title={alertingI18n.Select_data_d27ae9608a}
         titleSize="s"
         bodyStyles={{ padding: 'initial' }}
       >

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import _ from 'lodash';
 
 import { EuiLink, EuiPopover, EuiSpacer, EuiText } from '@elastic/eui';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 export default function FindingsPopover({ docIds = [], queries = [] }) {
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
@@ -18,7 +19,7 @@ export default function FindingsPopover({ docIds = [], queries = [] }) {
   let count;
 
   if (!_.isEmpty(docIds)) {
-    header = 'Documents';
+    header = alertingI18n.documents;
     popoverContent = docIds.map((docId, index) => (
       <div key={`${docId}${index}`}>
         {index > 0 && <EuiSpacer size={'s'} />}
@@ -29,7 +30,7 @@ export default function FindingsPopover({ docIds = [], queries = [] }) {
     ));
     count = popoverContent.length;
   } else {
-    header = 'Queries';
+    header = alertingI18n.queries;
     popoverContent = queries.map((query, index) => (
       <div key={`${query.name}${index}`}>
         {index > 0 && <EuiSpacer size={'s'} />}
@@ -42,7 +43,7 @@ export default function FindingsPopover({ docIds = [], queries = [] }) {
     count = popoverContent.length;
   }
 
-  const buttonContent = `${count} ${header}`;
+  const buttonContent = alertingFmt.findingsPopoverCount(count, header);
 
   return (
     <EuiPopover

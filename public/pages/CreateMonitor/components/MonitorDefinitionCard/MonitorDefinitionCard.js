@@ -10,6 +10,7 @@ import { OS_AD_PLUGIN, MONITOR_TYPE, SEARCH_TYPE } from '../../../../utils/const
 import { URL } from '../../../../../utils/constants';
 import _ from 'lodash';
 import { conditionToExpressions } from '../../../CreateTrigger/utils/helper';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const MONITOR_DEFINITION_CARD_WIDTH = '275';
 
@@ -49,12 +50,12 @@ const MonitorDefinitionCard = ({ values, plugins }) => {
   return (
     <div>
       <EuiText size={'xs'} style={{ paddingBottom: '0px', marginBottom: '0px' }}>
-        <h4>Monitor defining method</h4>
+        <h4>{alertingI18n.Monitor_defining_method_7844b47f5e}</h4>
       </EuiText>
       <EuiText color={'subdued'} size={'xs'}>
-        Specify the way you want to define your query and triggers.{' '}
+        {alertingI18n.defineMethodHelp}{' '}
         <EuiLink external href={URL.CREATE_MONITOR_DOCUMENTATION} target="_blank">
-          Learn more
+          {alertingI18n.learnMore}
         </EuiLink>
       </EuiText>
       <EuiFlexGroup
@@ -68,7 +69,7 @@ const MonitorDefinitionCard = ({ values, plugins }) => {
             formRow
             inputProps={{
               id: 'visualEditorRadioCard',
-              label: 'Visual editor',
+              label: alertingI18n.Visual_editor_286f4cbc9d,
               checked: values.searchType === SEARCH_TYPE.GRAPH,
               value: SEARCH_TYPE.GRAPH,
               onChange: (e, field, form) => {
@@ -84,7 +85,7 @@ const MonitorDefinitionCard = ({ values, plugins }) => {
             formRow
             inputProps={{
               id: 'extractionQueryEditorRadioCard',
-              label: 'Extraction query editor',
+              label: alertingI18n.Extraction_query_editor_5079fd831b,
               checked: values.searchType === SEARCH_TYPE.QUERY,
               value: SEARCH_TYPE.QUERY,
               onChange: (e, field, form) => {
@@ -101,7 +102,7 @@ const MonitorDefinitionCard = ({ values, plugins }) => {
               name="searchTypeAD"
               inputProps={{
                 id: 'anomalyDetectorRadioCard',
-                label: 'Anomaly detector',
+                label: alertingI18n.Anomaly_detector_6024a61e19,
                 checked: values.searchType === SEARCH_TYPE.AD,
                 value: SEARCH_TYPE.AD,
                 onChange: (e, field, form) => {

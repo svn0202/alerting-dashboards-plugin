@@ -37,6 +37,7 @@ import {
 import { getFilteredIndexFields, getIndexFields } from './utils/dataTypes';
 import { TRIGGER_COMPARISON_OPERATORS } from '../../../../CreateTrigger/containers/DefineBucketLevelTrigger/DefineBucketLevelTrigger';
 import { DATA_TYPES } from '../../../../../utils/constants';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export default class WherePopover extends Component {
   constructor(props) {
@@ -83,13 +84,13 @@ export default class WherePopover extends Component {
               error: hasError,
             }}
             inputProps={{
-              placeholder: 'Enter a value',
+              placeholder: alertingI18n.Enter_a_value_cd8763c98e,
               onChange: this.handleChangeWrapper,
             }}
           />
         </EuiFlexItem>
         <EuiFlexItem grow={false}>
-          <EuiText textAlign="center">TO</EuiText>
+          <EuiText textAlign="center">{alertingI18n.toRange}</EuiText>
         </EuiFlexItem>
         <EuiFlexItem>
           <FormikFieldNumber
@@ -103,7 +104,7 @@ export default class WherePopover extends Component {
               error: hasError,
             }}
             inputProps={{
-              placeholder: 'Enter a value',
+              placeholder: alertingI18n.Enter_a_value_cd8763c98e,
               onChange: this.handleChangeWrapper,
             }}
           />
@@ -121,7 +122,7 @@ export default class WherePopover extends Component {
         <FormikFieldNumber
           name={`${fieldPath}fieldValue`}
           inputProps={{
-            placeholder: 'Enter a value',
+            placeholder: alertingI18n.Enter_a_value_cd8763c98e,
             onChange: this.handleChangeWrapper,
             'data-test-subj': `${fieldPath}fieldValue`,
           }}
@@ -146,7 +147,7 @@ export default class WherePopover extends Component {
         <FormikFieldText
           name={`${fieldPath}fieldValue`}
           inputProps={{
-            placeholder: 'Enter a value',
+            placeholder: alertingI18n.Enter_a_value_cd8763c98e,
             onChange: this.handleChangeWrapper,
             isInvalid,
             'data-test-subj': `${fieldPath}fieldValue`,
@@ -211,9 +212,9 @@ export default class WherePopover extends Component {
               iconSide={'right'}
               iconType={'cross'}
               iconOnClick={this.onCancel}
-              iconOnClickAriaLabel={'Remove filter'}
+              iconOnClickAriaLabel={alertingI18n.Remove_filter_97f6a406e5}
               onClick={this.openPopover}
-              onClickAriaLabel={'Edit where filter'}
+              onClickAriaLabel={alertingI18n.Edit_where_filter_9deda4845b}
               data-test-subj={`${whereFilterHeader}-${fieldPath}-badge`}
             >
               {displayText(values)}
@@ -226,14 +227,14 @@ export default class WherePopover extends Component {
         ownFocus
         anchorPosition={'downLeft'}
       >
-        <EuiPopoverTitle> ADD {_.upperCase(whereFilterHeader)} </EuiPopoverTitle>
+        <EuiPopoverTitle>{alertingFmt.addUpper(whereFilterHeader)}</EuiPopoverTitle>
         <div style={POPOVER_STYLE}>
           <EuiFlexGroup style={{ ...EXPRESSION_STYLE }}>
             <EuiFlexItem grow={false} style={{ width: 200 }}>
               <FormikComboBox
                 name={`${fieldPath}fieldName`}
                 inputProps={{
-                  placeholder: 'Select a field',
+                  placeholder: alertingI18n.Select_a_field_fd6294adde,
                   options: indexFields,
                   onChange: this.handleFieldChange,
                   isClearable: false,

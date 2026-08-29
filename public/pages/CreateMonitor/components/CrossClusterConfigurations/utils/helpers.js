@@ -5,6 +5,7 @@
 
 import _ from 'lodash';
 import { DEFAULT_EMPTY_DATA, MONITOR_TYPE } from '../../../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export const CROSS_CLUSTER_MONITORING_ENABLED_SETTING =
   'plugins.alerting.cross_cluster_monitoring_enabled';
@@ -16,7 +17,7 @@ export const getLocalClusterName = async (httpClient, dataSourceQuery) => {
     if (response.ok) {
       localClusterName = response.resp[0]?.cluster;
     } else {
-      console.log('Error getting local cluster name:', response);
+      console.log(alertingI18n.Error_getting_local_cluster_name_21ec164976, response);
     }
   } catch (e) {
     console.error(e);

@@ -28,6 +28,7 @@ import getEmailGroups from '../EmailRecipients/utils/helpers';
 import { STATE } from '../../../components/createDestinations/Email/utils/constants';
 import { ignoreEscape } from '../../../../../utils/helpers';
 import { getDataSourceQueryObj } from '../../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 const createEmailGroupContext = (emailGroups) => ({
   ctx: {
@@ -116,16 +117,16 @@ export default class ManageEmailGroups extends React.Component {
       if (!response.ok) {
         this.setState({ failedEmailGroups: true });
         notifications.toasts.addDanger({
-          title: `Failed to create email group: ${emailGroup.name}`,
-          text: `Reason: ${response.resp}`,
+          title: alertingFmt.failedToActionNamed('create', 'email group', emailGroup.name),
+          text: alertingFmt.reason(response.resp),
         });
       }
     } catch (err) {
-      console.error('Unable to create email group', err);
+      console.error(alertingI18n.Unable_to_create_email_group_e0ecc8fe36, err);
       this.setState({ failedEmailGroups: true });
       notifications.toasts.addDanger({
-        title: `Failed to create email group: ${emailGroup.name}`,
-        text: `Reason: ${err}`,
+        title: alertingFmt.failedToActionNamed('create', 'email group', emailGroup.name),
+        text: alertingFmt.reason(err),
       });
     }
   };
@@ -146,16 +147,16 @@ export default class ManageEmailGroups extends React.Component {
       if (!response.ok) {
         this.setState({ failedEmailGroups: true });
         notifications.toasts.addDanger({
-          title: `Failed to update email group: ${updatedEmailGroup.name}`,
-          text: `Reason: ${response.resp}`,
+          title: alertingFmt.failedToActionNamed('update', 'email group', updatedEmailGroup.name),
+          text: alertingFmt.reason(response.resp),
         });
       }
     } catch (err) {
-      console.error('Unable to update email group', err);
+      console.error(alertingI18n.Unable_to_update_email_group_fae6e356f3, err);
       this.setState({ failedEmailGroups: true });
       notifications.toasts.addDanger({
-        title: `Failed to update email group: ${updatedEmailGroup.name}`,
-        text: `Reason: ${err}`,
+        title: alertingFmt.failedToActionNamed('update', 'email group', updatedEmailGroup.name),
+        text: alertingFmt.reason(err),
       });
     }
   };
@@ -172,16 +173,16 @@ export default class ManageEmailGroups extends React.Component {
       if (!response.ok) {
         this.setState({ failedEmailGroups: true });
         notifications.toasts.addDanger({
-          title: `Failed to delete email group: ${emailGroup.name}`,
-          text: `Reason: ${respons.resp}`,
+          title: alertingFmt.failedToActionNamed('delete', 'email group', emailGroup.name),
+          text: alertingFmt.reason(respons.resp),
         });
       }
     } catch (err) {
-      console.err('Unable to delete email group', err);
+      console.err(alertingI18n.Unable_to_delete_email_group_064a53980d, err);
       this.setState({ failedEmailGroups: true });
       notifications.toasts.addDanger({
-        title: `Failed to delete email group: ${emailGroup.name}`,
-        text: `Reason: ${err}`,
+        title: alertingFmt.failedToActionNamed('delete', 'email group', emailGroup.name),
+        text: alertingFmt.reason(err),
       });
     }
   };
@@ -208,7 +209,7 @@ export default class ManageEmailGroups extends React.Component {
     // If there were no failures, show a success toast
     const { failedEmailGroups } = this.state;
     if (!failedEmailGroups) {
-      this.props.notifications.toasts.addSuccess('Successfully saved email groups');
+      this.props.notifications.toasts.addSuccess(alertingI18n.Successfully_saved_email_groups_b04d2a27fc);
     }
     this.setState({ failedEmailGroups: false });
   };
@@ -269,7 +270,7 @@ export default class ManageEmailGroups extends React.Component {
               onClose={ignoreEscape(onClickCancel)}
             >
               <EuiModalHeader>
-                <EuiModalHeaderTitle>Manage email groups</EuiModalHeaderTitle>
+                <EuiModalHeaderTitle>{alertingI18n.Manage_email_groups_2e5c3233d2}</EuiModalHeaderTitle>
               </EuiModalHeader>
 
               <EuiHorizontalRule margin="s" />
@@ -279,7 +280,7 @@ export default class ManageEmailGroups extends React.Component {
                   {(arrayHelpers) =>
                     !isEmailAllowed || loadingEmailGroups ? (
                       <div style={{ display: 'flex', justifyContent: 'center' }}>
-                        {isEmailAllowed ? 'Loading Email Groups...' : 'Email is disallowed'}
+                        {isEmailAllowed ? alertingI18n.Loading_Email_Groups_5615a667a8 : alertingI18n.Email_is_disallowed_47c6069e22}
                       </div>
                     ) : (
                       this.renderEmailGroups({ values, arrayHelpers })
@@ -294,7 +295,7 @@ export default class ManageEmailGroups extends React.Component {
                   <EuiModalFooter>
                     <EuiFlexGroup alignItems="center" justifyContent="flexEnd">
                       <EuiFlexItem grow={false}>
-                        <EuiSmallButtonEmpty onClick={onClickCancel}>Close</EuiSmallButtonEmpty>
+                        <EuiSmallButtonEmpty onClick={onClickCancel}>{alertingI18n.Close_bbfa773e5a}</EuiSmallButtonEmpty>
                       </EuiFlexItem>
                     </EuiFlexGroup>
                   </EuiModalFooter>

@@ -23,6 +23,7 @@ import { backendErrorNotification, titleTemplate } from '../../../../utils/helpe
 import { checkForError } from '../ConfigureActions/ConfigureActions';
 import { TRIGGER_TYPE } from '../CreateTrigger/utils/constants';
 import { getDataSourceId } from '../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 const NotificationConfigDialog = ({
   closeModal,
@@ -87,15 +88,15 @@ const NotificationConfigDialog = ({
       if (response.ok) {
         error = checkForError(response, error);
         if (!_.isEmpty(action.destination_id))
-          notifications.toasts.addSuccess(`Test message sent to "${action.name}."`);
+          notifications.toasts.addSuccess(alertingFmt.testMessageSent(action.name));
       }
       if (error || !response.ok) {
         const errorMessage = error == null ? response.resp : error;
-        console.error('There was an error trying to send test message', errorMessage);
+        console.error(alertingI18n.There_was_an_error_trying_to_send_test_m_4be3a45dfe, errorMessage);
         backendErrorNotification(notifications, 'send', 'test message', errorMessage);
       }
     } catch (err) {
-      console.error('There was an error trying to send test message', err);
+      console.error(alertingI18n.There_was_an_error_trying_to_send_test_m_4be3a45dfe, err);
     }
   };
 
@@ -112,11 +113,11 @@ const NotificationConfigDialog = ({
     <EuiModal onClose={() => clearConfig()}>
       <EuiModalHeader>
         <EuiModalHeaderTitle>
-          <h1>Configure notification</h1>
+          <h1>{alertingI18n.Configure_notification_a873766f78}</h1>
         </EuiModalHeaderTitle>
       </EuiModalHeader>
       <EuiModalBody>
-        {titleTemplate('Customize message')}
+        {titleTemplate(alertingI18n.Customize_message_b59753c3ae)}
 
         <EuiSpacer size={'m'} />
 
@@ -132,9 +133,9 @@ const NotificationConfigDialog = ({
         />
       </EuiModalBody>
       <EuiModalFooter>
-        <EuiSmallButton onClick={() => clearConfig()}>Cancel</EuiSmallButton>
+        <EuiSmallButton onClick={() => clearConfig()}>{alertingI18n.Cancel_77dfd2135f}</EuiSmallButton>
         <EuiSmallButton onClick={() => closeModal()} fill>
-          Update
+          {alertingI18n.update}
         </EuiSmallButton>
       </EuiModalFooter>
     </EuiModal>

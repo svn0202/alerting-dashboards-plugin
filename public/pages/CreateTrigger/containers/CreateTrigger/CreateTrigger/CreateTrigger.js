@@ -38,6 +38,7 @@ import { MONITOR_TYPE } from '../../../../../utils/constants';
 import { buildClusterMetricsRequest } from '../../../../CreateMonitor/components/ClusterMetricsMonitor/utils/clusterMetricsMonitorHelpers';
 import { getTimeZone } from '../../../utils/helper';
 import { getDataSourceQueryObj } from '../../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export const DEFAULT_CLOSED_STATES = {
   WHEN: false,
@@ -182,14 +183,11 @@ export default class CreateTrigger extends Component {
           <EuiCallOut
             title={
               <span>
-                Monitor <strong>{monitor.name}</strong> has been created. Add a trigger to this
-                monitor or{' '}
-                {
-                  <EuiLink style={{ textDecoration: 'underline' }} onClick={onCloseTrigger}>
-                    cancel
-                  </EuiLink>
-                }{' '}
-                to view monitor.
+                {alertingFmt.monitorCreatedAddTrigger(monitor.name)}{' '}
+                <EuiLink style={{ textDecoration: 'underline' }} onClick={onCloseTrigger}>
+                  {alertingI18n.cancelLower}
+                </EuiLink>{' '}
+                {alertingI18n.toViewMonitor}
               </span>
             }
             color="success"
@@ -288,7 +286,7 @@ export default class CreateTrigger extends Component {
       const dataTypes = getPathsPerDataType(mappings);
       this.setState({ dataTypes });
     } catch (err) {
-      console.error('There was an error getting mappings for query', err);
+      console.error(alertingI18n.There_was_an_error_getting_mappings_for__936ad40273, err);
     }
   }
 
@@ -313,7 +311,7 @@ export default class CreateTrigger extends Component {
           {({ values, handleSubmit, isSubmitting, errors, isValid }) => (
             <Fragment>
               <EuiTitle size="l">
-                <h1>{edit ? 'Edit' : 'Create'} trigger</h1>
+                <h1>{edit ? alertingI18n.Edit_trigger_a1b2c3d4e5 : alertingI18n.Create_trigger_e8ac3a805f}</h1>
               </EuiTitle>
               <EuiSpacer />
               {isBucketLevelMonitor ? (
@@ -372,11 +370,11 @@ export default class CreateTrigger extends Component {
               <EuiSpacer />
               <EuiFlexGroup alignItems="center" justifyContent="flexEnd">
                 <EuiFlexItem grow={false}>
-                  <EuiSmallButtonEmpty onClick={onCloseTrigger}>Cancel</EuiSmallButtonEmpty>
+                  <EuiSmallButtonEmpty onClick={onCloseTrigger}>{alertingI18n.Cancel_77dfd2135f}</EuiSmallButtonEmpty>
                 </EuiFlexItem>
                 <EuiFlexItem grow={false}>
                   <EuiSmallButton onClick={handleSubmit} isLoading={isSubmitting} fill>
-                    {edit ? 'Update' : 'Create'}
+                    {edit ? alertingI18n.update : alertingI18n.Create_6e157c5da4}
                   </EuiSmallButton>
                 </EuiFlexItem>
               </EuiFlexGroup>
@@ -386,8 +384,8 @@ export default class CreateTrigger extends Component {
                 isValid={isValid}
                 onSubmitError={() =>
                   this.props.notifications.toasts.addDanger({
-                    title: `Failed to ${edit ? 'update' : 'create'} the trigger`,
-                    text: 'Fix all highlighted error(s) before continuing.',
+                    title: alertingFmt.failedToActionObject(edit ? 'update' : 'create', 'trigger'),
+                    text: alertingI18n.Fix_all_highlighted_error_s_before_conti_74d4d3dbc8,
                   })
                 }
               />

@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { EuiCodeBlock, EuiCodeEditor, EuiSpacer, EuiText } from '@elastic/eui';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 const CONTEXT_VARIABLES = JSON.stringify(
   {
@@ -30,18 +31,15 @@ const triggerCondition = (context) => ({
   header: (
     <EuiText size="s">
       <h2>
-        <strong>Trigger condition</strong>
+        <strong>{alertingI18n.Trigger_condition_2a9d27bb33}</strong>
       </h2>
     </EuiText>
   ),
   body: (
     <div>
       <EuiText size="s">
-        <p>You have access to a "ctx" variable in your painless scripts</p>
-        <p>
-          Below shows a quick JSON example of what's available under the "ctx" variable along with
-          the actual results (where possible) for you to reference.
-        </p>
+        <p>{alertingI18n.You_have_access_to_a_ctx_variable_in_you_6880ec2dfd}</p>
+        <p>{alertingI18n.ctxJsonExample}</p>
       </EuiText>
 
       <EuiSpacer size="m" />

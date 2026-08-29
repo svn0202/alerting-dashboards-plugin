@@ -12,6 +12,7 @@ import 'brace/ext/language_tools';
 
 import { FormikCodeEditor } from '../../../../components/FormControls';
 import { isInvalid, hasError, validateExtractionQuery } from '../../../../utils/validate';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const ExtractionQuery = ({ isDarkMode, response }) => (
   <EuiFlexGroup>
@@ -21,7 +22,7 @@ const ExtractionQuery = ({ isDarkMode, response }) => (
         formRow
         fieldProps={{ validate: validateExtractionQuery }}
         rowProps={{
-          label: 'Define extraction query',
+          label: alertingI18n.Define_extraction_query_2afe065310,
           fullWidth: true,
           isInvalid,
           error: hasError,
@@ -42,7 +43,7 @@ const ExtractionQuery = ({ isDarkMode, response }) => (
       />
     </EuiFlexItem>
     <EuiFlexItem>
-      <EuiCompressedFormRow label="Extraction query response" fullWidth>
+      <EuiCompressedFormRow label={alertingI18n.Extraction_query_response_f9696761a7} fullWidth>
         <EuiCodeEditor
           mode="json"
           theme={isDarkMode ? 'sense-dark' : 'github'}

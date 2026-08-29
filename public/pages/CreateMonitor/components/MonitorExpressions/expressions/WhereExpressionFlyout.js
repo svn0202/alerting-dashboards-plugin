@@ -57,6 +57,7 @@ import {
 import { FORMIK_INITIAL_TRIGGER_VALUES } from '../../../../CreateTrigger/containers/CreateTrigger/utils/constants';
 import { inputLimitText } from '../../../../../utils/helpers';
 import IconToolTip from '../../../../../components/IconToolTip';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const propTypes = {
   formik: PropTypes.object.isRequired,
@@ -158,7 +159,7 @@ class WhereExpressionFlyout extends Component {
           />
         </EuiFlexItem>
         <EuiFlexItem grow={false}>
-          <EuiText textAlign="center">TO</EuiText>
+          <EuiText textAlign="center">{alertingI18n.toRange}</EuiText>
         </EuiFlexItem>
         <EuiFlexItem>
           <FormikFieldNumber
@@ -175,7 +176,7 @@ class WhereExpressionFlyout extends Component {
 
   renderValueField = (fieldType, fieldOperator) => {
     const { fieldPath = '' } = this.props;
-    const validationString = 'Please select a field value for the data filter.';
+    const validationString = alertingI18n.Please_select_a_field_value_for_the_data_f9bca2d69c;
     if (fieldType === DATA_TYPES.NUMBER) {
       return isRangeOperator(fieldOperator) ? (
         this.renderBetweenAnd()
@@ -185,7 +186,7 @@ class WhereExpressionFlyout extends Component {
           inputProps={{ onChange: this.handleChangeWrapper }}
           fieldProps={{ validate: requiredValidation(validationString) }}
           formRow
-          rowProps={{ label: 'Value', isInvalid: isInvalidWithoutTouch, error: hasError }}
+          rowProps={{ label: alertingI18n.Value_8dce170de2, isInvalid: isInvalidWithoutTouch, error: hasError }}
         />
       );
     } else if (fieldType === DATA_TYPES.BOOLEAN) {
@@ -194,7 +195,7 @@ class WhereExpressionFlyout extends Component {
           name={`${fieldPath}where.fieldValue`}
           fieldProps={{ validate: requiredValidation(validationString) }}
           formRow
-          rowProps={{ label: 'Value', isInvalid: isInvalidWithoutTouch, error: hasError }}
+          rowProps={{ label: alertingI18n.Value_8dce170de2, isInvalid: isInvalidWithoutTouch, error: hasError }}
           inputProps={{
             onChange: this.handleChangeWrapper,
             options: WHERE_BOOLEAN_FILTERS,
@@ -208,7 +209,7 @@ class WhereExpressionFlyout extends Component {
           name={`${fieldPath}where.fieldValue`}
           fieldProps={{ validate: requiredValidation(validationString) }}
           formRow
-          rowProps={{ label: 'Value', isInvalid: isInvalidWithoutTouch, error: hasError }}
+          rowProps={{ label: alertingI18n.Value_8dce170de2, isInvalid: isInvalidWithoutTouch, error: hasError }}
           inputProps={{ onChange: this.handleChangeWrapper, isInvalid }}
         />
       );
@@ -242,9 +243,9 @@ class WhereExpressionFlyout extends Component {
     const fieldOperators = useTriggerFieldOperators
       ? TRIGGER_COMPARISON_OPERATORS
       : getOperators(fieldType);
-    const whereFilterHeader = useTriggerFieldOperators ? 'Keyword filter' : 'Data filter';
+    const whereFilterHeader = useTriggerFieldOperators ? alertingI18n.Keyword_filter_38ada9f2a7 : alertingI18n.Data_filter_1d247fade5;
     const showAddButtonFlag = !getIsDataFilterActive({ formik, openedStates, fieldPath });
-    const validationString = 'Please select a field for the data filter.';
+    const validationString = alertingI18n.Please_select_a_field_for_the_data_filte_c9db8e2ac4;
     const inputs = (
       <EuiFlexGroup
         style={flyoutMode ? {} : { ...EXPRESSION_STYLE }}
@@ -258,12 +259,12 @@ class WhereExpressionFlyout extends Component {
                 formRow
                 fieldProps={{ validate: requiredValidation(validationString) }}
                 rowProps={{
-                  label: flyoutMode ? 'Field' : '',
+                  label: flyoutMode ? alertingI18n.Field_c326a4660b : '',
                   isInvalid: isInvalidWithoutTouch,
                   error: hasError,
                 }}
                 inputProps={{
-                  placeholder: 'Select a field',
+                  placeholder: alertingI18n.Select_a_field_fd6294adde,
                   options: indexFields,
                   onChange: this.handleFieldChange,
                   isClearable: false,
@@ -301,9 +302,9 @@ class WhereExpressionFlyout extends Component {
         iconSide="right"
         iconType="cross"
         iconOnClick={() => this.resetValues()}
-        iconOnClickAriaLabel="Remove filter"
+        iconOnClickAriaLabel={alertingI18n.Remove_filter_97f6a406e5}
         onClick={() => openExpression(Expressions.WHERE)}
-        onClickAriaLabel="Edit where filter"
+        onClickAriaLabel={alertingI18n.Edit_where_filter_9deda4845b}
       >
         {displayText(_.get(values, `${fieldPath}where`))}
       </EuiBadge>
@@ -322,14 +323,14 @@ class WhereExpressionFlyout extends Component {
           <>
             <EuiText size="xs">
               <strong>{whereFilterHeader}</strong>
-              <i> - optional </i>
+              <i> - {alertingI18n.optional} </i>
               <IconToolTip content={FILTERS_TOOLTIP_TEXT} iconType="questionInCircle" />
             </EuiText>
             <EuiSpacer size={'s'} />
 
             {showAddButtonFlag ? (
               <div>
-                <EuiText size={'xs'}>No filters defined.</EuiText>
+                <EuiText size={'xs'}>{alertingI18n.No_filters_defined_a296d296db}</EuiText>
               </div>
             ) : (
               <EuiPopover
@@ -341,11 +342,11 @@ class WhereExpressionFlyout extends Component {
                       iconSide="right"
                       iconType="cross"
                       iconOnClick={() => this.resetValues()}
-                      iconOnClickAriaLabel="Remove filter"
+                      iconOnClickAriaLabel={alertingI18n.Remove_filter_97f6a406e5}
                       onClick={() => {
                         openExpression(Expressions.WHERE);
                       }}
-                      onClickAriaLabel="Edit where filter"
+                      onClickAriaLabel={alertingI18n.Edit_where_filter_9deda4845b}
                     >
                       {displayText(_.get(values, `${fieldPath}where`))}
                     </EuiBadge>
@@ -370,7 +371,7 @@ class WhereExpressionFlyout extends Component {
             onClick={() => openExpression(Expressions.WHERE)}
             style={flyoutMode ? {} : { paddingTop: '5px' }}
           >
-            + Add filter
+            {alertingI18n.addFilterPlus}
           </EuiButtonEmpty>
         )}
         {!flyoutMode && (

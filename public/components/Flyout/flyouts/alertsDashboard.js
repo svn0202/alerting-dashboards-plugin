@@ -6,6 +6,7 @@
 import React from 'react';
 import { EuiFlexGroup, EuiSmallButtonIcon, EuiText, EuiFlexItem } from '@elastic/eui';
 import AlertsDashboardFlyoutComponent from './components/AlertsDashboardFlyoutComponent';
+import { alertingI18n, alertingFmt } from '../../../utils/alerting_i18n';
 
 const alertsDashboard = (payload) => {
   const { closeFlyout, trigger_name } = payload;
@@ -25,7 +26,7 @@ const alertsDashboard = (payload) => {
             size={'s'}
             data-test-subj={`alertsDashboardFlyout_header_${trigger_name}`}
           >
-            <h2>{`Alerts by ${trigger_name}`}</h2>
+            <h2>{alertingFmt.alertsByTrigger(trigger_name)}</h2>
           </EuiText>
         </EuiFlexItem>
         <EuiFlexItem grow={false}>

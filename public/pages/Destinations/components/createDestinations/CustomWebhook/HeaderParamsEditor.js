@@ -10,6 +10,7 @@ import AttributeEditor from '../../../../../components/AttributeEditor';
 import SubHeader from '../../../../../components/SubHeader';
 import { FormikFieldText } from '../../../../../components/FormControls';
 import { hasError, isInvalid, required } from '../../../../../utils/validate';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const handleRenderKeyField = (fieldName, index, isEnabled) => (
   <FormikFieldText
@@ -37,7 +38,7 @@ const handleRenderValueField = (fieldName, index, isEnabled) => (
       validate: required,
     }}
     rowProps={{
-      label: index === 0 ? 'Value' : null,
+      label: index === 0 ? alertingI18n.Value_8dce170de2 : null,
     }}
     inputProps={{
       isInvalid,
@@ -53,7 +54,7 @@ const propTypes = {
 };
 const HeaderParamsEditor = ({ type, headerParams }) => (
   <Fragment>
-    <SubHeader title={<h6>Header information</h6>} description={''} />
+    <SubHeader title={<h6>{alertingI18n.Header_information_f893bf5d62}</h6>} description={''} />
     <FieldArray name={`${type}.headerParams`} validateOnChange={true}>
       {(arrayHelpers) => (
         <AttributeEditor
@@ -61,8 +62,8 @@ const HeaderParamsEditor = ({ type, headerParams }) => (
           onRemove={(index) => index !== 0 && arrayHelpers.remove(index)}
           items={headerParams}
           name={`${type}.headerParams`}
-          addButtonText="Add header"
-          removeButtonText="Remove header"
+          addButtonText={alertingI18n.Add_header_d5a110d69b}
+          removeButtonText={alertingI18n.Remove_header_3e19869f4c}
           onRenderKeyField={handleRenderKeyField}
           onRenderValueField={handleRenderValueField}
           isEnabled={false}

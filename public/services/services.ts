@@ -15,6 +15,7 @@ import { NavigationPublicPluginStart } from '../../../../src/plugins/navigation/
 import { ContentManagementPluginStart } from '../../../../src/plugins/content_management/public';
 import { createNullableGetterSetter } from './utils/helper';
 import { AssistantSetup, AssistantPublicPluginStart } from '../types';
+import { alertingI18n } from '../utils/alerting_i18n';
 
 const ServicesContext = createContext<BrowserServices | null>(null);
 
@@ -45,7 +46,7 @@ export const [getOverlays, setOverlays] =
 
 export const [getQueryService, setQueryService] = createGetterSetter<
   DataPublicPluginStart['query']
-  >('Query');
+  >(alertingI18n.Query_a618b4be8d);
 
 export const [getSavedObjectsClient, setSavedObjectsClient] =
   createGetterSetter<CoreStart['savedObjects']['client']>('SavedObjectsClient');

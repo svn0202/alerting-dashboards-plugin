@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import _ from 'lodash';
 import { EuiPopover, EuiBadge, EuiPopoverTitle, EuiSpacer } from '@elastic/eui';
 import MetricPopover from './MetricPopover';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 export default function MetricItem(
   { arrayHelpers, fieldOptions, expressionWidth, aggregation, index, flyoutMode } = this.props
@@ -47,11 +48,11 @@ export default function MetricItem(
             iconSide="right"
             iconType="cross"
             iconOnClick={() => arrayHelpers.remove(index)}
-            iconOnClickAriaLabel="Remove metric"
+            iconOnClickAriaLabel={alertingI18n.Remove_metric_f8e99500b4}
             onClick={() => {
               setIsPopoverOpen(true);
             }}
-            onClickAriaLabel="Edit metric"
+            onClickAriaLabel={alertingI18n.Edit_metric_611caf78ae}
           >
             {aggregation.aggregationType.toUpperCase()} OF {aggregation.fieldName}
           </EuiBadge>
@@ -64,7 +65,7 @@ export default function MetricItem(
       withTitle
       anchorPosition="downLeft"
     >
-      <EuiPopoverTitle> ADD METRIC </EuiPopoverTitle>
+      <EuiPopoverTitle> {alertingI18n.addMetric} </EuiPopoverTitle>
       <MetricPopover
         options={fieldOptions}
         closePopover={closePopover}

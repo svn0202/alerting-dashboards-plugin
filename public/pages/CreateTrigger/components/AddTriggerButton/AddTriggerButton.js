@@ -13,6 +13,7 @@ import {
 import EnhancedAccordion from '../../../../components/FeatureAnywhereContextMenu/EnhancedAccordion';
 import { getInitialTriggerValues } from './utils';
 import { MONITOR_TYPE } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const AddTriggerButton = ({
   arrayHelpers,
@@ -25,8 +26,8 @@ const AddTriggerButton = ({
   const triggers = _.get(arrayHelpers, 'form.values.triggerDefinitions', []);
   const buttonText =
     _.get(arrayHelpers, 'form.values.triggerDefinitions', []).length === 0
-      ? 'Add trigger'
-      : 'Add another trigger';
+      ? alertingI18n.Add_trigger_4e63e68a14
+      : alertingI18n.Add_another_trigger_b4759b823e;
   const onClick = () => {
     const monitorType = _.get(arrayHelpers, 'form.values.monitor_type', MONITOR_TYPE.QUERY_LEVEL);
     const values = getInitialTriggerValues({ script, flyoutMode, triggers, monitorType });
@@ -46,7 +47,7 @@ const AddTriggerButton = ({
           isButton: true,
           iconType: 'plusInCircle',
           onToggle: onClick,
-          title: 'Add trigger',
+          title: alertingI18n.Add_trigger_4e63e68a14,
         }}
       />
     );

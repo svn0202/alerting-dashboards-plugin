@@ -14,6 +14,7 @@ import {
   EuiCompressedSelect,
 } from '@elastic/eui';
 import { AND_OR_CONDITION_OPTIONS, THRESHOLD_ENUM_OPTIONS } from '../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const Expressions = { THRESHOLD: 'THRESHOLD' };
 
@@ -106,7 +107,7 @@ class BucketLevelTriggerExpression extends Component {
           <Field name={valueFieldName}>
             {({ field, form: { touched, errors } }) => (
               <EuiCompressedFormRow
-                label={isFirstCondition ? 'Value' : null}
+                label={isFirstCondition ? alertingI18n.Value_8dce170de2 : null}
                 isInvalid={touched.thresholdValue && !!errors.thresholdValue}
                 error={errors.thresholdValue}
               >
@@ -123,7 +124,7 @@ class BucketLevelTriggerExpression extends Component {
                 arrayHelpers.remove(index);
               }}
             >
-              Remove condition
+              {alertingI18n.removeCondition}
             </EuiSmallButton>
           </EuiFlexItem>
         ) : null}

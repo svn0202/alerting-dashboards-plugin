@@ -7,6 +7,7 @@ import React from 'react';
 import _ from 'lodash';
 import { EuiButtonEmpty } from '@elastic/eui';
 import { FORMIK_INITIAL_TRIGGER_CONDITION_VALUES } from '../../containers/CreateTrigger/utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const AddTriggerConditionButton = ({ arrayHelpers, disabled }) => {
   return (
@@ -16,7 +17,7 @@ const AddTriggerConditionButton = ({ arrayHelpers, disabled }) => {
       size={'xs'}
       data-test-subj="addTriggerConditionButton"
     >
-      + Add condition
+      {alertingI18n.addConditionPlus}
     </EuiButtonEmpty>
   );
 };

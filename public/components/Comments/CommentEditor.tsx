@@ -9,6 +9,7 @@ import {
   EuiFlexItem,
   EuiSmallButton
 } from "@elastic/eui";
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 export interface CommentEditorProps {
   isLoading: boolean;
@@ -36,13 +37,13 @@ export const CommentEditor: React.FC<CommentEditorProps> = ({
         {onCancel && (
           <EuiFlexItem grow={false}>
             <EuiSmallButton onClick={onCancel}>
-              Cancel
+              {alertingI18n.Cancel_77dfd2135f}
             </EuiSmallButton>
           </EuiFlexItem>
         )}
         <EuiFlexItem grow={false}>
           <EuiSmallButton onClick={onSave} color="primary" isLoading={isLoading} disabled={saveDisabled} fill>
-            Save
+            {alertingI18n.Save_efc007a393}
           </EuiSmallButton>
         </EuiFlexItem>
       </EuiFlexGroup>

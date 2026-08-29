@@ -32,6 +32,7 @@ import { BehaviorSubject } from 'rxjs';
 import { dataSourceObservable } from './pages/utils/constants';
 import { ContentManagementPluginStart } from '../../../src/plugins/content_management/public';
 import { registerAlertsCard } from './utils/helpers';
+import { alertingI18n } from './utils/alerting_i18n';
 
 declare module '../../../src/plugins/ui_actions/public' {
   export interface ActionContextMapping {
@@ -88,11 +89,11 @@ export class AlertingPlugin implements Plugin<void, AlertingStart, AlertingSetup
     };
     core.application.register({
       id: PLUGIN_NAME,
-      title: 'Alerting',
-      description: 'OpenSearch Dashboards Alerting Plugin',
+      title: alertingI18n.Alerting_60c76bdbb8,
+      description: alertingI18n.pluginDescription,
       category: {
         id: 'opensearch',
-        label: 'OpenSearch Plugins',
+        label: alertingI18n.opensearchPlugins,
         order: 2000,
       },
       order: 4000,
@@ -132,7 +133,7 @@ export class AlertingPlugin implements Plugin<void, AlertingStart, AlertingSetup
       // channels route
       core.application.register({
         id: ALERTS_NAV_ID,
-        title: 'Alerts',
+        title: alertingI18n.Alerts_d0efe0b2c7,
         order: 9070,
         category: DEFAULT_APP_CATEGORIES.detect,
         updater$: this.appStateUpdater,
@@ -143,7 +144,7 @@ export class AlertingPlugin implements Plugin<void, AlertingStart, AlertingSetup
 
       core.application.register({
         id: MONITORS_NAV_ID,
-        title: 'Monitors',
+        title: alertingI18n.Monitors_08cc506800,
         order: 9070,
         category: DEFAULT_APP_CATEGORIES.detect,
         updater$: this.appStateUpdater,
@@ -154,7 +155,7 @@ export class AlertingPlugin implements Plugin<void, AlertingStart, AlertingSetup
 
       core.application.register({
         id: DESTINATIONS_NAV_ID,
-        title: 'Destinations',
+        title: alertingI18n.Destinations_0fc66bc436,
         order: 9070,
         category: DEFAULT_APP_CATEGORIES.detect,
         updater$: this.appStateUpdater,

@@ -25,6 +25,7 @@ import {
   getDataSourceId,
 } from '../../../utils/helpers';
 import { getUseUpdatedUx } from '../../../../services';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const MAX_MONITOR_COUNT = 1000;
 
@@ -79,29 +80,29 @@ export default class Monitors extends Component {
     this.columns = [
       ...staticColumns,
       {
-        name: 'Actions',
+        name: alertingI18n.Actions_c3cd636a58,
         width: '60px',
         actions: [
           {
-            name: 'Acknowledge',
-            description: 'Acknowledge this Monitor',
+            name: alertingI18n.Acknowledge_9beb96dac8,
+            description: alertingI18n.Acknowledge_this_Monitor_54386ac630,
             onClick: this.onClickAcknowledge,
           },
           {
-            name: 'Enable',
-            description: 'Enable this Monitor',
+            name: alertingI18n.Enable_20063ad905,
+            description: alertingI18n.Enable_this_Monitor_cbde63af42,
             onClick: this.onClickEnable,
             available: (item) => !item.enabled,
           },
           {
-            name: 'Disable',
-            description: 'Disable this Monitor',
+            name: alertingI18n.Disable_9a7d4e0687,
+            description: alertingI18n.Disable_this_Monitor_18b0c9c9dc,
             onClick: this.onClickDisable,
             available: (item) => item.enabled,
           },
           {
-            name: 'Delete',
-            description: 'Delete this Monitor',
+            name: alertingI18n.Delete_f6fdbe48dc,
+            description: alertingI18n.Delete_this_Monitor_9c77bee79f,
             onClick: this.onClickDelete,
           },
         ],
@@ -465,7 +466,7 @@ export default class Monitors extends Component {
         <ContentPanel
           actions={useUpdatedUx ? undefined : monitorActions}
           bodyStyles={{ padding: 'initial' }}
-          title={useUpdatedUx ? undefined : 'Monitors'}
+          title={useUpdatedUx ? undefined : alertingI18n.Monitors_08cc506800}
           panelOptions={{ hideTitleBorder: useUpdatedUx }}
           panelStyles={{ padding: useUpdatedUx && totalMonitors < 1 ? '16px 16px 0px' : '16px' }}
         >

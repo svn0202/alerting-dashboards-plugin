@@ -16,9 +16,10 @@ import { validateTriggerName } from '../DefineTrigger/utils/validation';
 import { FORMIK_COMPOSITE_INITIAL_TRIGGER_VALUES } from '../CreateTrigger/utils/constants';
 import { titleTemplate } from '../../../../utils/helpers';
 import { SEVERITY_OPTIONS } from '../../../../utils/constants';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const defaultRowProps = {
-  label: titleTemplate('Trigger name'),
+  label: titleTemplate(alertingI18n.Trigger_name_04922bb199),
   style: { paddingLeft: '10px' },
   isInvalid,
   error: hasError,
@@ -31,7 +32,7 @@ const selectFieldProps = {
 };
 
 const selectRowProps = {
-  label: 'Severity level',
+  label: alertingI18n.Severity_level_51858535ec,
   style: { paddingLeft: '10px', marginTop: '0px' },
   isInvalid,
   error: hasError,
@@ -61,7 +62,7 @@ class DefineCompositeLevelTrigger extends Component {
     } = this.props;
 
     const formikFieldPath = `triggerDefinitions[${triggerIndex}].`;
-    const triggerName = _.get(values, `${formikFieldPath}name`, 'Trigger');
+    const triggerName = _.get(values, `${formikFieldPath}name`, alertingI18n.Trigger_d3f06a581b);
     const triggerDefinitions = _.get(values, 'triggerDefinitions', []);
     !triggerDefinitions.length &&
       _.set(values, 'triggerDefinitions', [
@@ -91,7 +92,7 @@ class DefineCompositeLevelTrigger extends Component {
             }}
             size={'s'}
           >
-            Remove trigger
+            {alertingI18n.removeTrigger}
           </EuiButton>
         }
         style={{ paddingBottom: '15px', paddingTop: '10px' }}
@@ -126,8 +127,8 @@ class DefineCompositeLevelTrigger extends Component {
             formikFieldPath={formikFieldPath}
             formikFieldName={`triggerConditions`}
             label={titleTemplate(
-              'Trigger condition',
-              'When selected monitors meet the specified conditions for alert generation, the composite monitor triggers its own alert.'
+              alertingI18n.Trigger_condition_2a9d27bb33,
+              alertingI18n.When_selected_monitors_meet_the_specifie_527fd0fd1a
             )}
             values={values}
             touched={touched}
@@ -137,7 +138,7 @@ class DefineCompositeLevelTrigger extends Component {
 
           <EuiSpacer size={'l'} />
 
-          {titleTemplate('Alert severity')}
+          {titleTemplate(alertingI18n.Alert_severity_5d326e5531)}
           <FormikSelect
             name={`${formikFieldPath}severity`}
             formRow

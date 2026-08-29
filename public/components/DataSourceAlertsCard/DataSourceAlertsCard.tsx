@@ -12,6 +12,7 @@ import { renderTime } from "../../pages/Dashboard/utils/tableUtils";
 import { ALERTS_NAV_ID, MONITORS_NAV_ID } from "../../../utils/constants";
 import { APP_PATH, DEFAULT_EMPTY_DATA } from "../../utils/constants";
 import { dataSourceEnabled, getURL } from "../../pages/utils/helpers.js";
+import { alertingI18n } from '../../utils/alerting_i18n';
 
 export interface DataSourceAlertsCardProps {
   getDataSourceMenu?: DataSourceManagementPluginSetup['ui']['getDataSourceMenu'];
@@ -89,7 +90,7 @@ export const DataSourceAlertsCard: React.FC<DataSourceAlertsCardProps> =  ({ get
       <>
         <EuiFlexGroup gutterSize="s" justifyContent="flexStart" alignItems="center">
           <EuiFlexItem grow={false}>
-            <EuiText size="s" color="subdued">Monitor:</EuiText>
+            <EuiText size="s" color="subdued">{alertingI18n.Monitor_463c1f2da0}</EuiText>
           </EuiFlexItem>
           <EuiFlexItem grow={false} style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
             <EuiText size="m" style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{monitorName}</EuiText>
@@ -117,7 +118,7 @@ export const DataSourceAlertsCard: React.FC<DataSourceAlertsCardProps> =  ({ get
                 <EuiFlexItem grow={false}>
                   <EuiTitle size="s">
                     <h3>
-                      Recent alerts
+                      {alertingI18n.recentAlerts}
                     </h3>
                   </EuiTitle>
                 </EuiFlexItem>
@@ -149,8 +150,8 @@ export const DataSourceAlertsCard: React.FC<DataSourceAlertsCardProps> =  ({ get
                 <EuiEmptyPrompt
                   body={(
                     <EuiText>
-                      <div>There are no existing alerts.</div>
-                      <EuiLink target="_blank" href={`${MONITORS_NAV_ID}#${APP_PATH.CREATE_MONITOR}`}>Create</EuiLink> a monitor to add triggers and actions.
+                      <div>{alertingI18n.There_are_no_existing_alerts_5eb76153f5}</div>
+                      <EuiLink target="_blank" href={`${MONITORS_NAV_ID}#${APP_PATH.CREATE_MONITOR}`}>{alertingI18n.Create_6e157c5da4}</EuiLink> {alertingI18n.aMonitorToAddTriggers}
                     </EuiText>
                   )}
                 />
@@ -159,7 +160,7 @@ export const DataSourceAlertsCard: React.FC<DataSourceAlertsCardProps> =  ({ get
           </EuiFlexGroup>
         </EuiFlexItem>
         <EuiFlexItem grow={false}>
-          <EuiLink href={getApplication().getUrlForApp(ALERTS_NAV_ID, { path: '#/dashboard' })}><EuiText size="s" className="eui-displayInline">View all</EuiText></EuiLink>
+          <EuiLink href={getApplication().getUrlForApp(ALERTS_NAV_ID, { path: '#/dashboard' })}><EuiText size="s" className="eui-displayInline">{alertingI18n.View_all_931e1a4b15}</EuiText></EuiLink>
         </EuiFlexItem>
       </EuiFlexGroup>
     </EuiPanel>

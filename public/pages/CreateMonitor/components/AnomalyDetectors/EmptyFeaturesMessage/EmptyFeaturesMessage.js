@@ -10,6 +10,7 @@ import {
   OPENSEARCH_DASHBOARDS_AD_PLUGIN,
   PREVIEW_ERROR_TYPE,
 } from '../../../../../utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 /**
  *
@@ -21,9 +22,9 @@ import {
 function getErrorMsg(errorType, err, isHCDetector) {
   switch (errorType) {
     case PREVIEW_ERROR_TYPE.NO_FEATURE:
-      return 'No features have been added to this anomaly detector. A feature is a metric that is used for anomaly detection. A detector can discover anomalies across one or more features.';
+      return alertingI18n.noFeaturesAdded;
     case PREVIEW_ERROR_TYPE.NO_ENABLED_FEATURES:
-      return 'No features have been enabled in this anomaly detector. A feature is a metric that is used for anomaly detection. A detector can discover anomalies across one or more features.';
+      return alertingI18n.noFeaturesEnabled;
     default:
       console.log('We only deal with feature related error type in this page: ' + errorType);
       return '';
@@ -40,7 +41,7 @@ const ActionUI = ({ errorType, detectorId }) => {
           href={`${OPENSEARCH_DASHBOARDS_AD_PLUGIN}#/detectors/${detectorId}/features`}
           target="_blank"
         >
-          Add Feature
+          {alertingI18n.addFeature}
         </EuiSmallButton>
       );
     case PREVIEW_ERROR_TYPE.NO_ENABLED_FEATURES:
@@ -50,7 +51,7 @@ const ActionUI = ({ errorType, detectorId }) => {
           href={`${OPENSEARCH_DASHBOARDS_AD_PLUGIN}#/detectors/${detectorId}/features`}
           target="_blank"
         >
-          Enable Feature
+          {alertingI18n.enableFeature}
         </EuiSmallButton>
       );
     default:

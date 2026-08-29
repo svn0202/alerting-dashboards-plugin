@@ -16,6 +16,7 @@ import {
 import TriggerNotificationsContent from './TriggerNotificationsContent';
 import { MAX_CHANNELS_RESULT_SIZE, OS_NOTIFICATION_PLUGIN } from '../../../../utils/constants';
 import { titleTemplate } from '../../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 const TriggerNotifications = ({
   httpClient,
@@ -110,17 +111,17 @@ const TriggerNotifications = ({
             <>
               {actionIndex > 0 && <EuiHorizontalRule margin={'s'} />}
               <EuiAccordion
-                title={`Notification ${actionIndex + 1}`}
+                title={alertingFmt.notificationN(actionIndex + 1)}
                 key={`notification-accordion-${triggerIndex}-${actionIndex}`}
                 id={`notification-accordion-${triggerIndex}-${actionIndex}`}
                 initialIsOpen={!actionIndex}
-                buttonContent={<EuiText>{`Notification ${actionIndex + 1}`}</EuiText>}
+                buttonContent={<EuiText>{alertingFmt.notificationN(actionIndex + 1)}</EuiText>}
                 paddingSize={'s'}
                 extraAction={
-                  <EuiToolTip content={'Remove notification'}>
+                  <EuiToolTip content={alertingI18n.Remove_notification_d849299f43}>
                     <EuiButtonIcon
                       color={'danger'}
-                      aria-label={'Delete notification'}
+                      aria-label={alertingI18n.Delete_notification_ec4f0cae37}
                       iconType={'trash'}
                       onClick={() => onRemoveNotification(actionIndex)}
                       size={'s'}
@@ -144,7 +145,7 @@ const TriggerNotifications = ({
           ))
         : null}
       {actions.length ? <EuiHorizontalRule margin={'s'} /> : null}
-      <EuiSmallButton onClick={() => onAddNotification()}>Add notification</EuiSmallButton>
+      <EuiSmallButton onClick={() => onAddNotification()}>{alertingI18n.Add_notification_cbf17f5571}</EuiSmallButton>
     </Fragment>
   );
 };

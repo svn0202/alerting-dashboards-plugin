@@ -3,12 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 export const weekdays = [
-  { abbr: 'mon', full: 'Monday' },
-  { abbr: 'tue', full: 'Tuesday' },
-  { abbr: 'wed', full: 'Wednesday' },
-  { abbr: 'thu', full: 'Thursday' },
-  { abbr: 'fri', full: 'Friday' },
-  { abbr: 'sat', full: 'Saturday' },
-  { abbr: 'sun', full: 'Sunday' },
+  { abbr: 'mon', full: alertingI18n.monday },
+  { abbr: 'tue', full: alertingI18n.tuesday },
+  { abbr: 'wed', full: alertingI18n.wednesday },
+  { abbr: 'thu', full: alertingI18n.thursday },
+  { abbr: 'fri', full: alertingI18n.friday },
+  { abbr: 'sat', full: alertingI18n.saturday },
+  { abbr: 'sun', full: alertingI18n.sunday },
 ];

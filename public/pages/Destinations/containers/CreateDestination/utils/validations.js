@@ -6,6 +6,7 @@
 import _ from 'lodash';
 import { getAllowList } from '../../../utils/helpers';
 import { getDataSourceId } from '../../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export const validateDestinationName = (httpClient, destinationToEdit) => async (value) => {
   try {
@@ -18,15 +19,15 @@ export const validateDestinationName = (httpClient, destinationToEdit) => async 
       },
     });
     if (_.get(response, 'totalDestinations', 0)) {
-      if (!destinationToEdit) return 'Destination name is already used';
+      if (!destinationToEdit) return alertingI18n.Destination_name_is_already_used_d7e96c8f42;
       if (destinationToEdit && destinationToEdit.name !== value) {
-        return 'Destination name is already used';
+        return alertingI18n.Destination_name_is_already_used_d7e96c8f42;
       }
     }
     // TODO: Handle the situation that destinations with a same name can be created when user don't have the permission of 'cluster:admin/opendistro/alerting/monitor/search'
   } catch (err) {
     if (typeof err === 'string') return err;
-    return 'There was a problem validating destination name. Please try again.';
+    return alertingI18n.There_was_a_problem_validating_destinati_411b8ed161;
   }
 };
 
@@ -37,6 +38,6 @@ export const validateDestinationType = (httpClient) => async (value) => {
   if (allowList.length === 0) {
     return 'To select a type of destination, contact your administrator to obtain the following required permission for at least one of your Security role(s): cluster:monitor/state';
   } else if (!allowList.includes(value)) {
-    return `Destination type [${value}] is disallowed`;
+    return alertingFmt.destinationTypeDisallowed(value);
   }
 };

@@ -5,6 +5,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { FormikCodeEditor } from '../../../../../components/FormControls';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const MonitorsEditor = ({ values, isDarkMode, errors }) => {
   const codeFieldName = 'associatedMonitorsEditor';
@@ -28,7 +29,7 @@ const MonitorsEditor = ({ values, isDarkMode, errors }) => {
       const code = JSON.parse(codeValue); // test the code before setting it to formik
       form.setFieldValue(formikValueName, code);
     } catch (e) {
-      console.error('Invalid json.');
+      console.error(alertingI18n.Invalid_json_57f5ef7473);
     }
   };
 
@@ -51,10 +52,10 @@ const MonitorsEditor = ({ values, isDarkMode, errors }) => {
     try {
       const json = JSON.parse(value);
       if (!json.sequence?.delegates?.length || json.sequence?.delegates?.length < 2) {
-        return 'Delegates list can not be empty or have less then two associated monitors.';
+        return alertingI18n.Delegates_list_can_not_be_empty_or_have__3fe8487bc1;
       }
     } catch (e) {
-      return 'Invalid json.';
+      return alertingI18n.Invalid_json_57f5ef7473;
     }
   };
 
@@ -66,7 +67,7 @@ const MonitorsEditor = ({ values, isDarkMode, errors }) => {
         validate: validate,
       }}
       rowProps={{
-        label: 'Define workflow',
+        label: alertingI18n.Define_workflow_2e1f213959,
         fullWidth: true,
         isInvalid: (name, form) => form.touched[codeFieldName] && isInvalid(name, form),
         error: hasError,

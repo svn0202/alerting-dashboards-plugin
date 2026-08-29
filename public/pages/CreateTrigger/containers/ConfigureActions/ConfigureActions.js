@@ -22,6 +22,7 @@ import { formikToTrigger } from '../CreateTrigger/utils/formikToTrigger';
 import { getChannelOptions, toChannelType } from '../../utils/helper';
 import { getInitialActionValues } from '../../components/AddActionButton/utils';
 import { getDataSourceId } from '../../../utils/helpers';
+import { alertingI18n, alertingFmt } from '../../../../utils/alerting_i18n';
 
 const createActionContext = (context, action) => {
   let trigger = context.trigger;
@@ -285,16 +286,16 @@ class ConfigureActions extends React.Component {
             _.find(flattenedDestinations, { value: action.destination_id }),
             'label'
           );
-          notifications.toasts.addSuccess(`Test message sent to "${destinationName}."`);
+          notifications.toasts.addSuccess(alertingFmt.testMessageSent(destinationName));
         }
       }
       if (error || !response.ok) {
         const errorMessage = error == null ? response.resp : error;
-        console.error('There was an error trying to send test message', errorMessage);
+        console.error(alertingI18n.There_was_an_error_trying_to_send_test_m_4be3a45dfe, errorMessage);
         backendErrorNotification(notifications, 'send', 'test message', errorMessage);
       }
     } catch (err) {
-      console.error('There was an error trying to send test message', err);
+      console.error(alertingI18n.There_was_an_error_trying_to_send_test_m_4be3a45dfe, err);
     }
   };
 
@@ -382,10 +383,10 @@ class ConfigureActions extends React.Component {
         {!flyoutMode && (
           <>
             <EuiText>
-              <h4>{`Actions (${numActions})`}</h4>
+              <h4>{alertingFmt.actionsCount(numActions)}</h4>
             </EuiText>
             <EuiText color={'subdued'} size={'xs'} style={{ paddingBottom: '5px' }}>
-              Define actions when trigger conditions are met.
+              {alertingI18n.defineActionsWhenTriggered}
             </EuiText>
           </>
         )}
@@ -396,7 +397,7 @@ class ConfigureActions extends React.Component {
           hasBorder={!flyoutMode}
         >
           {!flyoutMode && loadingDestinations && numActions < 1 ? (
-            <div style={{ display: 'flex', justifyContent: 'center' }}>Loading Destinations...</div>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>{alertingI18n.Loading_Destinations_35a9e930d3}</div>
           ) : (
             <>
               {this.renderActions(arrayHelpers)}

@@ -6,6 +6,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { EuiEmptyPrompt, EuiText } from '@elastic/eui';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const EmptyDetectorMessage = (props) => (
   <div
@@ -23,7 +24,7 @@ const EmptyDetectorMessage = (props) => (
   >
     <EuiEmptyPrompt
       style={{ maxWidth: '45em' }}
-      body={<EuiText>You must specify a detector.</EuiText>}
+      body={<EuiText>{alertingI18n.You_must_specify_a_detector_4a3d6c2ce9}</EuiText>}
     />
   </div>
 );

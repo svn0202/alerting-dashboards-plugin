@@ -9,6 +9,7 @@ import { FormikComboBox, FormikFieldText } from '../../../../../components/FormC
 import { isInvalid, hasError } from '../../../../../utils/validate';
 import { validateEmailGroupEmails, validateEmailGroupName } from './utils/validate';
 import { STATE } from './utils/constants';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const onEmailGroupChange = (index, emailGroup, arrayHelpers) => {
   // Checking for id here since new email groups should not be marked as updated
@@ -33,16 +34,17 @@ const onCreateOption = (fieldName, value, selectedOptions, setFieldValue) => {
 const EmailGroup = ({ emailGroup, emailOptions, arrayHelpers, context, index, onDelete }) => {
   const { name } = emailGroup;
   return (
-    <EuiAccordion id={name} buttonContent={!name ? 'New email group' : name} paddingSize="l">
+    <EuiAccordion id={name} buttonContent={!name ? alertingI18n.New_email_group_de27451ab2 : name} paddingSize="l">
       <FormikFieldText
         name={`emailGroups.${index}.name`}
         formRow
         fieldProps={{ validate: validateEmailGroupName(context.ctx.emailGroups) }}
         rowProps={{
-          label: 'Email group name',
-          helpText:
-            'A unique and descriptive name that is easy to search. ' +
-            'Valid characters are upper and lowercase a-z, 0-9, _ (underscore) and - (hyphen).',
+          label: alertingI18n.Email_group_name_be4e999481,
+            helpText:
+              alertingI18n.uniqueDescriptiveName +
+              ' ' +
+              alertingI18n.Valid_characters_are_upper_and_lowercase_dc4a58f12d,
           style: { padding: '10px 0px' },
           isInvalid,
           error: hasError,
@@ -61,13 +63,13 @@ const EmailGroup = ({ emailGroup, emailOptions, arrayHelpers, context, index, on
         formRow
         fieldProps={{ validate: validateEmailGroupEmails }}
         rowProps={{
-          label: 'Emails',
-          helpText: 'Search for previously used email addresses or type in new ones.',
+          label: alertingI18n.Emails_4735583939,
+          helpText: alertingI18n.Search_for_previously_used_email_address_ae12e91bbd,
           isInvalid,
           error: hasError,
         }}
         inputProps={{
-          placeholder: 'Email addresses',
+          placeholder: alertingI18n.Email_addresses_50e2fdcd26,
           options: emailOptions,
           onChange: (options, field, form) => {
             form.setFieldValue(`emailGroups.${index}.emails`, options);

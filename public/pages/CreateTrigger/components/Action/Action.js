@@ -35,6 +35,7 @@ import {
 import NotificationsCallOut from '../NotificationsCallOut';
 import MinimalAccordion from '../../../../components/FeatureAnywhereContextMenu/MinimalAccordion';
 import { getManageChannelsUrl } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const Action = ({
   action,
@@ -129,12 +130,12 @@ const Action = ({
               formRow
               fieldProps={{ validate: validateDestination(flattenedDestinations, flyoutMode) }}
               rowProps={{
-                label: 'Channels',
+                label: alertingI18n.Channels_18e03e2a37,
                 isInvalid,
                 error: hasError,
               }}
               inputProps={{
-                placeholder: 'Select channel to notify',
+                placeholder: alertingI18n.Select_channel_to_notify_bfa7677a5e,
                 options: destinations,
                 selectedOptions: selectedDestination,
                 isDisabled: !hasNotificationPlugin,
@@ -173,7 +174,7 @@ const Action = ({
               iconSide="right"
               onClick={() => window.open(getManageChannelsUrl())}
             >
-              Manage channels
+              {alertingI18n.manageChannels}
             </ManageButton>
           </EuiFlexItem>
         </EuiFlexGroup>
@@ -200,7 +201,7 @@ const Action = ({
                   <EuiSmallButtonIcon
                     iconType="trash"
                     color="text"
-                    aria-label={`Delete Notification`}
+                    aria-label={alertingI18n.Delete_notification_ec4f0cae37}
                     onClick={onDelete}
                   />
                 ),
@@ -219,7 +220,7 @@ const Action = ({
                 ),
                 extraAction: (
                   <EuiButton color={'danger'} onClick={onDelete} size={'s'}>
-                    Remove action
+                    {alertingI18n.removeAction}
                   </EuiButton>
                 ),
                 paddingSize: 's',
@@ -240,13 +241,13 @@ const Action = ({
                     validate: validateActionName(context.ctx.monitor, context.ctx.trigger),
                   }}
                   rowProps={{
-                    label: 'Action name',
-                    helpText: 'Names can only contain letters, numbers, and special characters',
+                    label: alertingI18n.Action_name_8d53815554,
+                    helpText: alertingI18n.Names_can_only_contain_letters_numbers_a_f384ba9442,
                     isInvalid,
                     error: hasError,
                   }}
                   inputProps={{
-                    placeholder: 'Enter action name',
+                    placeholder: alertingI18n.Enter_action_name_1c62ab3f34,
                     isInvalid,
                   }}
                 />
@@ -269,13 +270,13 @@ const Action = ({
             {flyoutMode && !isInitialLoading && (
               <>
                 <EuiSmallButtonEmpty iconType="pencil" iconSide="left" onClick={onConfigureOpen}>
-                  Configure notification
+                  {alertingI18n.Configure_notification_a873766f78}
                 </EuiSmallButtonEmpty>
                 {isConfigureOpen && (
                   <EuiModal onClose={onConfigureCancel}>
                     <EuiModalHeader>
                       <EuiModalHeaderTitle>
-                        <h1>Configure notification</h1>
+                        <h1>{alertingI18n.Configure_notification_a873766f78}</h1>
                       </EuiModalHeaderTitle>
                     </EuiModalHeader>
                     <EuiModalBody>
@@ -290,9 +291,9 @@ const Action = ({
                       />
                     </EuiModalBody>
                     <EuiModalFooter>
-                      <EuiSmallButton onClick={onConfigureCancel}>Cancel</EuiSmallButton>
+                      <EuiSmallButton onClick={onConfigureCancel}>{alertingI18n.Cancel_77dfd2135f}</EuiSmallButton>
                       <EuiSmallButton onClick={onConfigureUpdate} fill>
-                        Update
+                        {alertingI18n.update}
                       </EuiSmallButton>
                     </EuiModalFooter>
                   </EuiModal>

@@ -11,6 +11,7 @@ import getOverviewStats from './utils/getOverviewStats';
 import { RelatedMonitors } from '../RelatedMonitors/RelatedMonitors';
 import { RelatedMonitorsFlyout } from '../RelatedMonitors/RelatedMonitorsFlyout';
 import { getURL } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 const MonitorOverview = ({
   monitor,
@@ -34,8 +35,8 @@ const MonitorOverview = ({
       href: getURL(`#/monitors/${id}?type=workflow`, landingDataSourceId),
     }));
     relatedMonitorsData = {
-      header: 'Associations with composite monitors',
-      tableHeader: 'Composite monitors',
+      header: alertingI18n.Associations_with_composite_monitors_8a828d93a1,
+      tableHeader: alertingI18n.Composite_monitors_c57bdfe14a,
       links,
     };
   } else if (delegateMonitors.length) {
@@ -45,8 +46,8 @@ const MonitorOverview = ({
     }));
 
     relatedMonitorsData = {
-      header: 'Delegate monitors',
-      tableHeader: 'Delegate monitors',
+      header: alertingI18n.Delegate_monitors_79a3573702,
+      tableHeader: alertingI18n.Delegate_monitors_79a3573702,
       links,
     };
   }
@@ -87,7 +88,7 @@ const MonitorOverview = ({
           onClose={onFlyoutClose}
         />
       )}
-      <ContentPanel title="Overview" titleSize="s">
+      <ContentPanel title={alertingI18n.Overview_0efc2e6be4} titleSize="s">
         <EuiFlexGrid columns={4}>
           {items.map((props) => (
             <OverviewStat key={props.header} {...props} />

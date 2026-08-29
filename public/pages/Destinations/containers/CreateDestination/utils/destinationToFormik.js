@@ -8,6 +8,7 @@ import { URL_TYPE, CONTENT_TYPE_KEY } from './constants';
 import { DESTINATION_TYPE } from '../../../utils/constants';
 import { RECIPIENT_TYPE } from '../EmailRecipients/utils/constants';
 import { getDataSourceQueryObj } from '../../../../utils/helpers';
+import { alertingI18n } from '../../../../../utils/alerting_i18n';
 
 const getAttributeArrayFromValues = (attributes) =>
   Object.keys(attributes).map((currentKey) => ({
@@ -50,7 +51,7 @@ const getSender = async (httpClient, id) => {
     }
     return null;
   } catch (err) {
-    console.log('Unable to get email account', err);
+    console.log(alertingI18n.Unable_to_get_email_account_4936804bb1, err);
     return null;
   }
 };
@@ -67,7 +68,7 @@ const getEmailGroup = async (httpClient, id) => {
     }
     return null;
   } catch (err) {
-    console.log('Unable to get email group', err);
+    console.log(alertingI18n.Unable_to_get_email_group_f88cf2e365, err);
     return null;
   }
 };

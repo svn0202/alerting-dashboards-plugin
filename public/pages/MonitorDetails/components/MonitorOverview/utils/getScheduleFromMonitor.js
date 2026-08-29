@@ -9,6 +9,7 @@ import moment from 'moment-timezone';
 import { weekdays } from './constants';
 
 import { DEFAULT_EMPTY_DATA } from '../../../../../utils/constants';
+import { alertingFmt } from '../../../../../utils/alerting_i18n';
 
 export default function getScheduleFromMonitor(monitor) {
   /*
@@ -31,10 +32,10 @@ export default function getScheduleFromMonitor(monitor) {
       } = _.get(uiMetadata, 'schedule', {});
 
       if (frequency === 'interval') {
-        return `Every ${interval} ${unit.toLowerCase()}`;
+        return alertingFmt.everyInterval(interval, unit.toLowerCase());
       }
       if (frequency === 'daily') {
-        return `Every day around ${moment.tz(timezone).hours(daily).minutes(0).format('h:mm a z')}`;
+        return alertingFmt.everyDayAround(moment.tz(timezone).hours(daily).minutes(0).format('h:mm a z'));
       }
       if (frequency === 'weekly') {
         const daysOfWeek = Object.entries(weekly)
@@ -47,18 +48,10 @@ export default function getScheduleFromMonitor(monitor) {
         )
           .map((weekday) => weekday.full)
           .join(', ');
-        return `Every ${fullDays} around ${moment
-          .tz(timezone)
-          .hours(daily)
-          .minutes(0)
-          .format('h:mm a z')}`;
+        return alertingFmt.everyWeekdaysAround(fullDays, moment.tz(timezone).hours(daily).minutes(0).format('h:mm a z'));
       }
       if (frequency === 'monthly') {
-        return `Every month on the ${moment(day, 'DD').format('Do')} around ${moment
-          .tz(timezone)
-          .hours(daily)
-          .minutes(0)
-          .format('h:mm a z')}`;
+        return alertingFmt.everyMonthAround(moment(day, 'DD').format('Do'), moment.tz(timezone).hours(daily).minutes(0).format('h:mm a z'));
       }
       if (frequency === 'cronExpression') {
         return cronExpression;
@@ -67,7 +60,7 @@ export default function getScheduleFromMonitor(monitor) {
 
     const period = _.get(monitor, 'schedule.period');
     if (period) {
-      return `Every ${period.interval} ${period.unit.toLowerCase()}`;
+      return alertingFmt.everyInterval(period.interval, period.unit.toLowerCase());
     }
     const cron = _.get(monitor, 'schedule.cron');
     if (cron) {

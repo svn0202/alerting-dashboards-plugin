@@ -48,6 +48,7 @@ import {
   getIsAgentConfigured
 } from '../../utils/helpers';
 import { getUseUpdatedUx } from '../../../services';
+import { alertingI18n } from '../../../utils/alerting_i18n';
 
 export default class Dashboard extends Component {
   constructor(props) {
@@ -421,14 +422,14 @@ export default class Dashboard extends Component {
         case MONITOR_TYPE.COMPOSITE_LEVEL:
           columns = _.cloneDeep(queryColumns);
           columns.push({
-            name: 'Actions',
+            name: alertingI18n.Actions_c3cd636a58,
             sortable: false,
             actions: [
               {
                 render: (alert) => (
-                  <EuiToolTip content={'View details'}>
+                  <EuiToolTip content={alertingI18n.View_details_badd385121}>
                     <EuiSmallButtonIcon
-                      aria-label={'View details'}
+                      aria-label={alertingI18n.View_details_badd385121}
                       data-test-subj={`view-details-icon`}
                       iconType={'inspect'}
                       onClick={() => {
@@ -485,9 +486,9 @@ export default class Dashboard extends Component {
         ? (item) => item.state === ALERT_STATE.ACTIVE
         : (item) => item.ACTIVE > 0,
       selectableMessage: perAlertView
-        ? (selectable) => (selectable ? undefined : 'Only active alerts can be acknowledged.')
+        ? (selectable) => (selectable ? undefined : alertingI18n.Only_active_alerts_can_be_acknowledged_631e0e8ae2)
         : (selectable) =>
-            selectable ? undefined : 'Only triggers with active alerts can be acknowledged.',
+            selectable ? undefined : alertingI18n.Only_triggers_with_active_alerts_can_be__d1704b229e,
     };
 
     const actions = () => {
@@ -498,7 +499,7 @@ export default class Dashboard extends Component {
           disabled={perAlertView ? !selectedItems.length : selectedItems.length !== 1}
           data-test-subj={'acknowledgeAlertsButton'}
         >
-          Acknowledge
+          {alertingI18n.Acknowledge_9beb96dac8}
         </EuiSmallButton>,
       ];
 
@@ -522,7 +523,7 @@ export default class Dashboard extends Component {
             }}
             disabled={selectedItems.length !== 1}
           >
-            View alert details
+            {alertingI18n.viewAlertDetails}
           </EuiSmallButton>
         );
       }
@@ -533,7 +534,7 @@ export default class Dashboard extends Component {
             href={`${OPENSEARCH_DASHBOARDS_AD_PLUGIN}#/detectors/${detectorIds[0]}`}
             target="_blank"
           >
-            View detector <EuiIcon type="popout" />
+            {alertingI18n.viewDetector} <EuiIcon type="popout" />
           </EuiSmallButton>
         );
       }
@@ -558,7 +559,7 @@ export default class Dashboard extends Component {
           />
         )}
         <ContentPanel
-          title={perAlertView ? 'Alerts' : useUpdatedUx ? undefined : 'Alerts by triggers'}
+          title={perAlertView ? alertingI18n.Alerts_d0efe0b2c7 : useUpdatedUx ? undefined : alertingI18n.Alerts_by_triggers_b5ca3ec8c8}
           titleSize={'s'}
           bodyStyles={{ padding: 'initial' }}
           actions={useUpdatedUx ? undefined : actions()}

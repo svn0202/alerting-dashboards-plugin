@@ -15,6 +15,7 @@ import {
 } from '@elastic/eui';
 import { ChainedAlertDetails } from './ChainedAlertDetails';
 import { getDataSourceId } from '../../../utils/helpers';
+import { alertingI18n } from '../../../../utils/alerting_i18n';
 
 export const ChainedAlertDetailsFlyout = ({ closeFlyout, alert, httpClient }) => {
   const [associatedAlerts, setAssociatedAlerts] = useState([]);
@@ -59,7 +60,7 @@ export const ChainedAlertDetailsFlyout = ({ closeFlyout, alert, httpClient }) =>
               className="eui-textTruncate"
               size={'m'}
             >
-              <h3>{`Alert details`}</h3>
+              <h3>{alertingI18n.alertDetails}</h3>
             </EuiTitle>
           </EuiFlexItem>
           <EuiFlexItem grow={false}>

@@ -10,6 +10,7 @@ import {
   EuiOverlayMask
 } from '@elastic/eui';
 import { getDataSourceQueryObj, constructUrlFromDataSource } from '../../pages/utils/helpers';
+import { alertingI18n, alertingFmt } from '../../utils/alerting_i18n';
 
 interface DeleteModalProps {
   monitors: any[];
@@ -28,8 +29,8 @@ export const DeleteMonitorModal = ({
   }: DeleteModalProps) => {
   const [associatedWorkflows, setAssociatedWorkflows] = useState<undefined | any[]>(undefined);
   const monitorNames = monitors.map(monitor => monitor.name);
-  const [warningHeading, setWarningHeading] = useState<string>(`Delete monitor ${monitorNames[0]}?`);
-  const [warningBody, setWarningBody] = useState<React.ReactNode>('This action cannot be undone.');
+  const [warningHeading, setWarningHeading] = useState<string>(alertingFmt.deleteMonitorQ(monitorNames[0]));
+  const [warningBody, setWarningBody] = useState<React.ReactNode>(alertingI18n.This_action_cannot_be_undone_951f495b34);
   const [allowDelete, setAllowDelete] = useState(true);
 
   useEffect(() => {
@@ -48,10 +49,10 @@ export const DeleteMonitorModal = ({
         });
       }
   
-      setWarningHeading(`Unable to delete ${monitorNames[0]}`);
+      setWarningHeading(alertingFmt.unableToDelete(monitorNames[0]));
       setWarningBody(
         <>
-          {`The monitor ${monitorNames[0]} is currently being used as a delegate monitor for composite monitors. Unlink from the following composite monitors before deleting this monitor:`}
+          {alertingFmt.delegateMonitorWarning(monitorNames[0])}
           { associatedWorkflows ?
                 <ul>
                   {associatedWorkflows.map(({ id, name }) => <li><EuiLink target='_blank' href={constructUrlFromDataSource(`#/monitors/${id}?type=workflow`)}>{name}</EuiLink></li>)}
@@ -63,10 +64,10 @@ export const DeleteMonitorModal = ({
       setAllowDelete(false);
     }
     else if (monitorNames.length > 1) {
-      setWarningHeading(`Delete ${monitorNames.length} monitors?`);
+      setWarningHeading(alertingFmt.deleteNMonitorsQ(monitorNames.length));
       setWarningBody(
         <>
-          {`The following monitors will be permanently deleted. ${warningBody}`}
+          {alertingFmt.monitorsPermanentlyDeleted(warningBody)}
           <ul>
             {monitorNames.map((name, idx) => <li key={idx}>{name}</li>)}
           </ul>
@@ -86,8 +87,8 @@ export const DeleteMonitorModal = ({
           }
           closeDeleteModal();
         }}
-        cancelButtonText={allowDelete ? 'Cancel' : undefined}
-        confirmButtonText={allowDelete ? 'Delete' : 'Close'}
+        cancelButtonText={allowDelete ? alertingI18n.Cancel_77dfd2135f : undefined}
+        confirmButtonText={allowDelete ? alertingI18n.Delete_f6fdbe48dc : alertingI18n.Close_bbfa773e5a}
         buttonColor={allowDelete ? 'danger' : 'primary'}
         defaultFocusedButton="confirm"
       >
